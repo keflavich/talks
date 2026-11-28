@@ -3,7 +3,7 @@ W51 and Sgr B2 on the same Sigma axis as slide 18, but against the filaments, hu
 IAUS 412 (hub-filament systems) audience knows, instead of the radiation-pressure thresholds.
 
 Numbers (2026-11-27; quotes checked in ADS abstracts or the arXiv sources):
-  W51 / Sgr B2 columns: the slide 7 table (reservoir ~1e22, ridge 1e23-1e24, hub ~1e25 cm^-2); mu = 2.8 per H2
+  W51 / Sgr B2 columns: the slide 8 table (reservoir ~1e22, ridge 1e23-1e24, hub ~1e25 cm^-2); mu = 2.8 per H2
   Gould Belt filaments, Arzoumanian+ 2019 (A&A 621, A42; arXiv:1810.00721 Sect. 4): central N0 "from a few 1e20 cm^-2
       for the faintest filaments up to a few 1e22 cm^-2 for the densest"; inner width 0.1 pc
   Prestellar cores, Konyves+ 2015 (A&A 584, A91): ~90% lie above A_V ~ 7; 75% in filaments with M_line >~ 16 Msun/pc.
@@ -53,7 +53,7 @@ def bar(y, s1, s2, color, h=0.42):
     ax.barh(y, s2 - s1, left=s1, height=h, color=color, edgecolor='white', lw=2, zorder=3)
 
 
-# W51 / Sgr B2 scales (columns from slide 7), as in slide 18
+# W51 / Sgr B2 scales (columns from slide 8), as in slide 18
 ax.text(xmin * 1.15, 9.5, 'W51 / Sgr B2', fontsize=13, color=blues[2], fontweight='bold', va='center')
 rows = [('reservoir (10–50 pc)', 0.5e22, 2e22, 8.85),
         ('ridge (1–5 pc)', 1e23, 1e24, 8.15),

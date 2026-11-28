@@ -19,7 +19,7 @@ Rebuilt 2026-11-28 from the session transcript (the original scratchpad ridgefig
 step 1 reproduces assets/hfs_ridges/ridge_column_W51_SgrB2_matchedscale.png minus the DR21 box.
 
 alma also carries a 1 pc scale bar in each panel (2026-11-28).
-  hfs1      : alma + the W51-IRS2 ALMA-IMF N2H+ 1-0 RGB on W51, spatially matched (slide 3)
+  hfs1      : alma + the W51-E and W51-IRS2 ALMA-IMF N2H+ 1-0 RGBs on W51, spatially matched (slide 3)
   hfs2      : hfs1 + Schworer+ 2019 Fig. 1 on Sgr B2 N, spatially matched; registration in ridge_hfs_overlays.py.
              The overlays sit above the N(H2) contours and below the labels.
 
@@ -162,7 +162,7 @@ for ax, I, N, w, name, sub in [(axs[0], imgs[0], NW, wW, 'W51', subs[0]), (axs[1
     if (mode in ('hfs1', 'hfs2') and name == 'W51') or (mode == 'hfs2' and name == 'Sgr B2'):
         import ridge_hfs_overlays as hov
         if name == 'W51':
-            rgba, oext = hov.n2hp(w, HALF, PIX)
+            rgba, oext = hov.n2hp_merged(w, HALF, PIX)      # (2026-11-28) W51-E + W51-IRS2
         else:
             rgba, oext, (xc, yc) = hov.schworer(w, HALF, PIX, 8.2)
             ax.add_patch(plt.Rectangle((oext[1], oext[2]), oext[0] - oext[1], oext[3] - oext[2], fc='none', ec='w',

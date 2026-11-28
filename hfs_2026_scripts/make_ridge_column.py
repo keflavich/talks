@@ -3,7 +3,8 @@
   column    : single-dish N(H2) maps, both panels 18 x 18 pc, one log color scale (step 1)
              W51: ATLASGAL 870 um, optically thin, T = 30 K, kappa_870 = 0.0185 cm^2/g (gas), beam 19.2"
              Sgr B2: SCUBA 450/850 um column map with Herschel dust temperatures (~/work/sgrb2/continuumdata/column_maps)
-  columnbox : as column, plus dashed 6 x 6 pc boxes marking the ALMA fields (intermediate build step)
+  columnbox : as column, plus dashed 6 x 6 pc boxes marking the ALMA fields (intermediate build step); labels inside
+             the boxes are dropped, because the deck covers each box with the 1/3-size ALMA panel
   alma      : ALMA 3 mm continuum, both panels 6 x 6 pc around the ridges, one T_B color scale (step 2);
              the step-1 N(H2) contours are overlaid so the contour key carries over.
              W51: ALMA-IMF B3 12 m, W51-E + W51-IRS2 fields (not pb-corrected, so the noise is uniform and
@@ -150,9 +151,15 @@ for ax, I, N, w, name, sub in [(axs[0], imgs[0], NW, wW, 'W51', subs[0]), (axs[1
     X = HALF - (xx + 0.5) * PIX
     Y = -HALF + (yy + 0.5) * PIX
     cs = ax.contour(X, Y, np.nan_to_num(N), levels=LEVELS, colors=CCOL, linewidths=CLW)
+    if mode == 'columnbox':   # ALMA-field centre on this panel [pc]
+        cz = cW if name == 'W51' else cBz
+        x, y = w.wcs_world2pix(cz.ra.deg, cz.dec.deg, 0)
+        bx, by = HALF - (float(x) + 0.5) * PIX, -HALF + (float(y) + 0.5) * PIX
     for s, t in labs[name]:
         x, y = w.wcs_world2pix(t.ra.deg, t.dec.deg, 0)
         px, py = HALF - (float(x) + 0.5) * PIX, -HALF + (float(y) + 0.5) * PIX
+        if mode == 'columnbox' and max(abs(px - bx), abs(py - by)) < ZHALF:
+            continue          # the deck covers the box with the 1/3-size ALMA panel, which carries its own labels
         off = OFF.get(s, (-2.2, 0.4))
         ax.annotate(s, (px, py), xytext=(px + off[0], py + off[1]), color='w', fontsize=12,
                     bbox=dict(fc='black', ec='none', alpha=0.85, pad=1),
@@ -162,11 +169,8 @@ for ax, I, N, w, name, sub in [(axs[0], imgs[0], NW, wW, 'W51', subs[0]), (axs[1
     ax.set_xticks(tk); ax.set_yticks(tk)
     ax.set_title(name, color=INK, fontsize=20)
     if mode == 'columnbox':   # where the ALMA panels of the next step sit
-        cz = cW if name == 'W51' else cBz
-        x, y = w.wcs_world2pix(cz.ra.deg, cz.dec.deg, 0)
-        px, py = HALF - (float(x) + 0.5) * PIX, -HALF + (float(y) + 0.5) * PIX
-        ax.add_patch(plt.Rectangle((px - ZHALF, py - ZHALF), 2 * ZHALF, 2 * ZHALF, fc='none', ec='w', ls='--', lw=1.6))
-        ax.text(px + ZHALF, py + ZHALF + 0.2, 'ALMA field', color='w', fontsize=13, ha='left', va='bottom',
+        ax.add_patch(plt.Rectangle((bx - ZHALF, by - ZHALF), 2 * ZHALF, 2 * ZHALF, fc='none', ec='w', ls='--', lw=1.6))
+        ax.text(bx + ZHALF, by + ZHALF + 0.2, 'ALMA field', color='w', fontsize=13, ha='left', va='bottom',
                 bbox=dict(fc='black', ec='none', alpha=0.6, pad=1))
     ax.text(0.02, 0.02, sub, transform=ax.transAxes, color='0.85', fontsize=12,
             bbox=dict(fc='black', ec='none', alpha=0.7, pad=1))

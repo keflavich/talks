@@ -8,11 +8,12 @@ log scale.  Canvas 1792 x 1344 (4:3) so it fills a 1024 x 768 slide.
 Saturated cores (NaN holes whose rim is brighter than the panel's 95th percentile: W51, W49A, W33 Main, G328)
 are filled with the panel maximum and smoothed at the edge; other NaNs are missing coverage and are left gray.
 
-Usage:  python make_iaus412_gallery.py CACHE_DIR OUT.png [names|nonames|common|w49res]
-  names   - per-panel stretch, region name + distance (build 1)
-  nonames - the same, no labels (build 2)
-  common  - one log scale for every panel, 10 - 3e5 MJy/sr, colorbar (build 3)
+Usage:  python make_iaus412_gallery.py CACHE_DIR OUT.png [authors|regions|common|w49res]
+  authors - per-panel stretch; region name + distance, and the IAUS 412 speakers on each (build 1)
+  regions - the same without the speakers (build 2)
+  common  - one log scale for every panel, 10 - 3e5 MJy/sr, colorbar; region name + distance (build 3)
   w49res  - common scale, every panel smoothed to the W49A beam: 18.1" at 11.1 kpc = 0.97 pc (build 4)
+(2026-11-28: region names and distances on every build, speakers on build 1 only.)
 Writes only OUT.png and FITS files in CACHE_DIR.
 
 Regions (2026-11-27), from the IAUS 412 "Talk Abstracts Booklet" and "Posters Booklet"
@@ -137,10 +138,10 @@ def smooth_to_common(im, d, pcpx):
 
 
 MODES = {  # mode: (labels, scale, smooth)
-    'names': (True, 'panel', False),
-    'nonames': (False, 'panel', False),
-    'common': (False, 'common', False),
-    'w49res': (False, 'common', True),
+    'authors': ('authors', 'panel', False),
+    'regions': ('regions', 'panel', False),
+    'common': ('regions', 'common', False),
+    'w49res': ('regions', 'common', True),
 }
 
 
@@ -177,6 +178,18 @@ def main(cache, out, mode='names'):
             ax.text(9, NPIX - 9, name, color='white', fontsize=20, fontweight='bold', ha='left', va='top', bbox=box)
             dtxt = f'{d * 1e3:.0f} pc' if d < 1 else f'{d:g} kpc'
             ax.text(9, NPIX - 50, dtxt, color='white', fontsize=18, ha='left', va='top', bbox=box)
+        if labels == 'authors':   # speakers, bottom left (above the 5 pc bar in panel 0); two lines if too wide
+            who = pres.replace('; ', ', ')
+            y0 = 58 if i == 0 else 9
+            kw = dict(color='white', fontsize=15, ha='left', va='bottom', bbox=box,
+                      fontstyle='italic' if who == 'this talk' else 'normal')
+            t = ax.text(9, y0, who, **kw)
+            fig.canvas.draw()
+            if t.get_window_extent().width > NPIX - 9 - 50 and ', ' in who:
+                t.remove()
+                names = who.split(', ')
+                k = (len(names) + 1) // 2
+                t = ax.text(9, y0, ', '.join(names[:k]) + ',\n' + ', '.join(names[k:]), **kw)
         # beam: native 18.1" (drawn when >= 2 px), or the common one after smoothing
         rb = (FWHM_COMMON if smooth else BEAM / 206264.8 * d * 1e3) / 2 / pcpx
         if rb >= 2:

@@ -1,0 +1,197 @@
+"""Slide 0.1 of hfs_extreme_2026.html: W51 and Sgr B2 ridges at matched physical scale, two-step build.
+
+  column    : single-dish N(H2) maps, both panels 18 x 18 pc, one log color scale (step 1)
+             W51: ATLASGAL 870 um, optically thin, T = 30 K, kappa_870 = 0.0185 cm^2/g (gas), beam 19.2"
+             Sgr B2: SCUBA 450/850 um column map with Herschel dust temperatures (~/work/sgrb2/continuumdata/column_maps)
+  columnbox : as column, plus dashed 6 x 6 pc boxes marking the ALMA fields (intermediate build step)
+  alma      : ALMA 3 mm continuum, both panels 6 x 6 pc around the ridges, one T_B color scale (step 2);
+             the step-1 N(H2) contours are overlaid so the contour key carries over.
+             W51: ALMA-IMF B3 12 m, W51-E + W51-IRS2 fields (not pb-corrected, so the noise is uniform and
+             the field edges are attenuated), smoothed from 0.28" to the Sgr B2 physical beam (0.021 pc = 0.80" at 5.4 kpc).
+             Sgr B2: 12 m + 7 m mosaic (Ginsburg+ 2018), 0.57 x 0.49" (0.021 pc), 96 GHz assumed (no frequency
+             in the header) [check]. Circular geometric-mean beams assumed for the smoothing kernel.
+             Not converted to N(H2): 3 mm includes free-free from the HII regions.
+Contours: N(H2) = 1e23, 3e23, 1e24 cm^-2 (cyan, light blue, white); the key is color-coded on a dark chip.
+White figure background (2026-11-28 "white-background plan").
+
+Rebuilt 2026-11-28 from the session transcript (the original scratchpad ridgefig.py of 2026-11-20 was lost);
+step 1 reproduces assets/hfs_ridges/ridge_column_W51_SgrB2_matchedscale.png minus the DR21 box.
+
+Usage: python make_ridge_column.py column|columnbox|alma OUT.png
+"""
+import os, sys, warnings
+warnings.filterwarnings('ignore')
+import numpy as np
+from scipy.ndimage import gaussian_filter
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.colors import LogNorm
+from matplotlib.offsetbox import TextArea, HPacker, AnchoredOffsetbox
+from astropy.io import fits
+from astropy.wcs import WCS
+from astropy.coordinates import SkyCoord
+from astropy import constants as c
+from reproject import reproject_interp
+
+mode, out = sys.argv[1], sys.argv[2]
+assert mode in ('column', 'columnbox', 'alma')
+mH, mu = 1.6735e-24, 2.8
+INK, INK2 = '#222222', '#555555'
+LEVELS = [1e23, 3e23, 1e24]
+CCOL = ['#7fdcff', '#4c9bff', 'white']
+CLW = [1.2, 1.2, 1.6]
+
+
+def B(nu, T):
+    return 2 * c.h.cgs.value * nu**3 / c.c.cgs.value**2 / np.expm1(c.h.cgs.value * nu / (c.k_B.cgs.value * T))
+
+
+HALF, PIX = (3.0, 0.01) if mode == 'alma' else (9.0, 0.08)   # pc
+ZHALF = 3.0                                                      # half-size of the ALMA zoom [pc]
+
+
+def grid(center, dkpc):
+    npx = int(round(2 * HALF / PIX))
+    w = WCS(naxis=2)
+    w.wcs.ctype = ['RA---TAN', 'DEC--TAN']
+    w.wcs.crval = [center.ra.deg, center.dec.deg]
+    d = PIX / (dkpc * 1e3) * 180 / np.pi
+    w.wcs.cdelt = [-d, d]
+    w.wcs.crpix = [npx / 2 + 0.5, npx / 2 + 0.5]
+    return w, (npx, npx)
+
+
+# ---- single-dish column maps (native) ----
+hB = fits.open('/Users/adam/work/sgrb2/continuumdata/column_maps/scuba_col_herscheltem.fits')[0]
+colB = (np.squeeze(hB.data), WCS(hB.header).celestial)
+hW = fits.open('/Users/adam/work/w51/ATLASGAL.49.5.fits')[0]
+bm = hW.header['BMAJ'] * 3600
+Om = np.pi / (4 * np.log(2)) * (bm / 206265.)**2
+colW = (np.squeeze(hW.data) * 1e-23 / Om / (0.0185 * B(345e9, 30.)) / (mu * mH), WCS(hW.header).celestial)
+
+cW = SkyCoord('19h23m42.0s +14d30m50s')
+cBz = SkyCoord(266.8347, -28.384, unit='deg')                    # Sgr B2 ALMA-zoom centre
+cB = cBz if mode == 'alma' else SkyCoord(266.8347, -28.392, unit='deg')
+wW, shW = grid(cW, 5.4)
+wB, shB = grid(cB, 8.2)
+NW, _ = reproject_interp(colW, wW, shape_out=shW)
+NB, _ = reproject_interp(colB, wB, shape_out=shB)
+
+
+SGRB2_BEAM_PC = np.sqrt(0.568 * 0.488) / 206265. * 8.2e3            # 0.0209 pc
+
+
+def alma_tb(f, wt, sh, nu_default=96.0, dkpc=None):
+    h = fits.open(f)[0]
+    hd = h.header
+    nu = hd.get('CRVAL3') if 'FREQ' in str(hd.get('CTYPE3', '')) else None
+    nu = nu / 1e9 if nu else nu_default
+    tb = 1.222e6 * np.squeeze(h.data) / (nu**2 * hd['BMAJ'] * 3600 * hd['BMIN'] * 3600)   # Jy/beam -> K (R-J)
+    if dkpc is not None:      # smooth to the Sgr B2 physical beam; T_B is a surface brightness, so a normalised kernel keeps it
+        target = SGRB2_BEAM_PC / (dkpc * 1e3) * 206265.
+        native = np.sqrt(hd['BMAJ'] * hd['BMIN']) * 3600
+        sig = np.sqrt(target**2 - native**2) / 2.3548 / (abs(hd['CDELT1']) * 3600)
+        ok = np.isfinite(tb)
+        num = gaussian_filter(np.where(ok, tb, 0.0), sig, mode='constant')
+        den = gaussian_filter(ok.astype(float), sig, mode='constant')
+        tb = np.where(ok & (den > 0.5), num / np.maximum(den, 1e-9), np.nan)
+        print('  smoothed', round(native, 3), '->', round(target, 3), 'arcsec')
+    o, _ = reproject_interp((tb, WCS(hd).celestial), wt, shape_out=sh)
+    ctr = SkyCoord(hd['CRVAL1'], hd['CRVAL2'], unit='deg')
+    print(os.path.basename(f)[:34], 'nu', round(nu, 2), 'beam', round(hd['BMAJ'] * 3600, 3), round(hd['BMIN'] * 3600, 3),
+          'Tb max', round(float(np.nanmax(o)), 1),
+          'Tb noise (MAD)', round(float(1.4826 * np.nanmedian(np.abs(o[np.isfinite(o)] - np.nanmedian(o)))), 3))
+    return o, ctr
+
+
+VMIN_ALMA = 0.3
+# Sgr B2 N (K2 hot core), M, S: 3 mm peaks in the ALMA mosaic (the old figure's N and S were 6-8" off)
+B2N, B2M, B2S = SkyCoord('17h47m19.9s -28d22m18.5s'), SkyCoord('17h47m20.2s -28d23m04.8s'), SkyCoord('17h47m20.5s -28d23m45.3s')
+if mode == 'alma':
+    A = '/Users/adam/work/w51/alma/almaimf/'
+    e, ce = alma_tb(A + 'W51-E_B3_uid___A001_X1296_X10b_continuum_merged_12M_robust0_selfcal6_finaliter.image.tt0.fits', wW, shW, dkpc=5.4)
+    i2, ci = alma_tb(A + 'W51-IRS2_B3_uid___A001_X1296_X18f_continuum_merged_12M_robust0_selfcal4_finaliter.image.tt0.fits', wW, shW, dkpc=5.4)
+    yy, xx = np.mgrid[0:shW[0], 0:shW[1]]
+
+    def dist(cc):
+        x, y = wW.world_to_pixel(cc)
+        return np.hypot(xx - x, yy - y)
+    useE = np.isfinite(e) & (~np.isfinite(i2) | (dist(ce) < dist(ci)))     # overlap: take the nearer pointing centre
+    IW = np.where(useE, e, i2)
+    IB, _ = alma_tb('/Users/adam/work/sgrb2/alma/FITS/SgrB2_selfcal_TCTE7m_continuum_best.fits', wB, shB)
+    imgs, norm = (IW, IB), LogNorm(VMIN_ALMA, 1000)
+    subs = ('ALMA-IMF 3 mm, smoothed to 0.02 pc, 5.4 kpc', 'ALMA 3 mm (12 m + 7 m), 0.02 pc beam, 8.2 kpc')
+    cblabel = 'ALMA 3 mm  T$_B$ [K]'
+    OFF = {'W51-E': (0.9, -1.0), 'W51-IRS2': (-0.3, 1.0), 'N': (-0.9, 0.25), 'M': (-0.9, 0.25), 'S': (-0.9, -0.3)}
+    labs = {'Sgr B2': [('N', B2N), ('M', B2M),
+                       ('S', B2S)],
+            'W51': [('W51-E', SkyCoord('19h23m43.9s +14d30m30s')), ('W51-IRS2', SkyCoord('19h23m40.0s +14d31m06s'))]}
+else:
+    imgs, norm = (NW, NB), LogNorm(3e22, 1.5e25)
+    subs = ('ATLASGAL 870 µm, T = 30 K, 5.4 kpc', 'SCUBA 450/850 µm, Herschel T, 8.2 kpc')
+    cblabel = 'N(H$_2$) [cm$^{-2}$]'
+    OFF = {'W51-E': (1.0, -2.6), 'W51-IRS2': (-1.0, 2.2)}
+    labs = {'Sgr B2': [('N', B2N), ('M', B2M),
+                       ('S', B2S), ('DS', SkyCoord(266.836, -28.42, unit='deg'))],
+            'W51': [('W51-E', SkyCoord('19h23m43.9s +14d30m30s')), ('W51-IRS2', SkyCoord('19h23m40.0s +14d31m06s'))]}
+
+# ---- figure: fixed axes positions so the two steps register exactly ----
+fig = plt.figure(figsize=(12.8, 6.4), dpi=150, facecolor='white')
+axs = [fig.add_axes([0.065, 0.11, 0.38, 0.76]), fig.add_axes([0.495, 0.11, 0.38, 0.76])]
+cax = fig.add_axes([0.89, 0.11, 0.016, 0.76])
+cmap = plt.get_cmap('inferno').copy()
+cmap.set_bad('#555555')                       # no coverage
+ext = [HALF, -HALF, -HALF, HALF]
+for ax, I, N, w, name, sub in [(axs[0], imgs[0], NW, wW, 'W51', subs[0]), (axs[1], imgs[1], NB, wB, 'Sgr B2', subs[1])]:
+    I = np.where(np.isfinite(I), np.maximum(I, norm.vmin * 1.001), np.nan)   # <= vmin draws as the lowest colour, not 'bad'
+    im = ax.imshow(I, origin='lower', extent=ext, norm=norm, cmap=cmap, interpolation='nearest')
+    yy, xx = np.mgrid[0:N.shape[0], 0:N.shape[1]]
+    X = HALF - (xx + 0.5) * PIX
+    Y = -HALF + (yy + 0.5) * PIX
+    cs = ax.contour(X, Y, np.nan_to_num(N), levels=LEVELS, colors=CCOL, linewidths=CLW)
+    for s, t in labs[name]:
+        x, y = w.wcs_world2pix(t.ra.deg, t.dec.deg, 0)
+        px, py = HALF - (float(x) + 0.5) * PIX, -HALF + (float(y) + 0.5) * PIX
+        off = OFF.get(s, (-2.2, 0.4))
+        ax.annotate(s, (px, py), xytext=(px + off[0], py + off[1]), color='w', fontsize=12,
+                    bbox=dict(fc='black', ec='none', alpha=0.85, pad=1),
+                    arrowprops=dict(arrowstyle='-', color='w', lw=0.8))
+    ax.set_xlim(HALF, -HALF); ax.set_ylim(-HALF, HALF)
+    tk = np.arange(-8, 9, 2) if HALF > 5 else np.arange(-3, 4, 1)
+    ax.set_xticks(tk); ax.set_yticks(tk)
+    ax.set_title(name, color=INK, fontsize=20)
+    if mode == 'columnbox':   # where the ALMA panels of the next step sit
+        cz = cW if name == 'W51' else cBz
+        x, y = w.wcs_world2pix(cz.ra.deg, cz.dec.deg, 0)
+        px, py = HALF - (float(x) + 0.5) * PIX, -HALF + (float(y) + 0.5) * PIX
+        ax.add_patch(plt.Rectangle((px - ZHALF, py - ZHALF), 2 * ZHALF, 2 * ZHALF, fc='none', ec='w', ls='--', lw=1.6))
+        ax.text(px + ZHALF, py + ZHALF + 0.2, 'ALMA field', color='w', fontsize=13, ha='left', va='bottom',
+                bbox=dict(fc='black', ec='none', alpha=0.6, pad=1))
+    ax.text(0.02, 0.02, sub, transform=ax.transAxes, color='0.85', fontsize=12,
+            bbox=dict(fc='black', ec='none', alpha=0.7, pad=1))
+    ax.set_xlabel('ΔRA [pc]', color=INK, fontsize=14)
+    ax.tick_params(colors=INK2, labelcolor=INK, labelsize=13)
+    for sp in ax.spines.values():
+        sp.set_color('0.6')
+axs[0].set_ylabel('ΔDec [pc]', color=INK, fontsize=14)
+
+# colour-coded contour key on a dark chip (the white level would vanish on the white page)
+parts = [TextArea('N(H$_2$) contours:', textprops=dict(color='0.85', fontsize=13))]
+for lab, col in zip(['10$^{23}$', '3×10$^{23}$', '10$^{24}$'], CCOL):
+    parts.append(TextArea(lab, textprops=dict(color=col, fontsize=14, fontweight='bold')))
+key = AnchoredOffsetbox(loc='upper right', child=HPacker(children=parts, align='baseline', pad=0, sep=7),
+                        pad=0.35, borderpad=0.5, frameon=True)
+key.patch.set_facecolor('black'); key.patch.set_alpha(0.75); key.patch.set_edgecolor('none')
+axs[0].add_artist(key)
+
+cb = fig.colorbar(im, cax=cax)
+cb.set_label(cblabel, color=INK, fontsize=15)
+cb.ax.tick_params(colors=INK2, labelcolor=INK, labelsize=13)
+cb.outline.set_edgecolor('0.6')
+if mode != 'alma':
+    cb.add_lines(cs)          # mark the contour levels on the colour bar
+from matplotlib.transforms import Bbox
+# one fixed crop (inches) for every mode, so the build steps register exactly on the slide
+fig.savefig(out, dpi=150, facecolor='white', bbox_inches=Bbox([[0.22, 0.08], [12.50, 6.06]]))
+print('saved', out, fig.get_size_inches() * 150)

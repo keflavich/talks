@@ -1,0 +1,3 @@
+# Scripts that read local-only / proprietary data (JWST GO 6151 W51 images, etc.).
+# Kept here so they are backed up by Dropbox, but never committed: gh-pages is published.
+local_only/

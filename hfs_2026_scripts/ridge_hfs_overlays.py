@@ -1,4 +1,4 @@
-"""Spatially matched overlays for slide 0.1.1 of hfs_extreme_2026.html (used by make_ridge_column.py modes hfs1, hfs2).
+"""Spatially matched overlays for slide 3 of hfs_extreme_2026.html (used by make_ridge_column.py modes hfs1, hfs2).
 
   W51-IRS2: ALMA-IMF 12 m N2H+ 1-0 three-colour image, colloquium_assets/W51-IRS2_B3_spw0_12M_n2hp.image.rgb.png,
             made by ~/work/alma-imf/analysis/n2hp_pretty_pictures.py (B / G / R = moment-0 slabs over 46-52 / 52-58 /

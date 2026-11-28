@@ -1,9 +1,9 @@
-"""Figures for the W51 e2w slides (0.5.1, 0.5.2) of hfs_extreme_2026.html.
+"""Figures for the W51 e2w slides (9, 10) of hfs_extreme_2026.html.
 
 Usage:  python make_e2w_figures.py VLA_Q_CUTOUT.fits ALMA_B3_CUTOUT.fits OUTDIR
 
   1. OUTDIR/w51e2_inset_labeled.png : the long-baseline e2 inset of almaimf_assets/W51-E_almaimf_lb_zoom.png
-     (the left panel of slide 0.2), cropped at its frame (x 142-640, y 49-491) and labeled.
+     (the left panel of slide 5), cropped at its frame (x 142-640, y 49-491) and labeled.
      Source positions in that image come from its RA/Dec axes (12.1 px/arcsec; inset magnified x6.5),
      using the Ginsburg+ 2017 (ApJ 842, 92) Table positions:
         e2w  19:23:43.910 +14:30:34.61     e2e  19:23:43.963 +14:30:34.56     e2nw 19:23:43.874 +14:30:35.99

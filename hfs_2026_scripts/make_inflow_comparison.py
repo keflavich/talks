@@ -1,4 +1,4 @@
-"""Slide 74.1 of hfs_extreme_2026.html: inflow rates along / into hubs, Sgr B2 N vs. other IAUS 412 measurements.
+"""Slide 4 of hfs_extreme_2026.html: inflow rates along / into hubs, Sgr B2 N vs. other IAUS 412 measurements.
 
 Usage:  python make_inflow_comparison.py OUT.png
 

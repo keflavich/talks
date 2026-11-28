@@ -19,7 +19,7 @@ Rebuilt 2026-11-28 from the session transcript (the original scratchpad ridgefig
 step 1 reproduces assets/hfs_ridges/ridge_column_W51_SgrB2_matchedscale.png minus the DR21 box.
 
 alma also carries a 1 pc scale bar in each panel (2026-11-28).
-  hfs1      : alma + the W51-IRS2 ALMA-IMF N2H+ 1-0 RGB on W51, spatially matched (slide 0.1.1)
+  hfs1      : alma + the W51-IRS2 ALMA-IMF N2H+ 1-0 RGB on W51, spatially matched (slide 3)
   hfs2      : hfs1 + Schworer+ 2019 Fig. 1 on Sgr B2 N, spatially matched; registration in ridge_hfs_overlays.py.
              The overlays sit above the N(H2) contours and below the labels.
 

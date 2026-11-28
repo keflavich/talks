@@ -1,4 +1,4 @@
-"""Geometry for build 5 of slide 0.01-iaus412-gallery in hfs_extreme_2026.html: Sgr B2 vs. NGC 4945.
+"""Geometry for build 5 of slide 1-iaus412-gallery in hfs_extreme_2026.html: Sgr B2 vs. NGC 4945.
 
 Usage:  python ngc4945_box_geometry.py   (run from anywhere; prints the SVG numbers pasted into the deck)
 

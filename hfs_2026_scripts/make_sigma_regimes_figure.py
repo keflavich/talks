@@ -1,8 +1,8 @@
-"""Backup-slide figure for hfs_extreme_2026.html (slide 0.9.4): where the reservoir / ridge / hub
+"""Backup-slide figure for hfs_extreme_2026.html (slide 18): where the reservoir / ridge / hub
 columns of W51 and Sgr B2 fall on the surface-density axis of the radiation-pressure simulations.
 
 Numbers (2026-11-27):
-  columns: the 0.4 slide table (reservoir ~1e22, ridge 1e23-1e24, hub ~1e25 cm^-2), mu = 2.8 per H2
+  columns: the slide 7 table (reservoir ~1e22, ridge 1e23-1e24, hub ~1e25 cm^-2), mu = 2.8 per H2
   Menon+ 2022 (MNRAS 517, 1313) IR-only clouds: Sigma = 3.2e3..3.2e6, time-averaged f_trap 0.21, 2.5, 18, 60 (their Fig. 19)
   Menon+ 2023 (MNRAS 521, 5160) UV+IR clouds: Sigma = 3.2e2..3.2e5; SFE regulated only for Sigma <~ 1e3
   Grudic+ 2018 (MNRAS 475, 3511): Sigma_crit = 2800 +- 100 Msun/pc2, eps_max = 0.77
@@ -39,7 +39,7 @@ ax.text(2800 * 1.12, -0.62, 'Σ$_{crit}$ = 2800\n(Grudić+ 2018)', fontsize=12, 
 ax.axvline(1.3e5, color=ink2, ls=':', lw=1.5, zorder=1)
 ax.text(1.3e5 * 1.12, -0.62, 'Crocker+ 2018\n(analytic, IR)', fontsize=12, color=ink2, va='bottom')
 
-# W51 / Sgr B2 scales (columns from the 0.4 slide)
+# W51 / Sgr B2 scales (columns from slide 7)
 rows = [('reservoir (10–50 pc)', 0.5e22, 2e22, 2.75),
         ('ridge (1–5 pc)', 1e23, 1e24, 1.95),
         ('hub (< 0.1 pc)', 0.5e25, 2e25, 1.15)]

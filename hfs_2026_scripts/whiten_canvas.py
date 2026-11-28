@@ -14,7 +14,7 @@ That ink is re-composited over white: neutral ink (white/gray text, lines) becom
 colored ink keeps its hue (times --darken). Antialiased edges therefore stay smooth.
 Never overwrite the input: write a new file (convention: *_wb.png).
 
-example (slide 54, Taehwa's W51-E B6 "1-to-many" figure; boxes measured from the frame lines):
+example (slide 78, Taehwa's W51-E B6 "1-to-many" figure; boxes measured from the frame lines):
     python whiten_canvas.py assets/Taehwa/W51EB6_OneToMany_labeled.png assets/Taehwa/W51EB6_OneToMany_labeled_wb.png \
         --keep 85,11,941,811 --keep 953,11,981,811 --keep 1112,11,1966,811 --keep 1979,11,2007,811 \
         --cut 795,155,1339,545 --darken 0.7

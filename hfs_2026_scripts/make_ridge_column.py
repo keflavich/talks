@@ -18,6 +18,8 @@ White figure background (2026-11-28 "white-background plan").
 Rebuilt 2026-11-28 from the session transcript (the original scratchpad ridgefig.py of 2026-11-20 was lost);
 step 1 reproduces assets/hfs_ridges/ridge_column_W51_SgrB2_matchedscale.png minus the DR21 box.
 
+alma also carries a 1 pc scale bar in each panel (2026-11-28).
+
 Usage: python make_ridge_column.py column|columnbox|alma OUT.png
 """
 import os, sys, warnings
@@ -122,7 +124,7 @@ if mode == 'alma':
     IW = np.where(useE, e, i2)
     IB, _ = alma_tb('/Users/adam/work/sgrb2/alma/FITS/SgrB2_selfcal_TCTE7m_continuum_best.fits', wB, shB)
     imgs, norm = (IW, IB), LogNorm(VMIN_ALMA, 1000)
-    subs = ('ALMA-IMF 3 mm, smoothed to 0.02 pc, 5.4 kpc', 'ALMA 3 mm (12 m + 7 m), 0.02 pc beam, 8.2 kpc')
+    subs = ('ALMA-IMF 3 mm, 5.4 kpc', 'ALMA 3 mm (12 m + 7 m), 8.2 kpc')   # (2026-11-28) beam text moved to the slide notes
     cblabel = 'ALMA 3 mm  T$_B$ [K]'
     OFF = {'W51-E': (0.9, -1.0), 'W51-IRS2': (-0.3, 1.0), 'N': (-0.9, 0.25), 'M': (-0.9, 0.25), 'S': (-0.9, -0.3)}
     labs = {'Sgr B2': [('N', B2N), ('M', B2M),
@@ -174,6 +176,10 @@ for ax, I, N, w, name, sub in [(axs[0], imgs[0], NW, wW, 'W51', subs[0]), (axs[1
                 bbox=dict(fc='black', ec='none', alpha=0.6, pad=1))
     ax.text(0.02, 0.02, sub, transform=ax.transAxes, color='0.85', fontsize=12,
             bbox=dict(fc='black', ec='none', alpha=0.7, pad=1))
+    if mode == 'alma':        # (2026-11-28) 1 pc scale bar, lower right (x runs from +3 on the left to -3 on the right)
+        x0 = -HALF + 0.25
+        ax.plot([x0 + 1.0, x0], [-HALF + 0.28] * 2, color='w', lw=3, solid_capstyle='butt')
+        ax.text(x0 + 0.5, -HALF + 0.38, '1 pc', color='w', fontsize=13, ha='center', va='bottom')
     ax.set_xlabel('ΔRA [pc]', color=INK, fontsize=14)
     ax.tick_params(colors=INK2, labelcolor=INK, labelsize=13)
     for sp in ax.spines.values():

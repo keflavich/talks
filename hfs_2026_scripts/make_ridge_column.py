@@ -19,8 +19,11 @@ Rebuilt 2026-11-28 from the session transcript (the original scratchpad ridgefig
 step 1 reproduces assets/hfs_ridges/ridge_column_W51_SgrB2_matchedscale.png minus the DR21 box.
 
 alma also carries a 1 pc scale bar in each panel (2026-11-28).
+  hfs1      : alma + the W51-IRS2 ALMA-IMF N2H+ 1-0 RGB on W51, spatially matched (slide 0.1.1)
+  hfs2      : hfs1 + Schworer+ 2019 Fig. 1 on Sgr B2 N, spatially matched; registration in ridge_hfs_overlays.py.
+             The overlays sit above the N(H2) contours and below the labels.
 
-Usage: python make_ridge_column.py column|columnbox|alma OUT.png
+Usage: python make_ridge_column.py column|columnbox|alma|hfs1|hfs2 OUT.png
 """
 import os, sys, warnings
 warnings.filterwarnings('ignore')
@@ -38,7 +41,9 @@ from astropy import constants as c
 from reproject import reproject_interp
 
 mode, out = sys.argv[1], sys.argv[2]
-assert mode in ('column', 'columnbox', 'alma')
+assert mode in ('column', 'columnbox', 'alma', 'hfs1', 'hfs2')
+ALMA = mode in ('alma', 'hfs1', 'hfs2')      # the hfs modes are the alma frame plus overlays
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 mH, mu = 1.6735e-24, 2.8
 INK, INK2 = '#222222', '#555555'
 LEVELS = [1e23, 3e23, 1e24]
@@ -50,7 +55,7 @@ def B(nu, T):
     return 2 * c.h.cgs.value * nu**3 / c.c.cgs.value**2 / np.expm1(c.h.cgs.value * nu / (c.k_B.cgs.value * T))
 
 
-HALF, PIX = (3.0, 0.01) if mode == 'alma' else (9.0, 0.08)   # pc
+HALF, PIX = (3.0, 0.01) if ALMA else (9.0, 0.08)   # pc
 ZHALF = 3.0                                                      # half-size of the ALMA zoom [pc]
 
 
@@ -75,7 +80,7 @@ colW = (np.squeeze(hW.data) * 1e-23 / Om / (0.0185 * B(345e9, 30.)) / (mu * mH),
 
 cW = SkyCoord('19h23m42.0s +14d30m50s')
 cBz = SkyCoord(266.8347, -28.384, unit='deg')                    # Sgr B2 ALMA-zoom centre
-cB = cBz if mode == 'alma' else SkyCoord(266.8347, -28.392, unit='deg')
+cB = cBz if ALMA else SkyCoord(266.8347, -28.392, unit='deg')
 wW, shW = grid(cW, 5.4)
 wB, shB = grid(cB, 8.2)
 NW, _ = reproject_interp(colW, wW, shape_out=shW)
@@ -111,7 +116,7 @@ def alma_tb(f, wt, sh, nu_default=96.0, dkpc=None):
 VMIN_ALMA = 0.3
 # Sgr B2 N (K2 hot core), M, S: 3 mm peaks in the ALMA mosaic (the old figure's N and S were 6-8" off)
 B2N, B2M, B2S = SkyCoord('17h47m19.9s -28d22m18.5s'), SkyCoord('17h47m20.2s -28d23m04.8s'), SkyCoord('17h47m20.5s -28d23m45.3s')
-if mode == 'alma':
+if ALMA:
     A = '/Users/adam/work/w51/alma/almaimf/'
     e, ce = alma_tb(A + 'W51-E_B3_uid___A001_X1296_X10b_continuum_merged_12M_robust0_selfcal6_finaliter.image.tt0.fits', wW, shW, dkpc=5.4)
     i2, ci = alma_tb(A + 'W51-IRS2_B3_uid___A001_X1296_X18f_continuum_merged_12M_robust0_selfcal4_finaliter.image.tt0.fits', wW, shW, dkpc=5.4)
@@ -153,6 +158,18 @@ for ax, I, N, w, name, sub in [(axs[0], imgs[0], NW, wW, 'W51', subs[0]), (axs[1
     X = HALF - (xx + 0.5) * PIX
     Y = -HALF + (yy + 0.5) * PIX
     cs = ax.contour(X, Y, np.nan_to_num(N), levels=LEVELS, colors=CCOL, linewidths=CLW)
+    tgt = {}                  # label -> where its leader line ends, if not on the source
+    if (mode in ('hfs1', 'hfs2') and name == 'W51') or (mode == 'hfs2' and name == 'Sgr B2'):
+        import ridge_hfs_overlays as hov
+        if name == 'W51':
+            rgba, oext = hov.n2hp(w, HALF, PIX)
+        else:
+            rgba, oext, (xc, yc) = hov.schworer(w, HALF, PIX, 8.2)
+            ax.add_patch(plt.Rectangle((oext[1], oext[2]), oext[0] - oext[1], oext[3] - oext[2], fc='none', ec='w',
+                                       lw=0.8, zorder=2.6))
+            tgt['N'] = (oext[1], yc)          # the N leader stops at the overlay's west edge
+        ax.imshow(rgba, extent=oext, origin='upper', zorder=2.5, interpolation='antialiased')
+        print(name, 'overlay extent [pc]', np.round(oext, 3))
     if mode == 'columnbox':   # ALMA-field centre on this panel [pc]
         cz = cW if name == 'W51' else cBz
         x, y = w.wcs_world2pix(cz.ra.deg, cz.dec.deg, 0)
@@ -163,7 +180,7 @@ for ax, I, N, w, name, sub in [(axs[0], imgs[0], NW, wW, 'W51', subs[0]), (axs[1
         if mode == 'columnbox' and max(abs(px - bx), abs(py - by)) < ZHALF:
             continue          # the deck covers the box with the 1/3-size ALMA panel, which carries its own labels
         off = OFF.get(s, (-2.2, 0.4))
-        ax.annotate(s, (px, py), xytext=(px + off[0], py + off[1]), color='w', fontsize=12,
+        ax.annotate(s, tgt.get(s, (px, py)), xytext=(px + off[0], py + off[1]), color='w', fontsize=12,
                     bbox=dict(fc='black', ec='none', alpha=0.85, pad=1),
                     arrowprops=dict(arrowstyle='-', color='w', lw=0.8))
     ax.set_xlim(HALF, -HALF); ax.set_ylim(-HALF, HALF)
@@ -176,7 +193,7 @@ for ax, I, N, w, name, sub in [(axs[0], imgs[0], NW, wW, 'W51', subs[0]), (axs[1
                 bbox=dict(fc='black', ec='none', alpha=0.6, pad=1))
     ax.text(0.02, 0.02, sub, transform=ax.transAxes, color='0.85', fontsize=12,
             bbox=dict(fc='black', ec='none', alpha=0.7, pad=1))
-    if mode == 'alma':        # (2026-11-28) 1 pc scale bar, lower right (x runs from +3 on the left to -3 on the right)
+    if ALMA:                  # (2026-11-28) 1 pc scale bar, lower right (x runs from +3 on the left to -3 on the right)
         x0 = -HALF + 0.25
         ax.plot([x0 + 1.0, x0], [-HALF + 0.28] * 2, color='w', lw=3, solid_capstyle='butt')
         ax.text(x0 + 0.5, -HALF + 0.38, '1 pc', color='w', fontsize=13, ha='center', va='bottom')
@@ -199,7 +216,7 @@ cb = fig.colorbar(im, cax=cax)
 cb.set_label(cblabel, color=INK, fontsize=15)
 cb.ax.tick_params(colors=INK2, labelcolor=INK, labelsize=13)
 cb.outline.set_edgecolor('0.6')
-if mode != 'alma':
+if not ALMA:
     cb.add_lines(cs)          # mark the contour levels on the colour bar
 from matplotlib.transforms import Bbox
 # one fixed crop (inches) for every mode, so the build steps register exactly on the slide

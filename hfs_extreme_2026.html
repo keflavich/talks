@@ -315,9 +315,11 @@ we don't know what assembles these most massive filaments, but it doesn't look l
        panels' own 5" bars fall off the slide; the bar shown is slide 4's (2.5" = 0.1 pc). -->
   <div class="stack b2n-stack">
     <div><img src="assets/hfs_builds/sgrb2n_3mm_budaiev2026.png"><span class=tag>ALMA 3&nbsp;mm: dust. Orange: MIRI 25&nbsp;&micro;m</span></div>
+    <!-- (2026-11-28) 6 GHz step skipped (Adam); to restore, uncomment and set MIRI / box / zoom back to indices 2 / 3 / 3:
     <div class=fragment data-fragment-index=1><img src="assets/hfs_builds/sgrb2n_6GHz_budaiev2026.png"><span class=tag>VLA 6&nbsp;GHz: ionized gas. Orange: MIRI 25&nbsp;&micro;m</span></div>
-    <div class=fragment data-fragment-index=2><img src="assets/hfs_builds/sgrb2n_miri_sio_budaiev2026.png"><span class=tag>MIRI 25 / 12.8 / 7.7&nbsp;&micro;m. Red / blue: SiO lobes (ACES). White: 3&nbsp;mm</span></div>
-    <div class="fragment box" data-fragment-index=3 style="left:37.4%; top:33.1%; width:28.5%; height:28.6%;"></div>
+    -->
+    <div class=fragment data-fragment-index=1><img src="assets/hfs_builds/sgrb2n_miri_sio_budaiev2026.png"><span class=tag>MIRI 25 / 12.8 / 7.7&nbsp;&micro;m. Red / blue: SiO lobes (ACES). White: 3&nbsp;mm</span></div>
+    <div class="fragment box" data-fragment-index=2 style="left:37.4%; top:33.1%; width:28.5%; height:28.6%;"></div>
   </div>
   <img class=b2n-bar src="dropbox_only/hfs_extreme_assets/schworer_fig1_scalebar.png">
   <div class=b2n-col>
@@ -334,9 +336,10 @@ we don't know what assembles these most massive filaments, but it doesn't look l
       SiO: ACES, <a href="https://ui.adsabs.harvard.edu/abs/2026MNRAS.552ag377L/abstract">Longmore+ 2026</a>, <a href="https://ui.adsabs.harvard.edu/abs/2026MNRAS.552ag255L/abstract">Lu+ 2026</a>
       </p>
     </div>
-    <figure class="b2n-zoom fragment" data-fragment-index=3><img src="assets/hfs_builds/sgrb2n_sio_masers_budaiev2025.png"><figcaption>Box: SiO 5&ndash;4 lobes + H<sub>2</sub>O masers (color&nbsp;=&nbsp;velocity) on VLA 22&nbsp;GHz (Budaiev+ 2025)</figcaption></figure>
+    <figure class="b2n-zoom fragment" data-fragment-index=2><img src="assets/hfs_builds/sgrb2n_sio_masers_budaiev2025.png"><figcaption>Box: SiO 5&ndash;4 lobes + H<sub>2</sub>O masers (color&nbsp;=&nbsp;velocity) on VLA 22&nbsp;GHz (Budaiev+ 2025)</figcaption></figure>
   </div>
-  <aside class=notes>(2026-11-28) Same sky frame as slide 4: the hub does not move between the two slides.  The panels' box comes from fitting the 3 mm panel to the 3 mm channel of slide 4's RGB build (the same ALMA long-baseline data): 48.94 px/arcsec, where the panels' own 5 arcsec bar implies 49.80 (the fit is clearly better; free x / y scales agree to 0.1%).  Script: hfs_2026_scripts/local_only/sgrb2n_frame_registration.py.
+  <aside class=notes>(2026-11-28) Build is now 3 mm -> MIRI -> box + zoom; the 6 GHz step is skipped (commented out in the stack), so "Fragment 3" below is now fragment 2.
+    (2026-11-28) Same sky frame as slide 4: the hub does not move between the two slides.  The panels' box comes from fitting the 3 mm panel to the 3 mm channel of slide 4's RGB build (the same ALMA long-baseline data): 48.94 px/arcsec, where the panels' own 5 arcsec bar implies 49.80 (the fit is clearly better; free x / y scales agree to 0.1%).  Script: hfs_2026_scripts/local_only/sgrb2n_frame_registration.py.
     Build (2026-11-27): 3 mm dust, then 6 GHz free-free, then MIRI; all three are the published Budaiev+ 2026 panels, cropped to the same axes (north up, 5 arcsec = 0.2 pc).  The orange contours on the radio layers are the MIRI 25 micron emission, so the audience can see that the 25 micron lobes have no 3 mm or 6 GHz counterpart.  Fragment 3: the dashed box is the field of the Budaiev+ 2025 SiO/maser map (also north up), placed by matching three compact 3 mm sources; good to ~0.1 arcsec.
     The arXiv file is called N_22GHz_ but the published caption says VLA 6 GHz (Meng+ 2022); the slide follows the caption [check with Nazar].  The zoom's background is 22 GHz (Budaiev+ 2025 caption).  Doppler colors agree: blueshifted SiO (5-55 km/s) to the SE, redshifted to the NW, in both ACES and the 5-4 map.
     Replaced the draft MIRI image (assets/Nazar/N_Miri_ALMAcont_and_outflow.png), which is rotated ~90 deg from the published north-up frame.

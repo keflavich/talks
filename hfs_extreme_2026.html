@@ -124,28 +124,24 @@
     .reveal .b2n .b2n-card img { position:absolute; left:-13.29px; top:1px; width:539.78px; height:581.95px; margin:0; max-width:none; max-height:none; border:0; box-shadow:none; background:none; }
     .reveal .disc.b2n .refs { left:506px; right:0; top:640px; bottom:auto; padding:2px 6px 5px 10px; background:#fff; border-radius:0 0 0 5px; z-index:2; font-size:11.5px; white-space:nowrap; }
     .b2n .b2n-cap { position:absolute; left:10px; top:738px; z-index:2; font-size:16px; color:#ddd; }
-    /* (2026-11-28) slide 4 build (fragment 2): the Sgr B2 N continuum RGB on the backdrop's own 1201 x 835 pixel grid, so it takes the
-       identical .b2n-bg box; z 1, over the backdrop (0) and under the card (2).  The backdrop's 2.5" = 0.1 pc bar as a white RGBA overlay
-       (schworer_fig1_scalebar.png, also fragment 2) sits over both, so the bar survives the build and shows at the same place on slide 5.
-       Registration: hfs_2026_scripts/local_only/sgrb2n_frame_registration.py. */
-    .reveal section.b2n img.b2n-bg.b2n-rgb { z-index:1; }
-    .reveal section.b2n img.b2n-sbar { position:absolute; left:714.08px; top:669.59px; width:172.91px; height:85.54px; margin:0; max-width:none; max-height:none; border:0; box-shadow:none; background:none; z-index:1; }
-    /* (2026-11-28) slide 5 mirrors slide 4: the Budaiev+ 2026 stack (1000 x 956 panels) on slide 4's frame, fit to the RGB's 3 mm channel
-       (48.94 px/arcsec in panel px), so the core lands at slide (235.3, 449.8) as on slide 4.  The layer tags sit at slide (10, 738), where
-       slide 4's caption is: offset (10 + 450.93, 738 + 130.94) inside the stack.  Text, zoom and refs in a white card at x >= 506 that ends
-       above the scale bar (y ~ 665). */
-    .reveal .b2n .stack.b2n-stack { position:absolute; left:-450.93px; top:-130.94px; width:1323.07px; height:1264.85px; margin:0; z-index:0; }
-    .reveal .b2n .b2n-stack img { max-width:none; }  /* white.css caps img at 95% outside a figure, which squeezed the panels 5% in x */
-    .b2n .b2n-stack .tag { top:868.94px; left:460.93px; font-size:16px; white-space:nowrap; }
-    /* the column is three white pieces (bullets; zoom, fragment 3; refs) with no gaps, so before fragment 3 the stack shows between them */
-    .b2n .b2n-tcol { position:absolute; left:506px; top:62px; width:518px; z-index:2; }
-    .b2n .b2n-tcol > * { background:#fff; margin:0; box-sizing:border-box; }
-    .b2n .b2n-tcol > :first-child { border-top-left-radius:5px; }
-    .b2n .b2n-tcol > :last-child { border-bottom-left-radius:5px; }
-    .reveal section.b2n .b2n-tcol ul { margin:0; padding:8px 12px 4px 1.6em; color:#222; }
-    .reveal section.b2n .b2n-tcol li { color:#222; }
-    .reveal .b2n .b2n-tcol figure { padding:6px 4px 2px 4px; }
-    .reveal .disc.b2n .b2n-tcol .refs { position:static; padding:4px 10px 5px 10px; white-space:normal; }
+    /* (2026-11-28) slide 4 build 2 + slide 5: one sky frame (hfs_2026_scripts/local_only/sgrb2n_frame_registration.py).
+       b2n-rgb = SgrB2N_RGB.png resampled onto the backdrop's own pixel grid, so it takes the backdrop's box; b2n-bar = the
+       backdrop's 2.5" = 0.1 pc bar as a white overlay, kept above the RGB and on slide 5.  Slide 5's stack: the Budaiev+ 2026
+       panels at 48.94 px/arcsec (fit of their 3 mm panel to the RGB's 3 mm), so the hub stays at slide (235, 450). */
+    .reveal section.b2n img.b2n-rgb { z-index:1; }
+    .reveal section.b2n img.b2n-bar { position:absolute; left:714.09px; top:669.59px; width:172.91px; height:85.54px; margin:0; max-width:none; max-height:none; border:0; box-shadow:none; background:none; z-index:1; }
+    .reveal .disc.b2n .stack.b2n-stack { position:absolute; left:-450.92px; top:-130.94px; width:1323.07px; height:1264.85px; margin:0; z-index:0; clip-path:inset(0 32px 0 0); }   /* clip: the panels' right axis ticks */
+    .reveal .disc.b2n .stack.b2n-stack img { max-width:none; }
+    .reveal .disc.b2n .stack.b2n-stack .tag { left:460.92px; top:866.94px; font-size:15px; }   /* slide (10, 736) */
+    .b2n .b2n-col { position:absolute; left:506px; top:62px; width:518px; display:flex; flex-direction:column; gap:8px; z-index:2; }
+    .b2n .b2n-col > * { background:#fff; border-radius:5px 0 0 5px; box-sizing:border-box; }
+    .b2n .b2n-txt { padding:8px 10px 6px 12px; color:#222; }   /* the black background makes reveal set white text */
+    .reveal .b2n .b2n-txt ul { font-size:19px; line-height:1.28; margin:0 0 0 1.1em; }
+    .reveal .b2n .b2n-txt li { margin-bottom:4px; }
+    .b2n .b2n-refs { font-size:11.5px; line-height:1.3; color:#888; margin:4px 0 0 0; }
+    .reveal .b2n .b2n-refs a { color:#4a6a8a; }
+    .reveal .disc.b2n figure.b2n-zoom { flex:0 0 auto; margin:0; padding:7px 10px 5px 10px; }
+    .reveal .disc.b2n figure.b2n-zoom img { width:430px; max-height:none; }
     .figslide .figstack > div.hz-t { top:39.52px; width:396.09px; height:396.09px; overflow:hidden; transform-origin:50% 50%; opacity:0; transition:opacity .2s ease; }
     .figslide .figstack > div.hz-t > img { top:-39.52px; width:1000px; height:486px; }
     .figslide .figstack > div.hz-tw51   { left:49.84px;  transform:scale(.333333); }                     .figslide .figstack > div.hz-tw51 > img   { left:-49.84px; }
@@ -270,7 +266,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <div class="fragment ostar" data-fragment-index=2 style="left:510.05px;">Sgr&nbsp;B2&nbsp;N: filaments into the hub (box)<div class=osub>Schw&ouml;rer+&nbsp;2019: 242&nbsp;GHz continuum (green), CH<sub>3</sub>OCHO (red), C<sub>2</sub>H<sub>5</sub>CN (blue); box 0.68&nbsp;&times;&nbsp;0.47&nbsp;pc</div></div>
   <aside class=notes>Here are the filamentary systems: arguably hub-filament systems.  Same frame as the last step of slide 2, same 6 x 6 pc and pc axes.
     Build.  (1) W51: ALMA-IMF N2H+ 1-0, 12 m, the W51-E and W51-IRS2 mosaics, same velocity RGB in both: blue 46-52, green 52-58, red 59-65 km/s (colloquium_assets/W51-IRS2_B3_spw0_12M_n2hp.image.rgb.png and assets/hfs_ridges/W51-E_B3_spw0_12M_n2hp.image.rgb.png, both from ~/work/alma-imf/analysis/n2hp_pretty_pictures.py).  Merged like the continuum: each pixel from the nearer field centre, blended over 0.15 pc across the dividing line.  The two PNGs were stretched separately and W51-E is noisier, so W51-E's colors are matched to IRS2's channel by channel over the overlap (a display stretch only); the remaining seam is a change in noise texture.  It covers the continuum and the N(H2) contours inside its footprint; the labels stay on top.
-    (2) Sgr B2 N: Schwörer+ 2019 (2019A&amp;A...628A...6S) Fig. 1 in the white box (17.05 x 11.86 arcsec = 0.68 x 0.47 pc at 8.2 kpc): 242 GHz continuum green, CH3OCHO red, C2H5CN blue (peak intensities).  Their filaments are 0.10-0.30 pc long; the whole system fits in the box.  Next click: the box's picture grows into the left figure of slide 4 (reveal auto-animate, data-id sgrb2n-schworer; the rest of slide 4 fades in).
+    (2) Sgr B2 N: Schwörer+ 2019 (2019A&amp;A...628A...6S) Fig. 1 in the white box (17.05 x 11.86 arcsec = 0.68 x 0.47 pc at 8.2 kpc): 242 GHz continuum green, CH3OCHO red, C2H5CN blue (peak intensities).  Their filaments are 0.10-0.30 pc long; the whole system fits in the box.  Next click: the box's picture grows into slide 4's full-height backdrop (reveal auto-animate, data-id sgrb2n-schworer; the rest of slide 4 fades in).
     Registration: neither figure has a WCS.  Each N2H+ RGB is fit to its cube grid by cross-correlation with the N2H+ peak map of the same cube (scales equal in x and y to 0.1%, centres within 0.1 arcsec); where the two fields overlap their filaments line up with no relative shift (to 0.004 pc).  Schwörer Fig. 1 is placed from the caption's core position (17:47:19.87 -28:22:18.43) and its 2.5 arcsec bar, north up assumed.
     Next: zoom on each.  W51 has no published inflow rate along these filaments (ADS, 2026-11-28); slide 4 puts Sgr B2 N's rates in context.</aside>
 </section>
@@ -278,12 +274,11 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 <section id=4-inflow-rates-sgrb2n-vs-meeting class="disc b2n" data-auto-animate data-background-color="#000">
     <h4> Sgr&nbsp;B2 is off the charts: $\dot{M}\sim0.1\mathrm{M}_\odot\mathrm{~yr}^{-1}$ in $r\lesssim0.1 \mathrm{~pc}$</h4>
   <img class=b2n-bg data-id=sgrb2n-schworer src="dropbox_only/hfs_extreme_assets/figures__sgrb2n_filamentaryaccretion.png">
-  <!-- (2026-11-28) build: the Sgr B2 N continuum RGB, same frame as the backdrop (CSS .b2n-rgb, .b2n-sbar) -->
-  <img class="b2n-bg b2n-rgb fragment" data-fragment-index=2 src="dropbox_only/hfs_extreme_assets/figures__SgrB2N_RGB_schworerframe.png">
-  <img class="b2n-sbar fragment" data-fragment-index=2 src="dropbox_only/hfs_extreme_assets/schworer_fig1_scalebar.png">
   <div class="b2n-cap fragment fade-out" data-fragment-index=2>Sgr&nbsp;B2&nbsp;N: filaments into the hub</div>
-  <div class="b2n-cap fragment" data-fragment-index=2>red / green / blue: VLA 7&nbsp;mm <span class=chk>[check]</span> / ALMA 3&nbsp;mm / ALMA 1.3&nbsp;mm continuum</div>
   <div class="b2n-card fragment" data-fragment-index=1><img src="assets/hfs_ridges/inflow_rates_sgrb2n_vs_iaus412.png"></div>
+  <img class="fragment b2n-bg b2n-rgb" data-fragment-index=2 src="dropbox_only/hfs_extreme_assets/figures__SgrB2N_RGB_schworerframe.png">
+  <img class="fragment b2n-bar" data-fragment-index=2 src="dropbox_only/hfs_extreme_assets/schworer_fig1_scalebar.png">
+  <div class="b2n-cap fragment" data-fragment-index=2>Same field, continuum: VLA 7&nbsp;mm / ALMA 3&nbsp;mm / ALMA 1.3&nbsp;mm (red / green / blue)</div>
   <div class="refs fragment" data-fragment-index=1>
     <a href="https://ui.adsabs.harvard.edu/abs/2019A%26A...628A...6S/abstract">Schw&ouml;rer+ 2019</a>;
     <a href="https://ui.adsabs.harvard.edu/abs/2026ApJ...999..180G/abstract">Gupta+ 2026</a>;
@@ -308,36 +303,43 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Serpens South (Moharana, T6): JCMT C18O, median ~20 Msun/Myr per filament (their published TRAO-FUNS IV median for W40 + Serpens South: ~35 Msun/Myr).
     Caveat: only Sgr B2 N, G318 and G305 use the same estimator and inclination; the others measure different things (global infall, envelope infall).  The factor ~2 from inclination does not close the gap at the top; the exact ratios are uncertain at that level.
     Totals: Sgr B2 N is 10-20x G318 and G328, 30-60x SDC335, 400-800x Cep A.
-    Left figure: the local-only Sgr B2 N accretion-flow figure (NSF proposal): red, accretion-flow line; blue, hot-core line; green, dust continuum.  It is pixel for pixel Schwörer+ 2019 Fig. 1 (the picture in the box on slide 3), and on entry from slide 3 it grows out of that box into the full-height backdrop (auto-animate).  Its own scale bar (2.5" = 0.1 pc) shows below the chart card.
-    Build (2026-11-28), fragment 2: the Sgr B2 N continuum RGB fades in over the backdrop, on the backdrop's own pixel grid (hfs_2026_scripts/local_only/sgrb2n_frame_registration.py: anchored by the RGB's AVM sky coordinates and the backdrop's circle at 17:47:19.87 -28:22:18.43; the RGB's 1.3 mm and 3 mm peaks, smoothed to 0.4", sit within 0.04" of it).  Red: VLA, file SGRB2N-2012-Q.DePree_K.recentered.fits, probably Q band (7 mm), De Pree+ 2015 [check]; green / blue: ALMA 3 mm / 1.3 mm long-baseline continuum (Ginsburg+ 2018; Budaiev+ 2024).  The backdrop's scale bar is a separate overlay that fades in with the RGB (not on entry, so it does not appear ahead of the 3 -> 4 auto-animate), so the bar stays through the build.  The chart card stays up [check with Adam: fade it out on the build?].</aside>
+    Backdrop: the local-only Sgr B2 N accretion-flow figure (NSF proposal): red, accretion-flow line; blue, hot-core line; green, dust continuum.  It is pixel for pixel Schwörer+ 2019 Fig. 1 (the picture in the box on slide 3), and on entry from slide 3 it grows out of that box into the full-height backdrop (auto-animate).  Its own scale bar (2.5" = 0.1 pc) shows below the chart card.
+    Build 2 (2026-11-28): the same field in continuum, ~/work/sgrb2/alma_lb/figures/SgrB2N_RGB.png (analysis/threecolorfigure.py): red = VLA 45 GHz (7 mm), Oct 2012 (De Pree+ 2015 data [check]); green / blue = ALMA 95 GHz and Band 6 long-baseline continuum, Sept 2017, ~0.07 arcsec (Ginsburg+ 2018 / Budaiev+ 2024 [check which to cite]).  Resampled onto the backdrop's pixel grid through the PNG's AVM WCS, anchored on the backdrop's core circle (17:47:19.87 -28:22:18.43); its 1.3 and 3 mm peaks, smoothed to 0.4 arcsec, fall within 0.04 arcsec of that point.  Script: hfs_2026_scripts/local_only/sgrb2n_frame_registration.py.  The chart card stays on top.</aside>
 </section>
 
 <section id=5-outflow-escape-valve class="disc b2n" data-background-color="#000">
   <h4>Sgr B2N drives an outflow: feedback escape valve</h4>
   <!-- (2026-11-27) build: 3 mm -> 6 GHz -> MIRI share one north-up frame (Budaiev+ 2026 Fig. SgrB2_N_multipanel, published arXiv:2509.11771 panels cropped to the axes); fragment 3 = footprint box + SiO/maser zoom (Budaiev+ 2025, north up), box placed by matching 3 compact 3 mm sources (~0.1 arcsec) -->
-  <!-- (2026-11-28) layout mirrors slide 4 (CSS .b2n-stack, .b2n-tcol): the stack on slide 4's frame, layer tags bottom left, slide 4's scale bar; bullets, zoom and refs in the right card -->
+  <!-- (2026-11-28) moved here from after the W51 e2w slides and set in slide 4's sky frame (same scale and position as its backdrop
+       and RGB build), so the hub stays put from slide 4; layout as slide 4: images behind, white cards on the right.  The Budaiev
+       panels' own 5" bars fall off the slide; the bar shown is slide 4's (2.5" = 0.1 pc). -->
   <div class="stack b2n-stack">
-    <div><img src="assets/hfs_builds/sgrb2n_3mm_budaiev2026.png"><span class=tag>ALMA 3&nbsp;mm: dust; orange contours: MIRI 25&nbsp;&micro;m</span></div>
-    <div class=fragment data-fragment-index=1><img src="assets/hfs_builds/sgrb2n_6GHz_budaiev2026.png"><span class=tag>VLA 6&nbsp;GHz: ionized gas; orange contours: MIRI 25&nbsp;&micro;m</span></div>
-    <div class=fragment data-fragment-index=2><img src="assets/hfs_builds/sgrb2n_miri_sio_budaiev2026.png"><span class=tag>MIRI 25 / 12.8 / 7.7&nbsp;&micro;m; red/blue: SiO lobes (ACES); white: 3&nbsp;mm</span></div>
-    <div class="fragment box" data-fragment-index=3 style="left:37.4%; top:33.1%; width:28.5%; height:28.6%;"></div>
+    <div><img src="assets/hfs_builds/sgrb2n_3mm_budaiev2026.png"><span class=tag>ALMA 3&nbsp;mm: dust. Orange: MIRI 25&nbsp;&micro;m</span></div>
+    <!-- (2026-11-28) 6 GHz step skipped (Adam); to restore, uncomment and set MIRI / box / zoom back to indices 2 / 3 / 3:
+    <div class=fragment data-fragment-index=1><img src="assets/hfs_builds/sgrb2n_6GHz_budaiev2026.png"><span class=tag>VLA 6&nbsp;GHz: ionized gas. Orange: MIRI 25&nbsp;&micro;m</span></div>
+    -->
+    <div class=fragment data-fragment-index=1><img src="assets/hfs_builds/sgrb2n_miri_sio_budaiev2026.png"><span class=tag>MIRI 25 / 12.8 / 7.7&nbsp;&micro;m. Red / blue: SiO lobes (ACES). White: 3&nbsp;mm</span></div>
+    <div class="fragment box" data-fragment-index=2 style="left:37.4%; top:33.1%; width:28.5%; height:28.6%;"></div>
   </div>
-  <img class=b2n-sbar src="dropbox_only/hfs_extreme_assets/schworer_fig1_scalebar.png">
-  <div class=b2n-tcol>
-    <ul>
+  <img class=b2n-bar src="dropbox_only/hfs_extreme_assets/schworer_fig1_scalebar.png">
+  <div class=b2n-col>
+    <div class=b2n-txt>
+      <ul>
       <li>Radiation leaves Sgr&nbsp;B2&nbsp;N along the outflow cavities, despite central N(H<sub>2</sub>)&nbsp;&sim;&nbsp;10<sup>25</sup>&nbsp;cm<sup>&minus;2</sup></li>
       <li>The outflow is an outlet; inflow channels are dense</li>
-    </ul>
-    <figure class=fragment data-fragment-index=3 style="--fig-h:330px;"><img src="assets/hfs_builds/sgrb2n_sio_masers_budaiev2025.png"><figcaption>Box: SiO 5&ndash;4 lobes + H<sub>2</sub>O masers (color&nbsp;=&nbsp;velocity) on VLA 22&nbsp;GHz (Budaiev+ 2025)</figcaption></figure>
-    <div class=refs>
+      </ul>
+      <p class=b2n-refs>
       <a href="https://ui.adsabs.harvard.edu/abs/2026AJ....172...51B/abstract">Budaiev+ 2026</a>;
       <a href="https://ui.adsabs.harvard.edu/abs/2025ApJ...989...52B/abstract">Budaiev+ 2025</a>;
       3&nbsp;mm: <a href="https://ui.adsabs.harvard.edu/abs/2024ApJ...961....4B/abstract">Budaiev+ 2024</a>, <a href="https://ui.adsabs.harvard.edu/abs/2018ApJ...853..171G/abstract">Ginsburg+ 2018</a>;
       6&nbsp;GHz: <a href="https://ui.adsabs.harvard.edu/abs/2022A%26A...666A..31M/abstract">Meng+ 2022</a>;
       SiO: ACES, <a href="https://ui.adsabs.harvard.edu/abs/2026MNRAS.552ag377L/abstract">Longmore+ 2026</a>, <a href="https://ui.adsabs.harvard.edu/abs/2026MNRAS.552ag255L/abstract">Lu+ 2026</a>
+      </p>
     </div>
+    <figure class="b2n-zoom fragment" data-fragment-index=2><img src="assets/hfs_builds/sgrb2n_sio_masers_budaiev2025.png"><figcaption>Box: SiO 5&ndash;4 lobes + H<sub>2</sub>O masers (color&nbsp;=&nbsp;velocity) on VLA 22&nbsp;GHz (Budaiev+ 2025)</figcaption></figure>
   </div>
-  <aside class=notes>Frame (2026-11-28): the same frame as slide 4: the Budaiev+ 2026 panels fit against the Sgr B2 N RGB's 3 mm channel (48.94 px/arcsec in panel px, match correlation 0.75; the panels' own 5" bar implies 49.80 and matches worse), so the core lands at the same slide position as on slide 4, and slide 4's 2.5" = 0.1 pc bar is valid here (hfs_2026_scripts/local_only/sgrb2n_frame_registration.py).  North up.
+  <aside class=notes>(2026-11-28) Build is now 3 mm -> MIRI -> box + zoom; the 6 GHz step is skipped (commented out in the stack), so "Fragment 3" below is now fragment 2.
+    (2026-11-28) Same sky frame as slide 4: the hub does not move between the two slides.  The panels' box comes from fitting the 3 mm panel to the 3 mm channel of slide 4's RGB build (the same ALMA long-baseline data): 48.94 px/arcsec, where the panels' own 5 arcsec bar implies 49.80 (the fit is clearly better; free x / y scales agree to 0.1%).  Script: hfs_2026_scripts/local_only/sgrb2n_frame_registration.py.
     Build (2026-11-27): 3 mm dust, then 6 GHz free-free, then MIRI; all three are the published Budaiev+ 2026 panels, cropped to the same axes (north up, 5 arcsec = 0.2 pc).  The orange contours on the radio layers are the MIRI 25 micron emission, so the audience can see that the 25 micron lobes have no 3 mm or 6 GHz counterpart.  Fragment 3: the dashed box is the field of the Budaiev+ 2025 SiO/maser map (also north up), placed by matching three compact 3 mm sources; good to ~0.1 arcsec.
     The arXiv file is called N_22GHz_ but the published caption says VLA 6 GHz (Meng+ 2022); the slide follows the caption [check with Nazar].  The zoom's background is 22 GHz (Budaiev+ 2025 caption).  Doppler colors agree: blueshifted SiO (5-55 km/s) to the SE, redshifted to the NW, in both ACES and the 5-4 map.
     Replaced the draft MIRI image (assets/Nazar/N_Miri_ALMAcont_and_outflow.png), which is rotated ~90 deg from the published north-up frame.

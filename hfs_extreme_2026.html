@@ -54,7 +54,7 @@
     .reveal .disc table td:first-child { text-align:left; color:#444; white-space:nowrap; }
     .disc td.lose { color:#b5381f; } .disc td.win { color:#1c6b3a; }
     .disc .lbl { font-size:15px; color:#777; font-weight:normal; }
-    .disc .bkup { position:absolute; top:2px; right:8px; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#aaa; }  /* (2026-11-27) tag on backup slides 17-22 */
+    .disc .bkup { position:absolute; top:2px; right:8px; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#aaa; }  /* (2026-11-27) tag on backup slides 25-30 */
     /* (2026-11-27) building images: .stack holds same-frame layers stacked in DOM order; each later fragment layer covers the earlier ones */
     .disc .stack { position:relative; margin:0 auto; }
     .disc .stack > div { position:absolute; top:0; left:0; width:100%; height:100%; }
@@ -62,17 +62,17 @@
     .disc .stack .tag { position:absolute; top:6px; left:6px; font-size:14px; line-height:1.3; color:#fff; background:rgba(0,0,0,.65); padding:1px 7px; border-radius:3px; }
     .disc .stack > div.box { border:2px dashed #fff; box-sizing:border-box; }
     .disc .stack > div.sbar { top:auto; left:auto; right:12px; bottom:10px; height:auto; border-top:3px solid #fff; color:#fff; font-size:15px; line-height:1.2; text-align:center; padding-top:2px; text-shadow:0 0 3px #000, 0 0 2px #000; }
-    /* (2026-11-28) full-bleed build (opener, slide 1) and same-frame builds on figure slides (slide 2): later fragment layers cover earlier ones */
+    /* (2026-11-28) full-bleed build (opener, slide 2) and same-frame builds on figure slides (slide 3): later fragment layers cover earlier ones */
     .reveal .bleed { position:absolute; top:0; left:0; width:1024px; height:768px; }
     .figslide .figstack { position:relative; width:1000px; height:486px; margin:125px auto 0 auto; }  /* 1842 x 896 px PNGs */
     .reveal .bleed > div, .figslide .figstack > div { position:absolute; top:0; left:0; width:100%; height:100%; }
     .reveal .bleed img, .figslide .figstack img { position:absolute; top:0; left:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; border:none; box-shadow:none; background:none; }
     /* (2026-11-28) animated hand-offs.  1 -> 2: fragment 4 highlights W51 + Sgr B2; fragment 5 pops up Sgr B2 vs. NGC 4945 with both panels in place; fragment 6 flies those two gallery panels to where the
-       same sky sits on slide 2 (the 10 pc gallery field = the central 10 pc of each 18 pc panel), then slide 2's single-dish frame fades in under them, so the
-       slide change is seamless.  Slide 2: opens with the ALMA panels at 1/3 size in the dashed boxes (faded in on entry) and zooms them x3 to full size (fragment 1).
-       Geometry (slide px): gallery panels 188.57 px = 10 pc at (0, 579.43) and (386.29, 579.43); slide 2 panels 396.09 px = 18 pc at (61.84, 164.52)
+       same sky sits on slide 3 (the 10 pc gallery field = the central 10 pc of each 18 pc panel), then slide 3's single-dish frame fades in under them, so the
+       slide change is seamless.  Slide 3: opens with the ALMA panels at 1/3 size in the dashed boxes (faded in on entry) and zooms them x3 to full size (fragment 1).
+       Geometry (slide px): gallery panels 188.57 px = 10 pc at (0, 579.43) and (386.29, 579.43); slide 3 panels 396.09 px = 18 pc at (61.84, 164.52)
        and (510.05, 164.52) [PNG spines at (91.8, 72.8) / (917.4, 72.8), 729.6 px, shown at 1000/1842].  Sgr B2: the gallery centre is
-       (+0.04 E, +0.96 N) pc from slide 2's panel centre; its ALMA box is 1.145 pc N.  Triggers are empty 'fragment custom' elements read with :has(). */
+       (+0.04 E, +0.96 N) pc from slide 3's panel centre; its ALMA box is 1.145 pc N.  Triggers are empty 'fragment custom' elements read with :has(). */
     .hz-layer { position:absolute; top:0; left:0; width:1024px; height:768px; pointer-events:none; }
     .hz-layer > * { position:absolute; }
     .hz-gal .hz-dim { top:0; left:0; width:1024px; height:768px; background:#fff; opacity:0; transition:opacity .4s ease; }
@@ -90,7 +90,7 @@
     .hz-gal:has(.hz-zoom.visible) .hz-w51   { transform:translate(149.86px,-326.89px) scale(1.16693); }
     .hz-gal:has(.hz-zoom.visible) .hz-sgrb2 { transform:translate(210.95px,-348.06px) scale(1.16693); }
     .hz-gal:has(.hz-zoom.visible) .hz-col, .hz-gal:has(.hz-zoom.visible) .hz-src { opacity:1; transition:opacity .5s ease 1.2s; }
-    /* (2026-11-28) slide 1 fragment 5: Sgr B2 vs. NGC 4945 over the dimmed gallery; W51 + Sgr B2 panels stay put (bottom row, y >= 579).
+    /* (2026-11-28) slide 2 fragment 5: Sgr B2 vs. NGC 4945 over the dimmed gallery; W51 + Sgr B2 panels stay put (bottom row, y >= 579).
        The figure is emig_cont_n4945.png (the Ascona 2022 slide 13 figure without its Sgr B2 copy); the red 10 pc box on its 93 GHz panel
        is joined to the gallery's own Sgr B2 panel.  Numbers: hfs_2026_scripts/ngc4945_box_geometry.py */
     .hz-gal .hz-sb { left:4px; top:10px; width:760px; height:500px; }
@@ -99,12 +99,12 @@
     .hz-gal .hz-sbt { left:766px; top:142px; width:254px; box-sizing:border-box; padding:10px 10px 12px 10px; background:rgba(255,255,255,.96); border-radius:4px; font-size:30px; line-height:1.25; color:#222; text-align:left; }  /* (2026-11-28) near-opaque white behind the text */
     .hz-gal .hz-sbc { margin-top:16px; font-size:14px; line-height:1.3; color:#666; }
     .hz-gal .chk, .hz-ridge .chk { color:#d33; font-size:80%; font-weight:bold; vertical-align:super; }
-    /* (2026-11-28) slide 2: O-star best guess under each ALMA panel (panels 396.09 px wide at x = 61.84 / 510.05; axis label ends near y = 611) */
+    /* (2026-11-28) slide 3: O-star best guess under each ALMA panel (panels 396.09 px wide at x = 61.84 / 510.05; axis label ends near y = 611) */
     .hz-ridge .ostar { position:absolute; top:612px; width:396px; text-align:center; font-size:20px; line-height:1.3; color:#222; }
     .hz-ridge .ostar .osub { margin-top:3px; font-size:13px; line-height:1.3; color:#666; }
     .hz-ridge .ostar sub { font-size:85%; vertical-align:-0.2em; }
     .reveal .hz-ridge .ostar.fragment.visible { transition:opacity .4s ease 1.0s, visibility 0s; }
-    /* (2026-11-28) slide 3: the filamentary systems over the slide 2 ALMA frame; captions in the slide 2 O-star slots */
+    /* (2026-11-28) slide 4: the filamentary systems over the slide 3 ALMA frame; captions in the slide 3 O-star slots */
     .hz-hfs .hfs-h { position:absolute; top:46px; left:0; width:1024px; text-align:center; font-size:32px; color:#222; }
     .hz-hfs .ostar { position:absolute; top:612px; width:396px; text-align:center; font-size:20px; line-height:1.3; color:#222; }
     .hz-hfs .ostar .osub { margin-top:3px; font-size:13px; line-height:1.3; color:#666; }
@@ -112,9 +112,9 @@
     /* (2026-11-28) Schworer+ 2019 Fig. 1 over its white box in wb_hfs2.png (overlay extent 0.023 / -0.654 / 1.553 / 2.023 pc on the
        Sgr B2 panel -> slide px via the figure's fixed crop; hfs_2026_scripts/make_ridge_column.py: 706.57 / 229.47 / 44.69 x 31.00), inset
        0.45 px each side so the baked 0.8 pt white box line stays whole.  It carries data-id=sgrb2n-schworer,
-       so reveal auto-animate grows it into the same picture on slide 4. */
+       so reveal auto-animate grows it into the same picture on slide 5. */
     .reveal .hz-hfs img.hz-b2nfly { position:absolute; left:707.02px; top:229.92px; width:43.79px; height:30.10px; margin:0; max-width:none; max-height:none; border:0; box-shadow:none; background:none; z-index:5; }
-    /* (2026-11-28) slide 4: Schworer+ 2019 Fig. 1 (local PNG, 1201 x 835) as the backdrop, 768 px tall (x 0.919760).  The hub crop Adam
+    /* (2026-11-28) slide 5: Schworer+ 2019 Fig. 1 (local PNG, 1201 x 835) as the backdrop, 768 px tall (x 0.919760).  The hub crop Adam
        asked to keep whole (figure px x 212.7-753.6, y 207.9-792.1, found by template match) lands at slide x 1.0-498.5, y 191-729;
        the chart sits in a white card from x 506 that clips the chart PNG's left margin (content x 41-1255 of 1280 -> 0.4217 scale).
        The card ends above the figure's own 2.5" = 0.1 pc bar (slide x 720-882, y ~685-731), which stays visible. */
@@ -124,9 +124,9 @@
     .reveal .b2n .b2n-card img { position:absolute; left:-13.29px; top:1px; width:539.78px; height:581.95px; margin:0; max-width:none; max-height:none; border:0; box-shadow:none; background:none; }
     .reveal .disc.b2n .refs { left:506px; right:0; top:640px; bottom:auto; padding:2px 6px 5px 10px; background:#fff; border-radius:0 0 0 5px; z-index:2; font-size:11.5px; white-space:nowrap; }
     .b2n .b2n-cap { position:absolute; left:10px; top:738px; z-index:2; font-size:16px; color:#ddd; }
-    /* (2026-11-28) slide 4 build 2 + slide 5: one sky frame (hfs_2026_scripts/local_only/sgrb2n_frame_registration.py).
+    /* (2026-11-28) slide 5 build 2 + slide 6: one sky frame (hfs_2026_scripts/local_only/sgrb2n_frame_registration.py).
        b2n-rgb = SgrB2N_RGB.png resampled onto the backdrop's own pixel grid, so it takes the backdrop's box; b2n-bar = the
-       backdrop's 2.5" = 0.1 pc bar as a white overlay, kept above the RGB and on slide 5.  Slide 5's stack: the Budaiev+ 2026
+       backdrop's 2.5" = 0.1 pc bar as a white overlay, kept above the RGB and on slide 6.  Slide 6's stack: the Budaiev+ 2026
        panels at 48.94 px/arcsec (fit of their 3 mm panel to the RGB's 3 mm), so the hub stays at slide (235, 450). */
     .reveal section.b2n img.b2n-rgb { z-index:1; }
     .reveal section.b2n img.b2n-bar { position:absolute; left:714.09px; top:669.59px; width:172.91px; height:85.54px; margin:0; max-width:none; max-height:none; border:0; box-shadow:none; background:none; z-index:1; }
@@ -153,13 +153,13 @@
     .hz-ridge:has(.hz-alma.visible) .figstack > div.hz-t { transform:none; opacity:0; transition:transform 1.2s ease-in-out, opacity .3s ease 1.7s; }
     .hz-ridge .figstack > div.hz-alma { transition:opacity .3s ease .25s, visibility 0s linear .55s; }
     .hz-ridge .figstack > div.hz-alma.visible { transition:opacity .4s ease 1.0s, visibility 0s; }
-        /* (2026-11-28) slides 6 (W51-E zoom) and 7 (W51-IRS2 end state), class wzs: a 768 x 768 north-up image viewport on the left, white text column on the right.
-       Slide 6 (class wz) zooms through five levels; every number below is printed by hfs_2026_scripts/local_only/w51_zoom/make_w51e_zoom.py.
+        /* (2026-11-28) slides 8 (W51-E zoom) and 9 (W51-IRS2 end state), class wzs: a 768 x 768 north-up image viewport on the left, white text column on the right.
+       Slide 8 (class wz) zooms through five levels; every number below is printed by hfs_2026_scripts/local_only/w51_zoom/make_w51e_zoom.py.
        Each level is a 768 px layer (.wz-L0-4) holding its image and a dashed box drawn just outside the next level's field.  A future
        level waits in that box (translate + scale 1/S, transparent); on its trigger it fades in, then both layers scale by S about the box
        (the old one to translate + scale S) over 1.6 s, so they stay registered, and the old layer fades out after the zoom.  Labels, bars and
        tags (.wz-o0-4) are not scaled and show only at their own level.  Triggers: empty 'fragment custom' elements .wz-t1/2/3/5
-       (fragment 4 is the VLA contour image inside L3).  Slide 7 uses the same frame with plain fragment layers. */
+       (fragment 4 is the VLA contour image inside L3).  Slide 9 uses the same frame with plain fragment layers. */
     .reveal section.wzs h4 { position:relative; z-index:3; color:#fff; text-shadow:0 0 4px #000, 0 0 2px #000; }
     .wzs .wz-view { position:absolute; left:0; top:0; width:768px; height:768px; overflow:hidden; background:#000; }
     .wzs .wz-L { position:absolute; left:0; top:0; width:768px; height:768px; transform-origin:0 0; }
@@ -566,10 +566,10 @@
       96.67% { transform:translate(2.714px,2.714px) scale(0.992932); opacity:1; }
       100% { transform:translate(0.000px,0.000px) scale(1); opacity:1; }
     }
-    /* (2026-11-28) slide 6 steps 6-7, Adam: "zooming out to the full FOV (E+IRS2) N2H+ image, then pan over to W51-IRS2, _then_ switch
+    /* (2026-11-28) slide 8 steps 6-7, Adam: "zooming out to the full FOV (E+IRS2) N2H+ image, then pan over to W51-IRS2, _then_ switch
        to nircam".  .wz-t6: every level zooms out (wzA-*, 4.2 s) to the full W51-E + W51-IRS2 N2H+ field (.wz-Lw); .wz-t7: the camera pans
-       to W51-IRS2 and zooms in to slide 7's frame (wzB-*, 3 s; .wz-L7 = slide 7's bottom layer).  wzA-Lw stays in the list at t7 so a
-       step back does not replay the zoom.  Slide 7 (.ie) fades its NIRCam in over the same N2H+ image when it opens (.ie-in). */
+       to W51-IRS2 and zooms in to slide 9's frame (wzB-*, 3 s; .wz-L7 = slide 9's bottom layer).  wzA-Lw stays in the list at t7 so a
+       step back does not replay the zoom.  Slide 9 (.ie) fades its NIRCam in over the same N2H+ image when it opens (.ie-in). */
     .wz:has(.wz-t6.visible) .wz-L0 { animation:wzA-L0 4.2s linear both; }
     .wz:has(.wz-t6.visible) .wz-L1 { animation:wzA-L1 4.2s linear both; }
     .wz:has(.wz-t6.visible) .wz-L2 { animation:wzA-L2 4.2s linear both; }
@@ -589,7 +589,7 @@
     .wz:has(.wz-t7.visible) .wz-o7 { opacity:1; transition:opacity .4s ease 3s; }
     .reveal section.ie.present .ie-in { animation:ie-in .8s ease .1s backwards; }
     @keyframes ie-in { from { opacity:0; } to { opacity:1; } }
-    /* (2026-11-28) W49N stage-duration timeline (slide 14.2), drawn from Nony+ 2024 Fig. 5 numbers; 0-3.4e5 yr over x = 200-940 px (217.6 px per 1e5 yr) */
+    /* (2026-11-28) W49N stage-duration timeline (slide 21), drawn from Nony+ 2024 Fig. 5 numbers; 0-3.4e5 yr over x = 200-940 px (217.6 px per 1e5 yr) */
     .disc .w49tl { position:relative; width:960px; height:160px; margin:10px auto 0 auto; font-size:16px; line-height:1; color:#222; }
     .disc .w49tl > div { position:absolute; box-sizing:border-box; white-space:nowrap; }
     .disc .w49tl .lab { left:0; width:190px; height:30px; text-align:right; color:#444; padding-top:7px; font-size:17px; }
@@ -610,6 +610,13 @@
       <div class="slides">
 <section id=0-title>
   <h2>Star formation and hub-filament systems in extreme environments</h2>
+</section>
+
+<section id=1-handful-of-extreme-clouds>
+    There are only a handful of clouds in the Galaxy that are forming the most massive, luminous stars, $L\gtrsim10^6 \mathrm{L}_\odot$.
+
+    <br><br>
+    None exist in the local kiloparsec - the most massive stars in Orion are about 35 $\mathrm{M}_\odot$
 </section>
 
 <!--
@@ -639,18 +646,18 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 
 -->
 
-<!-- (2026-11-28) opener: 1 gallery build -> 2 (2-step build); the old 0.05 (now 22) moved to the backups. -->
-<!-- (2026-11-27) narrative spine, from Adam's rough slide plan above: now slides 1-16 (numbered 0.01-0.9 until 2026-11-28, when every id became its reveal index).
-     The numbered figure slides from 23 on are the library these draw on; each slide's notes list the library slides behind it. -->
-<section id=1-iaus412-gallery class=hz-gal>
-  <!-- (2026-11-28) opener, sets the context; full-bleed 4-step build; leads straight into 2.  Was backup 0.9.6 (old numbering).  Figure: hfs_2026_scripts/make_iaus412_gallery.py -->
+<!-- (2026-11-28) opener: 2 gallery build -> 3 (2-step build); the old 0.05 (now 30) moved to the backups. -->
+<!-- (2026-11-27) narrative spine, from Adam's rough slide plan above: now slides 1-24 (numbered 0.01-0.9 until 2026-11-28, when every id became its reveal index).
+     The numbered figure slides from 31 on are the library these draw on; each slide's notes list the library slides behind it. -->
+<section id=2-iaus412-gallery class=hz-gal>
+  <!-- (2026-11-28) opener, sets the context; full-bleed 4-step build; leads straight into 3.  Was backup 0.9.6 (old numbering).  Figure: hfs_2026_scripts/make_iaus412_gallery.py -->
   <div class=bleed>
     <div><img src="assets/hfs_builds/iaus412_gallery_1_authors.png"></div>
     <div class=fragment data-fragment-index=1><img src="assets/hfs_builds/iaus412_gallery_2_regions.png"></div>
     <div class=fragment data-fragment-index=2><img src="assets/hfs_builds/iaus412_gallery_3_common.png"></div>
     <div class=fragment data-fragment-index=3><img src="assets/hfs_builds/iaus412_gallery_4_w49res.png"></div>
   </div>
-  <!-- (2026-11-28) hand-off to 2 (CSS .hz-gal): (4) highlight W51 + Sgr B2; (5) Sgr B2 vs. NGC 4945 pops up (ascona2022_feedback #/13, its red box tied to the gallery's Sgr B2 panel), panels stay in place; (6) both fly to their places on 2, whose single-dish frame fades in under them -->
+  <!-- (2026-11-28) hand-off to 3 (CSS .hz-gal): (4) highlight W51 + Sgr B2; (5) Sgr B2 vs. NGC 4945 pops up (ascona2022_feedback #/13, its red box tied to the gallery's Sgr B2 panel), panels stay in place; (6) both fly to their places on 3, whose single-dish frame fades in under them -->
   <div class=hz-layer>
     <div class=hz-dim></div>
     <img class=hz-col src="assets/hfs_ridges/ridge_column_W51_SgrB2_wb_column.png">
@@ -662,10 +669,20 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     <div class="fragment fade-in-then-out hz-sbt" data-fragment-index=5>Sgr&nbsp;B2 is the most massive in our Galaxy, average or wimpy in starbursts.<div class=hz-sbc>NGC&nbsp;4945 (3.8&nbsp;Mpc): ALMA 93&nbsp;GHz free&#8209;free (<a href="https://ui.adsabs.harvard.edu/abs/2020ApJ...903...50E">Emig+&nbsp;2020</a>)</div></div>
     <i class="fragment custom hz-zoom" data-fragment-index=6></i>
   </div>
-  <aside class=notes>Opener.  The filaments and hubs of this symposium, all in the same 10 x 10 pc field, north up, ordered by distance (140 pc -> 11 kpc).  Herschel SPIRE 250 um.  5 pc bar top left; circle = the beam (drawn when it is at least a few pixels).
-    Build (region names and distances on every step): (1) each panel stretched on its own, plus the IAUS 412 speakers on each region.  (2) Same, speakers off.  (3) One common log intensity scale, 10 to 3e5 MJy/sr: about 1e4 MJy/sr at 250 um is N(H2) ~ 1e23 at 20 K [check].  (4) Common scale, every panel smoothed to W49A's physical resolution (18.1 arcsec at 11.1 kpc = 0.97 pc).  (5) W51 and Sgr B2 highlighted.  (6) Sgr B2 vs. a starburst: both panels stay in place and the NGC 4945 figure from ascona2022_feedback (slide 13, 'Sgr B2 is a template for clusters in starbursts') pops up over the dimmed gallery, without its own Sgr B2 copy: its red box points at the gallery's Sgr B2 panel; it goes away on the next step.  (7) Animated zoom into slide 2: the two panels fly to where the same sky sits on the next slide and grow x1.17 (the gallery is 18.9 px/pc, slide 2 is 22.0 px/pc), so each 10 pc gallery field becomes the central 10 pc of an 18 pc panel; slide 2's single-dish frame fades in under them (slide 2 itself opens one step on, with the dashed boxes).  W51 lands centred; the Sgr B2 gallery field is centred 0.96 pc north of the slide 2 panel centre.
+  <aside class=notes>
+
+      <!-- TODO: make this animation-in-the-notes work -->
+      <ul>
+          <li> Favorite regions with Herschel at 250um at 10 pc
+          <li class=fragment data-fragment-index=2> rescaled to same intensity (note some objects saturated) 
+          <li class=fragment data-fragment-index=3> smoothed to same resolution
+          <li class=fragment data-fragment-index=5> these touch on the scale of real starbursts, but still don't quite match
+      </ul>
+
+      Opener.  The filaments and hubs of this symposium, all in the same 10 x 10 pc field, north up, ordered by distance (140 pc -> 11 kpc).  Herschel SPIRE 250 um.  5 pc bar top left; circle = the beam (drawn when it is at least a few pixels).
+    Build (region names and distances on every step): (1) each panel stretched on its own, plus the IAUS 412 speakers on each region.  (2) Same, speakers off.  (3) One common log intensity scale, 10 to 3e5 MJy/sr: about 1e4 MJy/sr at 250 um is N(H2) ~ 1e23 at 20 K [check].  (4) Common scale, every panel smoothed to W49A's physical resolution (18.1 arcsec at 11.1 kpc = 0.97 pc).  (5) W51 and Sgr B2 highlighted.  (6) Sgr B2 vs. a starburst: both panels stay in place and the NGC 4945 figure from ascona2022_feedback (slide 13, 'Sgr B2 is a template for clusters in starbursts') pops up over the dimmed gallery, without its own Sgr B2 copy: its red box points at the gallery's Sgr B2 panel; it goes away on the next step.  (7) Animated zoom into slide 3: the two panels fly to where the same sky sits on the next slide and grow x1.17 (the gallery is 18.9 px/pc, slide 3 is 22.0 px/pc), so each 10 pc gallery field becomes the central 10 pc of an 18 pc panel; slide 3's single-dish frame fades in under them (slide 3 itself opens one step on, with the dashed boxes).  W51 lands centred; the Sgr B2 gallery field is centred 0.96 pc north of the slide 3 panel centre.
     Step 6: Sgr B2 is the most massive in our Galaxy, average or wimpy in starbursts.  The figure: Spitzer IRAC 8 um of NGC 4945 -> ALMA 93 GHz free-free at 2.2 pc (0.12 arcsec).  The red box on the 93 GHz panel is 10 pc on a side, the same field as the gallery's Sgr B2 panel, centered on the compact source at the SW end of the chain (the source the Ascona figure tied to Sgr B2); geometry from hfs_2026_scripts/ngc4945_box_geometry.py.  Emig+ 2020 (2020ApJ...903...50E): 27 bright compact 93 GHz sources, FWHM 1.4-4.0 pc, candidate super star clusters, log M*/Msun = 4.7-6.1 for a 5 Myr age, gas masses ~10x below the stellar masses.  Sgr B2 N or M would be one ordinary source in that list [check against the Sgr B2 N, M stellar masses].  (The galaxy is NGC 4945, not NGC 253; NGC 253's protoclusters are Leroy+ 2018.)
-    The point: on 10 pc scales the nearby filaments (0.1 pc wide) are faint threads; at 1 pc resolution they vanish, while W43, W51, Sgr B2 and W49A are bright at any resolution.  Then slide 2: the two extreme ones side by side.
+    The point: on 10 pc scales the nearby filaments (0.1 pc wide) are faint threads; at 1 pc resolution they vanish, while W43, W51, Sgr B2 and W49A are bright at any resolution.  Then slide 3: the two extreme ones side by side.
     Caveats: inner-Galaxy fields sit on a line-of-sight floor of ~1-2e3 MJy/sr (the CMZ ~1.3e4), so step 3 overstates their contrast with the nearby clouds; saturated SPIRE cores (W51, W49A, W33 Main, G328) are filled with the panel maximum, so their peaks are lower limits; Musca and Taurus are only partly covered at this field size.
     Panels (row by row), with the IAUS 412 talks: Taurus B211/B213 (Khanna; T51); Musca (Khanna; T51); Orion A ISF (Mallick; Puravankara; T20, T47); Serpens South (Moharana; Caza; Karam; T6, T7, T38); IC 5146 Streamer (Kauffmann; T32); Cepheus A (Panigrahy; Chakali; T29, T49); NGC 2316 (Sharma; T39); DR21 ridge (Li; Chenatil; Kauffmann; T22, T32, T36); Rosette (Kauffmann; T32); W33 (Böhm; Dewangan; Chenatil; T25, T35, T36); S309 / Bochum 6 (Aardra S; T46); G328.307+0.423 (Maity; T10); G318.049+0.086 (Gupta; T3); G148.24+0.41 hub (Rawat; T37); Sh 2-284 (NW rim) (Kaur; T34); W51 (this talk; T58); W43-MM1 (Motte; T19); Sgr B2 (this talk; T58); IRAS 19520+2759 (Pandey; T26); W49A (Kauffmann; T32).
     Panel: talk abstract number(s), distance source.
@@ -677,8 +694,9 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 </section>
 
 <!-- copied from (new) -->
-<section id=2-ridge-column-matchedscale class="figslide hz-ridge">
+<section id=3-ridge-column-matchedscale class="figslide hz-ridge">
   <!-- (2026-11-28) white background, DR21 box removed, color-coded contour key; build: single-dish N(H2) -> ALMA fields marked -> ALMA 3 mm.  Old black version: assets/hfs_ridges/ridge_column_W51_SgrB2_matchedscale.png -->
+  <!-- TODO: make the figures bigger - there is a lot of wasted whitespace.  We don't need the title space at all -->
   <div class=figstack>
     <div><img src="assets/hfs_ridges/ridge_column_W51_SgrB2_wb_column.png"></div>
     <div class=hz-cbox><img src="assets/hfs_ridges/ridge_column_W51_SgrB2_wb_columnbox.png"></div>
@@ -686,8 +704,10 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     <div class="hz-t hz-tw51"><img src="assets/hfs_ridges/ridge_column_W51_SgrB2_wb_alma.png"></div><div class="hz-t hz-tsgrb2"><img src="assets/hfs_ridges/ridge_column_W51_SgrB2_wb_alma.png"></div><!-- (2026-11-28) the ALMA panels: 1/3 size in the dashed boxes on entry, zoom x3 on the one fragment (CSS .hz-ridge) -->
   </div>
   <!-- (2026-11-28) O-star best guess per 6 x 6 pc ALMA panel; shown with the ALMA frame.  Derivation in the notes -->
-  <div class="fragment ostar" data-fragment-index=1 style="left:61.84px;">&asymp;20 O stars formed + &gtrsim;20 forming<div class=osub>best guess, &gt;20&nbsp;M<sub>&#9737;</sub>, from L<sub>IR</sub> and dense gas (Ginsburg+&nbsp;2016)</div></div>
-  <div class="fragment ostar" data-fragment-index=1 style="left:510.05px;">&asymp;20&ndash;55 O stars formed + &asymp;30&ndash;40 forming<span class=chk>[check]</span><div class=osub>best guess, &gt;20&nbsp;M<sub>&#9737;</sub>: 57 HII regions, 137 mm cores (Ginsburg+&nbsp;2018; Meng+&nbsp;2022; Budaiev+&nbsp;2024)</div></div>
+
+  <div class="fragment ostar" data-fragment-index=1 style="left:61.84px;">&asymp;20 O stars formed + &gtrsim;20 forming<div class=osub>&gt;20&nbsp;M<sub>&#9737;</sub>, from L<sub>IR</sub>=$2\times10^7$ and dense gas (Ginsburg+&nbsp;2016)</div></div>
+
+  <div class="fragment ostar" data-fragment-index=1 style="left:510.05px;">&asymp;50 O stars formed + tens more forming <div class=osub>&gt;20&nbsp;M<sub>&#9737;</sub>: 57 HII regions, 137 mm cores, $L_{IR}=3\times10^7$ (Ginsburg+&nbsp;2018; Meng+&nbsp;2022; Budaiev+&nbsp;2024)</div></div>
   <aside class=notes>Figure source (was the on-slide footnote): hfs_2026_scripts/make_ridge_column.py (W51: ATLASGAL, T=30 K; Sgr B2: SCUBA col. map; same pc and color scale | ALMA 3 mm, both at 0.02 pc).  The panel labels no longer give the beam: both ALMA panels are at the same 0.021 pc resolution (W51 smoothed from 0.28 to 0.80 arcsec).  Both ALMA panels carry a 1 pc scale bar.
     Build.  (Before this slide, the end of the gallery zoom) Single-dish N(H2) at matched physical scale, 18 x 18 pc each: W51 from ATLASGAL 870 um (optically thin, T = 30 K); Sgr B2 from the SCUBA 450/850 um column map with Herschel dust temperatures.  Contours 1e23 (cyan), 3e23 (light blue), 1e24 (white), also marked on the color bar.  W51 has one compact peak above 1e24; Sgr B2 has ~11 pc^2 above it.
     (1, on entry) Dashed boxes: the 6 x 6 pc fields of the next step, with the next step's ALMA panels already shown in them at 1/3 size.  (2) Animated zoom: the two ALMA panels grow x3 to full size, then the axes and color bar change over.
@@ -697,11 +717,12 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Figure: hfs_2026_scripts/make_ridge_column.py column|columnbox|alma.
     O stars, best guess inside each 6 x 6 pc ALMA panel (O = &gt;20 Msun, the cut used in Ginsburg+ 2016 and 2018), shown with step 2:
     W51: Ginsburg+ 2016 (2016A&amp;A...595A..27G, 'The FIR-deduced stellar mass'): L_IR = (2.0 +- 0.5)e7 Lsun within 2 pc (W51 Main + IRS2; a lower limit: saturated Hi-GAL pixels, no mid-IR) -&gt; M_cl = (6.7 +- 2.3)e3 Msun -&gt; N_O = 19 +- 6 (Kroupa IMF, Vacca+ 1996), a lower limit.  6 are spectroscopically confirmed (Figueredo+ 2008: 4; Barbosa+ 2008: 2).  Final mass &gt;= 7e3 + 5e4 Msun x SFE (&gt;= 10%) = 1.2e4 Msun: 'the ~20 O-stars presently formed, plus at least that many expected to form.'
+    <!-- TODO: back this up with the counts of HCHII/UCHII regions from my 2016 VLA paper.  Also, bring in new JWST data from Taehwa, use his Fig 15 and overlay the JWST data in a build.  I want to ask Taehwa for a better version of the CMD for showing the total number of massive stars.  Also want to see a set of cutouts like Fig 16 for those massives stars, especially the ones with orders-of-magnitude low measured Qlyc -->
     Sgr B2: Ginsburg+ 2018 catalog (2018ApJ...853..171G; SgrB2_ALMA_3mm_Mosaic/tables/continuum_photometry_forpub.csv): 194 of its 297 sources lie in the panel, including all 57 HII regions and 137 mm cores.  Formed: G18 assumed every HII region holds a &gt;20 Msun star (57, an upper bound); the free-free Lyman rates of Meng+ 2022 (2022A&amp;A...666A..31M; lower limits) put 14-20 of their 51 UCHII regions in the panel at O9-O9.5 V or earlier (log Q &gt;= 47.9 / 47.56), so 20-55.  Forming: G18 treat the cores as YSOs that will exceed ~8 Msun; for a Kroupa IMF to 120 Msun, 28% of stars &gt;8 Msun are &gt;20 Msun, so ~40; Budaiev+ 2024 (2024ApJ...961....4B) infer 2800 + 6900 Msun forming in N + M alone, ~30 at the W51 normalization (19 O stars per 6700 Msun).  [check]
     Comparison: W51 ~40, Sgr B2 ~50-95 in the same 6 x 6 pc.</aside>
 </section>
-<!-- (2026-11-28) the filamentary systems over the slide 2 ALMA frame, spatially matched.  Frames: hfs_2026_scripts/make_ridge_column.py hfs1|hfs2; registration in hfs_2026_scripts/ridge_hfs_overlays.py -->
-<section id=3-ridge-hfs-overlays class="figslide hz-hfs" data-auto-animate>
+<!-- (2026-11-28) the filamentary systems over the slide 3 ALMA frame, spatially matched.  Frames: hfs_2026_scripts/make_ridge_column.py hfs1|hfs2; registration in hfs_2026_scripts/ridge_hfs_overlays.py -->
+<section id=4-ridge-hfs-overlays class="figslide hz-hfs" data-auto-animate>
   <div class=hfs-h>W51-E, W51-IRS2, and Sgr B2N are (arguably) hub-filament systems</div>
   <div class=figstack>
     <div><img src="assets/hfs_ridges/ridge_column_W51_SgrB2_wb_alma.png"></div>
@@ -710,15 +731,15 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   </div>
   <img class="fragment hz-b2nfly" data-fragment-index=2 data-id=sgrb2n-schworer src="colloquium_assets/schworer2019_fig1.svg">
   <div class="fragment ostar" data-fragment-index=1 style="left:61.84px;">W51: N<sub>2</sub>H<sup>+</sup>&nbsp;1&ndash;0 filaments (ALMA-IMF)<div class=osub>W51-E + W51-IRS2 12&nbsp;m mosaics; blue / green / red = <span style="white-space:nowrap">46&ndash;52 / 52&ndash;58 / 59&ndash;65&nbsp;km&nbsp;s<sup>&minus;1</sup></span></div></div>
-  <div class="fragment ostar" data-fragment-index=2 style="left:510.05px;">Sgr&nbsp;B2&nbsp;N: filaments into the hub (box)<div class=osub>Schw&ouml;rer+&nbsp;2019: 242&nbsp;GHz continuum (green), CH<sub>3</sub>OCHO (red), C<sub>2</sub>H<sub>5</sub>CN (blue); box 0.68&nbsp;&times;&nbsp;0.47&nbsp;pc</div></div>
-  <aside class=notes>Here are the filamentary systems: arguably hub-filament systems.  Same frame as the last step of slide 2, same 6 x 6 pc and pc axes.
+  <div class="fragment ostar" data-fragment-index=2 style="left:510.05px;">Sgr&nbsp;B2&nbsp;N: small hub <div class=osub>Schw&ouml;rer+&nbsp;2019: 242&nbsp;GHz continuum (green), CH<sub>3</sub>OCHO (red), C<sub>2</sub>H<sub>5</sub>CN (blue); box 0.68&nbsp;&times;&nbsp;0.47&nbsp;pc</div></div>
+  <aside class=notes>Here are the filamentary systems: arguably hub-filament systems.  Same frame as the last step of slide 3, same 6 x 6 pc and pc axes.
     Build.  (1) W51: ALMA-IMF N2H+ 1-0, 12 m, the W51-E and W51-IRS2 mosaics, same velocity RGB in both: blue 46-52, green 52-58, red 59-65 km/s (colloquium_assets/W51-IRS2_B3_spw0_12M_n2hp.image.rgb.png and assets/hfs_ridges/W51-E_B3_spw0_12M_n2hp.image.rgb.png, both from ~/work/alma-imf/analysis/n2hp_pretty_pictures.py).  Merged like the continuum: each pixel from the nearer field centre, blended over 0.15 pc across the dividing line.  The two PNGs were stretched separately and W51-E is noisier, so W51-E's colors are matched to IRS2's channel by channel over the overlap (a display stretch only); the remaining seam is a change in noise texture.  It covers the continuum and the N(H2) contours inside its footprint; the labels stay on top.
-    (2) Sgr B2 N: Schwörer+ 2019 (2019A&amp;A...628A...6S) Fig. 1 in the white box (17.05 x 11.86 arcsec = 0.68 x 0.47 pc at 8.2 kpc): 242 GHz continuum green, CH3OCHO red, C2H5CN blue (peak intensities).  Their filaments are 0.10-0.30 pc long; the whole system fits in the box.  Next click: the box's picture grows into slide 4's full-height backdrop (reveal auto-animate, data-id sgrb2n-schworer; the rest of slide 4 fades in).
+    (2) Sgr B2 N: Schwörer+ 2019 (2019A&amp;A...628A...6S) Fig. 1 in the white box (17.05 x 11.86 arcsec = 0.68 x 0.47 pc at 8.2 kpc): 242 GHz continuum green, CH3OCHO red, C2H5CN blue (peak intensities).  Their filaments are 0.10-0.30 pc long; the whole system fits in the box.  Next click: the box's picture grows into slide 5's full-height backdrop (reveal auto-animate, data-id sgrb2n-schworer; the rest of slide 5 fades in).
     Registration: neither figure has a WCS.  Each N2H+ RGB is fit to its cube grid by cross-correlation with the N2H+ peak map of the same cube (scales equal in x and y to 0.1%, centres within 0.1 arcsec); where the two fields overlap their filaments line up with no relative shift (to 0.004 pc).  Schwörer Fig. 1 is placed from the caption's core position (17:47:19.87 -28:22:18.43) and its 2.5 arcsec bar, north up assumed.
-    Next: zoom on each.  W51 has no published inflow rate along these filaments (ADS, 2026-11-28); slide 4 puts Sgr B2 N's rates in context.</aside>
+    Next: zoom on each.  W51 has no published inflow rate along these filaments (ADS, 2026-11-28); slide 5 puts Sgr B2 N's rates in context.</aside>
 </section>
-<!-- (2026-11-28) inflow rates: Sgr B2 N (Schwörer+ 2019) vs. measurements in the IAUS 412 abstracts; figure by hfs_2026_scripts/make_inflow_comparison.py; moved here (2026-11-28) from after the library's figures-sgrb2n-filamentaryaccretion slide (now 100); was 74.1 -->
-<section id=4-inflow-rates-sgrb2n-vs-meeting class="disc b2n" data-auto-animate data-background-color="#000">
+<!-- (2026-11-28) inflow rates: Sgr B2 N (Schwörer+ 2019) vs. measurements in the IAUS 412 abstracts; figure by hfs_2026_scripts/make_inflow_comparison.py; moved here (2026-11-28) from after the library's figures-sgrb2n-filamentaryaccretion slide (now 108); was 74.1 -->
+<section id=5-inflow-rates-sgrb2n-vs-meeting class="disc b2n" data-auto-animate data-background-color="#000">
     <h4> Sgr&nbsp;B2 is off the charts: $\dot{M}\sim0.1\mathrm{M}_\odot\mathrm{~yr}^{-1}$ in $r\lesssim0.1 \mathrm{~pc}$</h4>
   <img class=b2n-bg data-id=sgrb2n-schworer src="dropbox_only/hfs_extreme_assets/figures__sgrb2n_filamentaryaccretion.png">
   <div class="b2n-cap fragment fade-out" data-fragment-index=2>Sgr&nbsp;B2&nbsp;N: filaments into the hub</div>
@@ -750,16 +771,16 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Serpens South (Moharana, T6): JCMT C18O, median ~20 Msun/Myr per filament (their published TRAO-FUNS IV median for W40 + Serpens South: ~35 Msun/Myr).
     Caveat: only Sgr B2 N, G318 and G305 use the same estimator and inclination; the others measure different things (global infall, envelope infall).  The factor ~2 from inclination does not close the gap at the top; the exact ratios are uncertain at that level.
     Totals: Sgr B2 N is 10-20x G318 and G328, 30-60x SDC335, 400-800x Cep A.
-    Backdrop: the local-only Sgr B2 N accretion-flow figure (NSF proposal): red, accretion-flow line; blue, hot-core line; green, dust continuum.  It is pixel for pixel Schwörer+ 2019 Fig. 1 (the picture in the box on slide 3), and on entry from slide 3 it grows out of that box into the full-height backdrop (auto-animate).  Its own scale bar (2.5" = 0.1 pc) shows below the chart card.
-    Build 2 (2026-11-28): the same field in continuum, ~/work/sgrb2/alma_lb/figures/SgrB2N_RGB.png (analysis/threecolorfigure.py): red = VLA 45 GHz (7 mm), Oct 2012 (De Pree+ 2015 data [check]); green / blue = ALMA 95 GHz and Band 6 long-baseline continuum, Sept 2017, ~0.07 arcsec (Ginsburg+ 2018 / Budaiev+ 2024 [check which to cite]).  Adam (2026-11-28): the RGB is OK to show, and the chart card stays on this build (no fade).  The backdrop (the accretion-flow figure, also on slide 16) is OK to show too.  Resampled onto the backdrop's pixel grid through the PNG's AVM WCS, anchored on the backdrop's core circle (17:47:19.87 -28:22:18.43); its 1.3 and 3 mm peaks, smoothed to 0.4 arcsec, fall within 0.04 arcsec of that point.  Script: hfs_2026_scripts/local_only/sgrb2n_frame_registration.py.  The chart card stays on top.</aside>
+    Backdrop: the local-only Sgr B2 N accretion-flow figure (NSF proposal): red, accretion-flow line; blue, hot-core line; green, dust continuum.  It is pixel for pixel Schwörer+ 2019 Fig. 1 (the picture in the box on slide 4), and on entry from slide 4 it grows out of that box into the full-height backdrop (auto-animate).  Its own scale bar (2.5" = 0.1 pc) shows below the chart card.
+    Build 2 (2026-11-28): the same field in continuum, ~/work/sgrb2/alma_lb/figures/SgrB2N_RGB.png (analysis/threecolorfigure.py): red = VLA 45 GHz (7 mm), Oct 2012 (De Pree+ 2015 data [check]); green / blue = ALMA 95 GHz and Band 6 long-baseline continuum, Sept 2017, ~0.07 arcsec (Ginsburg+ 2018 / Budaiev+ 2024 [check which to cite]).  Adam (2026-11-28): the RGB is OK to show, and the chart card stays on this build (no fade).  The backdrop (the accretion-flow figure, also on slide 24) is OK to show too.  Resampled onto the backdrop's pixel grid through the PNG's AVM WCS, anchored on the backdrop's core circle (17:47:19.87 -28:22:18.43); its 1.3 and 3 mm peaks, smoothed to 0.4 arcsec, fall within 0.04 arcsec of that point.  Script: hfs_2026_scripts/local_only/sgrb2n_frame_registration.py.  The chart card stays on top.</aside>
 </section>
 
-<section id=5-outflow-escape-valve class="disc b2n" data-background-color="#000">
+<section id=6-outflow-escape-valve class="disc b2n" data-background-color="#000">
   <h4>Sgr B2N drives an outflow: feedback escape valve</h4>
   <!-- (2026-11-27) build: 3 mm -> 6 GHz -> MIRI share one north-up frame (Budaiev+ 2026 Fig. SgrB2_N_multipanel, published arXiv:2509.11771 panels cropped to the axes); fragment 3 = footprint box + SiO/maser zoom (Budaiev+ 2025, north up), box placed by matching 3 compact 3 mm sources (~0.1 arcsec) -->
-  <!-- (2026-11-28) moved here from after the W51 e2w slides and set in slide 4's sky frame (same scale and position as its backdrop
-       and RGB build), so the hub stays put from slide 4; layout as slide 4: images behind, white cards on the right.  The Budaiev
-       panels' own 5" bars fall off the slide; the bar shown is slide 4's (2.5" = 0.1 pc). -->
+  <!-- (2026-11-28) moved here from after the W51 e2w slides and set in slide 5's sky frame (same scale and position as its backdrop
+       and RGB build), so the hub stays put from slide 5; layout as slide 5: images behind, white cards on the right.  The Budaiev
+       panels' own 5" bars fall off the slide; the bar shown is slide 5's (2.5" = 0.1 pc). -->
   <div class="stack b2n-stack">
     <div><img src="assets/hfs_builds/sgrb2n_3mm_budaiev2026.png"><span class=tag>ALMA 3&nbsp;mm: dust. Orange: MIRI 25&nbsp;&micro;m</span></div>
     <!-- (2026-11-28) 6 GHz step skipped (Adam); to restore, uncomment and set MIRI / box / zoom back to indices 2 / 3 / 3:
@@ -772,8 +793,10 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <div class=b2n-col>
     <div class=b2n-txt>
       <ul>
-      <li>Radiation leaves Sgr&nbsp;B2&nbsp;N along the outflow cavities, despite central N(H<sub>2</sub>)&nbsp;&sim;&nbsp;10<sup>25</sup>&nbsp;cm<sup>&minus;2</sup></li>
+      <li> N(H<sub>2</sub>)&nbsp;&sim;&nbsp;10<sup>25</sup>&nbsp;cm<sup>&minus;2</sup>; radiation escapes through cavities</li>
       <li>The outflow is an outlet; inflow channels are dense</li>
+      <li class=fragment data-fragment-index=2> Outflow is shaped by the inflow </li>
+      <!-- TODO: rebuild this slide's figures to merge them.  I want one multi-scale view with the continuum contours, the SiO 5-4 from Nazar's paper, the SiO 2-1 from ACES, and Nazar's masers all shown. -->
       </ul>
       <p class=b2n-refs>
       <a href="https://ui.adsabs.harvard.edu/abs/2026AJ....172...51B/abstract">Budaiev+ 2026</a>;
@@ -785,28 +808,29 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     <figure class="b2n-zoom fragment" data-fragment-index=2><img src="assets/hfs_builds/sgrb2n_sio_masers_budaiev2025.png"><figcaption>Box: SiO 5&ndash;4 lobes + H<sub>2</sub>O masers (color&nbsp;=&nbsp;velocity) on VLA 22&nbsp;GHz (Budaiev+ 2025)</figcaption></figure>
   </div>
   <aside class=notes>(2026-11-28) Build is now 3 mm -> MIRI -> box + zoom; the 6 GHz step is skipped (commented out in the stack), so "Fragment 3" below is now fragment 2.
-    (2026-11-28) Same sky frame as slide 4: the hub does not move between the two slides.  The panels' box comes from fitting the 3 mm panel to the 3 mm channel of slide 4's RGB build (the same ALMA long-baseline data): 48.94 px/arcsec, where the panels' own 5 arcsec bar implies 49.80 (the fit is clearly better; free x / y scales agree to 0.1%).  Script: hfs_2026_scripts/local_only/sgrb2n_frame_registration.py.
+    (2026-11-28) Same sky frame as slide 5: the hub does not move between the two slides.  The panels' box comes from fitting the 3 mm panel to the 3 mm channel of slide 5's RGB build (the same ALMA long-baseline data): 48.94 px/arcsec, where the panels' own 5 arcsec bar implies 49.80 (the fit is clearly better; free x / y scales agree to 0.1%).  Script: hfs_2026_scripts/local_only/sgrb2n_frame_registration.py.
     Build (2026-11-27): 3 mm dust, then 6 GHz free-free, then MIRI; all three are the published Budaiev+ 2026 panels, cropped to the same axes (north up, 5 arcsec = 0.2 pc).  The orange contours on the radio layers are the MIRI 25 micron emission, so the audience can see that the 25 micron lobes have no 3 mm or 6 GHz counterpart.  Fragment 3: the dashed box is the field of the Budaiev+ 2025 SiO/maser map (also north up), placed by matching three compact 3 mm sources; good to ~0.1 arcsec.
     The arXiv file is called N_22GHz_ but the published caption says VLA 6 GHz (Meng+ 2022); the slide follows the caption [check with Nazar].  (2026-11-28, Adam: the "6 GHz: Meng+ 2022" reference is dropped from the slide; the 6 GHz step is skipped anyway.)  The zoom's background is 22 GHz (Budaiev+ 2025 caption).  Doppler colors agree: blueshifted SiO (5-55 km/s) to the SE, redshifted to the NW, in both ACES and the 5-4 map.
     Replaced the draft MIRI image (assets/Nazar/N_Miri_ALMAcont_and_outflow.png), which is rotated ~90 deg from the published north-up frame.
     Cluster outflows form as an escape valve.  In Sgr B2 N, one cluster-scale outflow (SiO, with H2O masers along it: Budaiev+ 2025, 499 masers across Sgr B2, 144 sites).
     Budaiev+ 2026 (JWST, 1.5-25 micron): "MIRI has detected radiation escaping from the forming massive cluster Sgr B2 N along its outflow cavities, demonstrating that infrared radiation finds geometric escape routes even in the densest, most heavily embedded regions".
     Second bullet is interpretation.  [check] whether the outflow axis is perpendicular to the ridge's long axis (the lowest-column direction).  Earlier point: the lowest-column exit from a ridge is perpendicular to it.
-    Library: 107 (accretion + outflow combined), 108-110, 121.</aside>
+    Library: 115 (accretion + outflow combined), 116-118, 129.</aside>
 </section>
 
-<section id=5.1-w51e-sgrb2n-layers class=disc>
-  <h4>Accreting hubs: W51-E and Sgr&nbsp;B2&nbsp;N</h4>
-  <!-- (2026-11-29) new slide (temporary id 5.1), Adam: "make a side-by-side of W51e and Sgr B2 N just like we have in current slide 14 for IRS2 and M.  Make this build go between current slides (5) and (6)."
+<section id=7-w51e-sgrb2n-layers class=disc>
+  <h4>W51-E and Sgr&nbsp;B2&nbsp;N are gas-rich, feedback-poor</h4>
+  <!-- (2026-11-29) new slide (temporary id 5.1; 7 since the 2026-11-29 renumbering), Adam: "make a side-by-side of W51e and Sgr B2 N just like we have in current slide 14 for IRS2 and M.  Make this build go between current slides (5) and (6)."
        (2026-11-29, later) Adam: "add a build betwen 5.1-w51e-sgrb2n-layers/1 and 5.1-w51e-sgrb2n-layers/2 that shows 5.1-w51e-sgrb2n-layers/2 as a contour":
        fragment 3 = the 3 mm layer as cyan contours over MIRI (hfs_2026_scripts/make_05b_contours.py); the 3 mm image moved to 4 and covers them.
        (2026-11-29, later) Adam: "add a build to 5.1-w51e-sgrb2n-layers/3 that shows the dust column density (freefree subbed) as an overlay contour":
-       fragment 5 = N(H2) contours from 1.3 mm minus free-free, over the 3 mm image (hfs_2026_scripts/make_05b_dust1mm.py; method as 7.1).
-       Build as slide 7.1: NIRCam short -> NIRCam long -> MIRI -> ALMA 3 mm; both panels the same 2.0 x 1.8 pc field, north up (hfs_2026_scripts/local_only/build07/make_05b.py, untracked (GO 6151 paths)) -->
+       fragment 5 = N(H2) contours from 1.3 mm minus free-free, over the 3 mm image (hfs_2026_scripts/make_05b_dust1mm.py; method as 10).
+       Build as slide 10: NIRCam short -> NIRCam long -> MIRI -> ALMA 3 mm; both panels the same 2.0 x 1.8 pc field, north up (hfs_2026_scripts/local_only/build07/make_05b.py, untracked (GO 6151 paths)) -->
   <div class=figrow style="--fig-h:419px;">
     <figure style="flex:0 0 auto; width:460px;">
       <div class=stack style="width:460px; height:419px;">
-        <div><img src="assets/hfs_builds/w51e_2pc_nircam_short.jpg"><span class=tag>NIRCam 1.4&ndash;1.8&nbsp;&micro;m</span></div>
+        <div><img src="assets/hfs_builds/w51e_2pc_alma3mm.png"><span class=tag>ALMA 3&nbsp;mm</span></div>
+        <div class=fragment data-fragment-index=0><img src="assets/hfs_builds/w51e_2pc_nircam_short.jpg"><span class=tag>NIRCam 1.4&ndash;1.8&nbsp;&micro;m</span></div>
         <div class=fragment data-fragment-index=1><img src="assets/hfs_builds/w51e_2pc_nircam_long.jpg"><span class=tag>NIRCam 3.6&ndash;4.1&nbsp;&micro;m</span></div>
         <div class=fragment data-fragment-index=2><img src="assets/hfs_builds/w51e_2pc_miri.jpg"><span class=tag>MIRI 7.7&ndash;12.8&nbsp;&micro;m</span></div>
         <div class=fragment data-fragment-index=3><img src="assets/hfs_builds/w51e_2pc_alma3mm_cont.png"><span class=tag style="top:31px;"><span style="display:inline-block; width:16px; border-top:2px solid #0ff; vertical-align:middle; margin-right:5px;"></span>ALMA 3&nbsp;mm</span></div>
@@ -818,7 +842,8 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     </figure>
     <figure style="flex:0 0 auto; width:460px;">
       <div class=stack style="width:460px; height:419px;">
-        <div><img src="assets/hfs_builds/sgrb2n_2pc_nircam_short.jpg"><span class=tag>NIRCam 1.5&ndash;1.9&nbsp;&micro;m</span></div>
+        <div><img src="assets/hfs_builds/sgrb2n_2pc_alma3mm.png"><span class=tag>ALMA 3&nbsp;mm</span></div>
+        <div class=fragment data-fragment-index=0><img src="assets/hfs_builds/sgrb2n_2pc_nircam_short.jpg"><span class=tag>NIRCam 1.5&ndash;1.9&nbsp;&micro;m</span></div>
         <div class=fragment data-fragment-index=1><img src="assets/hfs_builds/sgrb2n_2pc_nircam_long.jpg"><span class=tag>NIRCam 3.6&ndash;4.1&nbsp;&micro;m</span></div>
         <div class=fragment data-fragment-index=2><img src="assets/hfs_builds/sgrb2n_2pc_miri.jpg"><span class=tag>MIRI 7.7&ndash;25.5&nbsp;&micro;m</span></div>
         <div class=fragment data-fragment-index=3><img src="assets/hfs_builds/sgrb2n_2pc_alma3mm_cont.png"><span class=tag style="top:31px;"><span style="display:inline-block; width:16px; border-top:2px solid #0ff; vertical-align:middle; margin-right:5px;"></span>ALMA 3&nbsp;mm</span></div>
@@ -830,32 +855,37 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     </figure>
   </div>
   <ul>
-    <li>The 3&nbsp;mm hot cores (W51&nbsp;e2, e8; Sgr&nbsp;B2&nbsp;N) are dark in NIRCam and MIRI <span class=chk>[check]</span></li>
-    <li>Sgr&nbsp;B2&nbsp;N: 20 continuum fragments (S&aacute;nchez-Monge+ 2017)</li>
+    <li>The hot cores (W51&nbsp;e2, e8; Sgr&nbsp;B2&nbsp;N) are dark in NIRCam and MIRI </li>
+    <li>Mid-IR emission only from those escape valves</li>
+    <li class=fragment data-fragment-index=5> W51-E is very hub-like </li>
   </ul>
   <div class=refs>
     Images: W51 JWST GO&nbsp;6151; Sgr&nbsp;B2 JWST GO&nbsp;5365 (<a href="https://ui.adsabs.harvard.edu/abs/2026AJ....172...51B/abstract">Budaiev+ 2026</a>);
     3&nbsp;mm: ALMA-IMF (<a href="https://ui.adsabs.harvard.edu/abs/2022A%26A...662A...8M/abstract">Motte+ 2022</a>, <a href="https://ui.adsabs.harvard.edu/abs/2022A%26A...662A...9G/abstract">Ginsburg+ 2022</a>), <a href="https://ui.adsabs.harvard.edu/abs/2018ApJ...853..171G/abstract">Ginsburg+ 2018</a>;
     1.3&nbsp;mm: <a href="https://ui.adsabs.harvard.edu/abs/2017ApJ...842...92G/abstract">Ginsburg+ 2017</a>, <a href="https://ui.adsabs.harvard.edu/abs/2017A%26A...604A...6S/abstract">S&aacute;nchez-Monge+ 2017</a>
   </div>
-  <aside class=notes>Build (2026-11-29), the same recipe as slide 7.1 (W51-IRS2 / Sgr B2 M): both panels the same 2.0 x 1.8 pc field, north up, so the 1 pc bars match (W51 at 5.4 kpc: 0.083"/px; Sgr B2 at 8.2 kpc: 0.055"/px on the 920 x 837 layers).  Same filters, stretches and colors as 7.1: NIRCam short (W51 F182M/F162M/F140M, Sgr B2 F187N/F182M/F150W), NIRCam long (F410M/F405N/F360M), MIRI (W51 F1280W/F1000W/F770W; Sgr B2 F2550W/F1280W/F770W), ALMA 3 mm as T_B on the log 0.3-300 K scale (W51-E: ALMA-IMF B3 12m, beam 0.29 x 0.26" = 1500 au; Sgr B2: Ginsburg+ 2018 TC+TE+7m, 0.57 x 0.49" = 4300 au, 96 GHz assumed [check]).
-    Centers: W51-E midway between e2 and e8 (19:23:43.92 +14:30:31.4); Sgr B2 N on the N hot core (17:47:19.87 -28:22:18.4).  The 3 mm peaks are within 0.02" of the e2w, e8 and e1 positions used for the slide 6 zoom (make_w51e_zoom.py).
-    Two changes from 7.1's recipe: (1) W51-E MIRI: the IR-dark lanes are negative in the F1000W i2d (below its background pedestal); they are kept as dark sky instead of being filled from the neighboring filter, which the IRS2 recipe does for negative (saturated) pixels.  (2) Sgr B2 N NIRCam: the NIRCam PNGs were registered to the MIRI grid near M; at N they were off by 0.1" (F480M cross-correlation, the same in all four quadrants) and are shifted onto it.
+  <aside class=notes>Build (2026-11-29), the same recipe as slide 10 (W51-IRS2 / Sgr B2 M): both panels the same 2.0 x 1.8 pc field, north up, so the 1 pc bars match (W51 at 5.4 kpc: 0.083"/px; Sgr B2 at 8.2 kpc: 0.055"/px on the 920 x 837 layers).  Same filters, stretches and colors as 10: NIRCam short (W51 F182M/F162M/F140M, Sgr B2 F187N/F182M/F150W), NIRCam long (F410M/F405N/F360M), MIRI (W51 F1280W/F1000W/F770W; Sgr B2 F2550W/F1280W/F770W), ALMA 3 mm as T_B on the log 0.3-300 K scale (W51-E: ALMA-IMF B3 12m, beam 0.29 x 0.26" = 1500 au; Sgr B2: Ginsburg+ 2018 TC+TE+7m, 0.57 x 0.49" = 4300 au, 96 GHz assumed [check]).
+    Centers: W51-E midway between e2 and e8 (19:23:43.92 +14:30:31.4); Sgr B2 N on the N hot core (17:47:19.87 -28:22:18.4).  The 3 mm peaks are within 0.02" of the e2w, e8 and e1 positions used for the slide 8 zoom (make_w51e_zoom.py).
+    Two changes from 10's recipe: (1) W51-E MIRI: the IR-dark lanes are negative in the F1000W i2d (below its background pedestal); they are kept as dark sky instead of being filled from the neighboring filter, which the IRS2 recipe does for negative (saturated) pixels.  (2) Sgr B2 N NIRCam: the NIRCam PNGs were registered to the MIRI grid near M; at N they were off by 0.1" (F480M cross-correlation, the same in all four quadrants) and are shifted onto it.
     NIRCam long, W51-E: 2.8% of the frame is saturated (filled white), in the bright HII region to the upper right.
     3 mm contours build (over MIRI): T_B = 3, 10, 30, 100 K on both panels (4 sigma of the maps: 1.5 K W51-E, 0.9 K Sgr B2 N); the same maps as the 3 mm layer that follows.  Read with care in W51-E: most of the 3 mm there is free-free from the HII regions (the shell at upper right), not dust.
     First bullet from looking at the layers: no NIRCam or MIRI point source at e2, e8 or Sgr B2 N; a MIRI point source sits ~3" W of e1 [check what it is].
-    Dust column build (last): 1.3 mm minus a free-free estimate (all of the 3 mm taken as optically thin free-free, scaled by nu^-0.1), both in a common beam, as on 7.1; then N(H2) at an assumed T_d = 40 K [check], keeping the optical depth, with the old W51 analysis' opacity (0.0114 cm^2/g of gas at 271.1 GHz, beta = 1.75; mu = 2.8).  Contours at N(H2) = 3e24, 1e25, 3e25 cm^-2 for W51-E and 1e25, 3e25 for Sgr B2 N: the lower levels are below 4 sigma (1.3 mm noise 0.34 K and 1.5 K).  Columns scale as ~1/T: x2.3 at 20 K, x0.37 at 100 K; the 3e25 level is tau ~1.3 at 40 K, so it is the most temperature-sensitive, and the hot cores are optically thick at 40 K (inside the top contour).  The HII regions get no contour: thin free-free is subtracted, and in W51-E the 12m 3 mm keeps more extended flux than the 1.3 mm, so the subtraction goes negative there (negative/positive flux 0.9).  Thick HII regions (e2w) are under-subtracted and stay inside the dust contours [check].
-    Dust data: W51-E 1.3 mm = Ginsburg+ 2017 B6 (2013.1.00308.S, 0.21", 226.6 GHz assumed as in the old analysis; the mosaic edge is the dashed line, 62% of the frame); W51-E 3 mm = the ALMA-IMF image of the 3 mm layer; common beam 0.29 x 0.26".  Sgr B2 N 1.3 mm = Sanchez-Monge+ 2017 continuum (0.4", 242 GHz [check]; single field, the dashed square, 56% of the frame); 3 mm = Ginsburg+ 2018 12m TE only (as 7.1); common beam 0.49 x 0.42".  1.3 mm vs 3 mm offsets &lt; 0.03" (not applied).  7.1's dust contours are T_B levels, not N(H2) [could switch to match].
+    Dust column build (last): 1.3 mm minus a free-free estimate (all of the 3 mm taken as optically thin free-free, scaled by nu^-0.1), both in a common beam, as on 10; then N(H2) at an assumed T_d = 40 K [check], keeping the optical depth, with the old W51 analysis' opacity (0.0114 cm^2/g of gas at 271.1 GHz, beta = 1.75; mu = 2.8).  Contours at N(H2) = 3e24, 1e25, 3e25 cm^-2 for W51-E and 1e25, 3e25 for Sgr B2 N: the lower levels are below 4 sigma (1.3 mm noise 0.34 K and 1.5 K).  Columns scale as ~1/T: x2.3 at 20 K, x0.37 at 100 K; the 3e25 level is tau ~1.3 at 40 K, so it is the most temperature-sensitive, and the hot cores are optically thick at 40 K (inside the top contour).  The HII regions get no contour: thin free-free is subtracted, and in W51-E the 12m 3 mm keeps more extended flux than the 1.3 mm, so the subtraction goes negative there (negative/positive flux 0.9).  Thick HII regions (e2w) are under-subtracted and stay inside the dust contours [check].
+    Dust data: W51-E 1.3 mm = Ginsburg+ 2017 B6 (2013.1.00308.S, 0.21", 226.6 GHz assumed as in the old analysis; the mosaic edge falls inside the frame, 62% covered, not drawn); W51-E 3 mm = the ALMA-IMF image of the 3 mm layer; common beam 0.29 x 0.26".  Sgr B2 N 1.3 mm = Sanchez-Monge+ 2017 continuum (0.4", 242 GHz [check]; single field covering 56% of the frame, edge not drawn); 3 mm = Ginsburg+ 2018 12m TE only (as 10); common beam 0.49 x 0.42".  1.3 mm vs 3 mm offsets &lt; 0.03" (not applied).  10 uses the same method and N(H2) level set.
     Ginsburg+ 2016: W51e and W51 IRS2 "are gas-rich but may have most of their mass in stars within their inner &lt;~0.05 pc".  Sanchez-Monge+ 2017: 20 continuum sources in N, 27 in M.</aside>
 </section>
 
-<section id=6-w51e-zoom class="disc wzs wz" data-background-color="#000">
+<!-- TODO: there should be a zoom transition from the previous slide to this one -->
+<section id=8-w51e-zoom class="disc wzs wz" data-background-color="#000">
   <h4>W51-E: Actively growing hub with HCHII regions </h4>
   <!-- (2026-11-28) request C: one zoom, N2H+ filaments -> ALMA-IMF 3 mm ridge -> e2e hot core (CH3OH T) -> long-baseline 3 mm (e2w, e2e) -> VLA 7 mm on e2w -> 1.3 mm on e2e.
        Every level is north up on its own centre from the FITS WCS; script and CSS numbers: hfs_2026_scripts/local_only/w51_zoom/make_w51e_zoom.py (untracked). CSS: .wzs / .wz -->
   <div class=wz-view>
     <div class="wz-L wz-Lw"><img src="assets/hfs_builds/w51_outro_wide_n2hp.jpg"></div>
-    <div class="wz-L wz-L7"><img src="assets/hfs_builds/w51_outro_irs2_n2hp.jpg"></div>
+    <div class="wz-L wz-L7">
+
+        <h4 style='position: absolute; top:10px; opacity:1;'>W51 IRS2 is the end state of HFS </h4>
+        <img src="assets/hfs_builds/w51_outro_irs2_n2hp.jpg"></div>
     <div class="wz-L wz-L0"><img src="assets/hfs_builds/w51e_zoom_L0_n2hp.jpg"><div class=wz-box style="left:212.60px; top:333.87px; width:192.00px; height:192.00px;"></div></div>
     <div class="wz-L wz-L1"><img src="assets/hfs_builds/w51e_zoom_L1_almaimf3mm.jpg"><div class=wz-box style="left:311.62px; top:239.36px; width:125.66px; height:125.66px;"></div></div>
     <div class="wz-L wz-L2"><img src="assets/hfs_builds/w51e_zoom_L2_ch3ohT.jpg"><div class=wz-box style="left:313.64px; top:248.34px; width:264.19px; height:264.19px;"></div></div>
@@ -913,11 +943,16 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <div class=wz-col>
     <ul>
       <li>N<sub>2</sub>H<sup>+</sup> filaments converge on W51-E</li>
-      <li class=fragment data-fragment-index=1>continuum: a N&ndash;S ridge of cores</li>
+      <li class=fragment data-fragment-index=1>continuum: a N&ndash;S ridge of cores &amp; HIIs</li>
       <li class=fragment data-fragment-index=2>e2e hot core: CH<sub>3</sub>OH T&nbsp;&gt;&nbsp;100&nbsp;K out to &sim;10,000&nbsp;au</li>
-      <li class=fragment data-fragment-index=3>Long baselines: two sources 4200&nbsp;au apart</li>
-      <li class=fragment data-fragment-index=4>e2w: an HII region (7&nbsp;mm free-free), a star done accreting</li>
-      <li class=fragment data-fragment-index=5>e2e: still accreting, fed by 1000&nbsp;au-scale &ldquo;filaments&rdquo; (streamers)</li>
+      <li class=fragment data-fragment-index=3>Accreting MYSO 4200&nbsp;au from HII region, both in same 'hot core' hub</li>
+      <li class=fragment data-fragment-index=4>e2w: an HII region: star done accreting (?)</li>
+      <li class=fragment data-fragment-index=5>e2e: still accreting, fed by 1000&nbsp;au-scale &ldquo;filaments / streamers&rdquo;</li>
+      <!-- TODO: Add a build that zooms back out to the hot core but uses the CH3OH moment0 plus the outflow 
+          (probably should be a separate slide because we're changing the text too)
+        first show 69-w51e2e
+        then zoom out to 71-e2e-withzoom
+      -->
     </ul>
     <p class=wz-refs>
       <a href="https://ui.adsabs.harvard.edu/abs/2022A%26A...662A...8M/abstract">Motte+ 2022</a>, <a href="https://ui.adsabs.harvard.edu/abs/2022A%26A...662A...9G/abstract">Ginsburg+ 2022</a> (ALMA-IMF);
@@ -930,15 +965,15 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Build: (0) ALMA-IMF 12 m N2H+ 1-0 velocity RGB of W51-E, 3.2 pc field: filaments converge on the W51-E ridge; IRS2 at top right (next slide).  (1) zoom x4 to the ALMA-IMF 3 mm continuum, 0.8 pc: the N-S chain e2, e8, e1.  (2) zoom x6.1 to the CH3OH rotational-diagram temperature map of e2 (Ginsburg+ 2017), 5 arcsec, same color scale as the published figure (0-600 K); edge fit failures blanked.  Radial profile around e2e (rotational-diagram T, so LTE and optically thin lines assumed): median 550 K inside 1000 au, 270 K at 4300-5400 au, 200 K at 8100-10,800 au (96% of pixels &gt; 100 K), and 82% &gt; 100 K at 10,800-13,500 au, where the fits thin out; hence "&gt; 100 K out to ~10,000 au" (e2w, 4200 au away, sits inside this region and may contribute to the heating).  (3) zoom x2.9 to the 2017-10-06 ALMA band 3 long-baseline image (0.066 x 0.042 arcsec), 1.72 arcsec: e2w (the cometary source) and e2e.  (4) VLA Q band (45 GHz, 2016-12-26, 0.052 x 0.035 arcsec) contours at 20, 80, 320 sigma: e2w is bright free-free (20.7 mJy/beam, 460 sigma).  (5) zoom x2.5 to the Goddi+ 2020 1.3 mm long-baseline image (0.032 x 0.025 arcsec), 0.7 arcsec on e2e: the X-shaped streamers.
     Registration: every level is reprojected from its FITS WCS onto a north-up grid, so the zooms are pure translate + scale.  The VLA image sits 28 mas W and 27 mas S of the ALMA images (cross-correlation on e2w, free-free in both); it is shifted to match [check: a real astrometric offset, or a phase-calibrator position difference].  Goddi's 1.3 mm agrees with our band 3 to &lt;10 mas.
     e2e is also detected at 7 mm (1.6 mJy/beam, 35 sigma), consistent with dust (spectral index ~2.8 between 7 and 3 mm) [check].
-    Separation: the Ginsburg+ 2017 table positions give 0.77 arcsec = 4200 au (slides 12-13); the peaks in these images are 0.74 arcsec = 4000 au apart, PA 98 deg.
+    Separation: the Ginsburg+ 2017 table positions give 0.77 arcsec = 4200 au (slides 18-19); the peaks in these images are 0.74 arcsec = 4000 au apart, PA 98 deg.
     "Filaments" on e2e: Goddi+ 2020 call them streamers feeding e2e; the arms run ~1000-2000 au from the peak in this 0.7 arcsec frame.
-    [check] which papers published the 2017 band 3 long-baseline data and the VLA Q-band image (the same data as the Izquierdo model cutouts on slide 13).
-    Overlap: slides 11-13 discuss the hot cores, e2w and e2e in detail, and slide 8 shows the old W51-E figure (ALMA-IMF + long-baseline inset); this slide may make the W51-E panel of slide 8 redundant.
-    (2026-11-28) Steps 6-7, the hand-over to slide 7: (6) zoom out through every level to the full ALMA-IMF N2H+ field, the W51-E and W51-IRS2 mosaics merged (6.3 pc; same PNGs and registration as slide 3, IRS2 colors matched to W51-E so the L0 hand-over does not show); (7) pan over to W51-IRS2 and zoom in to slide 7's 1.2 pc frame.  Slide 7 then opens on the same N2H+ image and fades NIRCam in.  Script: hfs_2026_scripts/local_only/w51_zoom/make_w51_outro.py.  The white blob at W51 North in the RGB is probably continuum or hot-core line emission in the cube rather than N2H+ [check].
-    Library: W51-E filament 58-60, 70 (N2H+); hot cores 61-66; e2e outflow 63-65.</aside>
+    [check] which papers published the 2017 band 3 long-baseline data and the VLA Q-band image (the same data as the Izquierdo model cutouts on slide 19).
+    Overlap: slides 17-19 discuss the hot cores, e2w and e2e in detail, and slide 14 shows the old W51-E figure (ALMA-IMF + long-baseline inset); this slide may make the W51-E panel of slide 14 redundant.
+    (2026-11-28) Steps 6-7, the hand-over to slide 9: (6) zoom out through every level to the full ALMA-IMF N2H+ field, the W51-E and W51-IRS2 mosaics merged (6.3 pc; same PNGs and registration as slide 4, IRS2 colors matched to W51-E so the L0 hand-over does not show); (7) pan over to W51-IRS2 and zoom in to slide 9's 1.2 pc frame.  Slide 9 then opens on the same N2H+ image and fades NIRCam in.  Script: hfs_2026_scripts/local_only/w51_zoom/make_w51_outro.py.  The white blob at W51 North in the RGB is probably continuum or hot-core line emission in the cube rather than N2H+ [check].
+    Library: W51-E filament 66-68, 78 (N2H+); hot cores 69-74; e2e outflow 71-73.</aside>
 </section>
 
-<section id=7-w51irs2-end-state class="disc wzs ie" data-background-color="#000">
+<section id=9-w51irs2-end-state class="disc wzs ie" data-background-color="#000">
   <h4>W51-IRS2: HII region blowing out gas on large scales</h4>
   <!-- (2026-11-28) request C: NIRCam (the cluster) -> ALMA-IMF 3 mm (HII shell + ridge) -> N2H+ (a filament ends at the ridge) -> NIRCam with both as contours.
        One north-up 1.2 pc frame from the FITS WCS; script hfs_2026_scripts/local_only/w51_zoom/make_irs2_end.py (untracked: GO 6151). CSS: .wzs -->
@@ -990,24 +1025,26 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     </p>
   </div>
   <aside class=notes>(2026-11-28) New slide (request C): IRS2 and the end state of star formation.  An older cluster is already in place; a dust ridge, possibly the shielded end of a filament, is still there, but there is no molecular gas beside that filament.
-    Opening: the slide starts on slide 6's last image (the N2H+ RGB on this frame) and fades NIRCam in over 0.8 s, so the change of slide is the switch to NIRCam.
-    Build, one north-up 1.2 pc frame (45.8 arcsec; all layers from their FITS WCS): (0) NIRCam F182M / F162M / F140M straight from the GO 6151 i2d files, asinh stretch so the IRS2 nebula is not saturated and the cluster stars inside it show (the RGB PNGs used on slide 14 saturate it).  (1) (2026-11-28, Adam: "add a build that shows the density contours of X-ray sources (pull from my existing slides)") NIRCam with the Chandra MOXC (Townsley+ 2014) X-ray source density, drawn as on the "W51: X-ray stars" slides (colloquium_HMSF.html etc.; moxc_comparison.py): sources smoothed with a 3.1 arcsec Gaussian, contours at 181, 272, 362, 453, 544, 634 sources per arcmin^2 (the old 0.12-0.42 per 1.544 arcsec bin).  73 of the 641 W51A sources fall in this frame; the density peaks at 731 per arcmin^2 at 19:23:40.23 +14:31:05.7, on the NIRCam star concentration, about 2.6 arcsec east of W51 North.  Script: hfs_2026_scripts/make_irs2_xray_contours.py.  Most MOXC sources in a young cluster are its pre-main-sequence and OB stars, but some are field stars or background AGN; the peak itself is the cluster.  (2) ALMA-IMF B3 12 m continuum (0.285 x 0.268 arcsec), same log scale as slide 6's 3 mm level: the HII shell and the compact sources on its south edge (W51 North, d2).  (3) N2H+ 1-0 integrated over 46-72 km/s (feathered 7m+12m cube), white 3 mm contours at 3, 10, 30 K.  (4) NIRCam again with the 3 mm (white) and N2H+ (green, 60 and 120 K km/s) contours.
+    Opening: the slide starts on slide 8's last image (the N2H+ RGB on this frame) and fades NIRCam in over 0.8 s, so the change of slide is the switch to NIRCam.
+    Build, one north-up 1.2 pc frame (45.8 arcsec; all layers from their FITS WCS): (0) NIRCam F182M / F162M / F140M straight from the GO 6151 i2d files, asinh stretch so the IRS2 nebula is not saturated and the cluster stars inside it show (the RGB PNGs used on slide 10 saturate it).  (1) (2026-11-28, Adam: "add a build that shows the density contours of X-ray sources (pull from my existing slides)") NIRCam with the Chandra MOXC (Townsley+ 2014) X-ray source density, drawn as on the "W51: X-ray stars" slides (colloquium_HMSF.html etc.; moxc_comparison.py): sources smoothed with a 3.1 arcsec Gaussian, contours at 181, 272, 362, 453, 544, 634 sources per arcmin^2 (the old 0.12-0.42 per 1.544 arcsec bin).  73 of the 641 W51A sources fall in this frame; the density peaks at 731 per arcmin^2 at 19:23:40.23 +14:31:05.7, on the NIRCam star concentration, about 2.6 arcsec east of W51 North.  Script: hfs_2026_scripts/make_irs2_xray_contours.py.  Most MOXC sources in a young cluster are its pre-main-sequence and OB stars, but some are field stars or background AGN; the peak itself is the cluster.  (2) ALMA-IMF B3 12 m continuum (0.285 x 0.268 arcsec), same log scale as slide 8's 3 mm level: the HII shell and the compact sources on its south edge (W51 North, d2).  (3) N2H+ 1-0 integrated over 46-72 km/s (feathered 7m+12m cube), white 3 mm contours at 3, 10, 30 K.  (4) NIRCam again with the 3 mm (white) and N2H+ (green, 60 and 120 K km/s) contours.
     Cluster age [check]: I found no IRS2-specific age measurement.  From the abstracts: Okumura+ 2000 (NIR imaging centred near IRS2) define four subgroups, the oldest 2.3 Myr and the youngest &lt;1 Myr, with 17 of the youngest group's 22 O stars formed in the last 0.8 Myr [check which subgroup IRS2 belongs to]; Bik+ 2019 (NIR spectroscopy) give W51 an age of &lt;=3 Myr, with sub-clusters forming over at least 3-5 Myr; Dawson+ 2025 assume 1-3 Myr for the IRS2 cluster mass.  Barbosa+ 2008 (2008ApJ...678L..55B) classify IRS2W, the star ionizing the UC HII region W51d, as an O3 star, and find CO overtone emission (a disk, still accreting) toward IRS2E.  So "&gt;~0.5 Myr" is safe; ~1 Myr is what the literature suggests.
     N2H+ numbers: moment rms ~4 K km/s; the filament west of the ridge is 60 to &gt;120 K km/s; the ridge itself only 16-29 K km/s; north of the ridge (the cavity) ~0.  Caveats: a strong non-N2H+ line at ~37-46 km/s toward W51 North (a line-rich hot core) is left out by the velocity window; single-channel artifact spikes toward the cluster add &lt;5 K km/s; north of the ridge the spectra show weak (about -2 K) broad negative features at the N2H+ velocities, either absorption against the HII region or negative bowls of the 7m+12m image [check].  [check] the source of the short spacings in the feathered cube.
     "No N2H+" is not "no molecular gas": N2H+ is destroyed where CO comes off the grains (T &gt;~ 20 K), so warm gas around the HII region can be N2H+-poor and still molecular; the ridge itself has only 16-29 K km/s.  CO or a dust column map would be a stronger test of "no molecular material" [check].  There is also diffuse N2H+ (30-60 K km/s, patches above 60) south of the ridge, so the cavity is to the north and around the HII region, not on every side.  The N2H+ contours are drawn on the moment map smoothed to ~0.7 arcsec.
     The HII region is labeled generically; [check] whether it is W51d (the UC HII region around IRS2W, Barbosa+ 2008) or a separate shell.
-    Interpretation: the ridge as the filament's shielded tip is a reading of the images [check].  It fits Ginsburg+ 2016: the protoclusters evolve toward gas exhaustion, not expulsion (slide 9).
-    Overlap: slide 9 (the filaments disappear) and slide 7.1 (the next slide: W51-IRS2 in NIRCam, MIRI and 3 mm) cover nearby ground.
-    Library: IRS2 38, 50, 54-55, 67, 78, 83.</aside>
+    Interpretation: the ridge as the filament's shielded tip is a reading of the images [check].  It fits Ginsburg+ 2016: the protoclusters evolve toward gas exhaustion, not expulsion (slide 15).
+    Overlap: slide 15 (the filaments disappear) and slide 10 (the next slide: W51-IRS2 in NIRCam, MIRI and 3 mm) cover nearby ground.
+    Library: IRS2 46, 58, 62-63, 75, 86, 91.</aside>
 </section>
 
-<section id=7.1-survive-into-hii-phase class=disc>
+<section id=10-survive-into-hii-phase class=disc>
   <h4>The gas within the HII region feeds the last generation</h4>
   <!-- (2026-11-27) build: NIRCam short -> NIRCam long -> MIRI -> ALMA 3 mm; both panels the same 2.0 x 1.8 pc field, north up (build script: hfs_2026_scripts/local_only/build07/make_07.py, untracked (GO 6151 paths); registration in notes) -->
   <!-- (2026-11-29) moved here from after slide 13 (was 14-survive-into-hii-phase; temporary id 7.1), Adam: "move 14 to right after 7."  The W49 slides 14.1-14.3 stayed where they were.
        New last build (written fragment 4): 1.3 mm minus a free-free estimate from 3 mm, Adam: "let's try the 1.3mm emission with a free-free estimate based on 3mm emission subtracted" (hfs_2026_scripts/local_only/build07/make_07_dust1mm.py)
        (2026-11-29, later) Adam: "in `7.1-survive-into-hii-phase/3`, instead of showing the subtracted data on their own, show them as a contour or color overlay on the previous continuum image":
-       fragment 4 is now transparent cyan contours (*_2pc_dust1mm_cont.png, make_07_dust1mm.py --contours) over the 3 mm layer; the stand-alone *_2pc_dust1mm.png layers are kept but unused. -->
+       fragment 4 is now transparent cyan contours (*_2pc_dust1mm_cont.png, make_07_dust1mm.py --contours) over the 3 mm layer; the stand-alone *_2pc_dust1mm.png layers are kept but unused.
+       (2026-11-29, later) Adam: "Yes, switch to N(H2) so the slides match" (slide 7) and "hide the dotted outlines; they are distracting":
+       fragment 4 now uses *_2pc_dust1mm_ncont.png (make_07_dust1mm.py --ncontours: N(H2) at T_d = 40 K, the levels of 7, no coverage edge); the T_B *_cont.png layers are kept but unused. -->
   <div class=figrow style="--fig-h:419px;">
     <figure style="flex:0 0 auto; width:460px;">
       <div class=stack style="width:460px; height:419px;">
@@ -1015,7 +1052,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
         <div class=fragment data-fragment-index=1><img src="assets/hfs_builds/w51irs2_2pc_nircam_long.jpg"><span class=tag>NIRCam 3.6&ndash;4.1&nbsp;&micro;m</span></div>
         <div class=fragment data-fragment-index=2><img src="assets/hfs_builds/w51irs2_2pc_miri.jpg"><span class=tag>MIRI 7.7&ndash;12.8&nbsp;&micro;m</span></div>
         <div class=fragment data-fragment-index=3><img src="assets/hfs_builds/w51irs2_2pc_alma3mm.png"><span class=tag>ALMA 3&nbsp;mm</span></div>
-        <div class=fragment data-fragment-index=4><img src="assets/hfs_builds/w51irs2_2pc_dust1mm_cont.png"><span class=tag style="top:31px;"><span style="display:inline-block; width:16px; border-top:2px solid #0ff; vertical-align:middle; margin-right:5px;"></span>1.3&nbsp;mm &minus; free-free</span></div>
+        <div class=fragment data-fragment-index=4><img src="assets/hfs_builds/w51irs2_2pc_dust1mm_ncont.png"><span class=tag style="top:31px;"><span style="display:inline-block; width:16px; border-top:2px solid #0ff; vertical-align:middle; margin-right:5px;"></span>dust column (1.3&nbsp;mm &minus; free-free)</span></div>
         <div class=sbar style="width:50%;">1&nbsp;pc</div>
       </div>
       <figcaption>W51-IRS2 (5.4&nbsp;kpc)</figcaption>
@@ -1026,7 +1063,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
         <div class=fragment data-fragment-index=1><img src="assets/hfs_builds/sgrb2m_2pc_nircam_long.jpg"><span class=tag>NIRCam 3.6&ndash;4.1&nbsp;&micro;m</span></div>
         <div class=fragment data-fragment-index=2><img src="assets/hfs_builds/sgrb2m_2pc_miri.jpg"><span class=tag>MIRI 7.7&ndash;25.5&nbsp;&micro;m</span></div>
         <div class=fragment data-fragment-index=3><img src="assets/hfs_builds/sgrb2m_2pc_alma3mm.png"><span class=tag>ALMA 3&nbsp;mm</span></div>
-        <div class=fragment data-fragment-index=4><img src="assets/hfs_builds/sgrb2m_2pc_dust1mm_cont.png"><span class=tag style="top:31px;"><span style="display:inline-block; width:16px; border-top:2px solid #0ff; vertical-align:middle; margin-right:5px;"></span>1.3&nbsp;mm &minus; free-free</span></div>
+        <div class=fragment data-fragment-index=4><img src="assets/hfs_builds/sgrb2m_2pc_dust1mm_ncont.png"><span class=tag style="top:31px;"><span style="display:inline-block; width:16px; border-top:2px solid #0ff; vertical-align:middle; margin-right:5px;"></span>dust column (1.3&nbsp;mm &minus; free-free)</span></div>
         <div class=sbar style="width:50%;">1&nbsp;pc</div>
       </div>
       <figcaption>Sgr&nbsp;B2&nbsp;M (8.2&nbsp;kpc)</figcaption>
@@ -1052,18 +1089,18 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Ginsburg+ 2016: W51e and W51 IRS2 "are gas-rich but may have most of their mass in stars within their inner &lt;~0.05 pc".
     Sgr B2 M: our column map gives ~7e24 at 0.5 pc, comparable to N, so M is evacuated only centrally (&lt;~0.1 pc).  Sanchez-Monge+ 2017: 27 continuum sources in M, 20 in N; M's mass spread over many fragments.
     Pushback to weigh: Sgr B2 as a whole still has &gt;1e6 Msun around M and N, and Budaiev+ 2026 find no extended YSO population ("star formation has only just begun in the cloud").  "Last generation" is safer for W51-IRS2 than for Sgr B2 M; for M, "no filaments are feeding it now" may be the defensible version [check].
-    Library: IRS2 38, 50, 54-55, 67, 78, 83; Sgr B2 M 99, 103-104, 113, 119, 124-125.
-    Last build (2026-11-29), 1.3 mm minus free-free, to show the dust (molecular gas) without the ionized gas: both bands smoothed to one common beam, all of the 3 mm treated as optically thin free-free and scaled to 1.3 mm (S ~ nu^-0.1, factor 0.92), subtracted, shown as cyan contours over the 3 mm layer at dust T_B (1.3 mm, common beam) = 0.3, 1, 3, 10, 30 K; each panel draws only the levels at or above 4 sigma of its residual (W51: all five, 4 sigma = 0.14 K; Sgr B2 M: 10 and 30 K, 4 sigma = 9.9 K).  Dashed white: edge of the 1.3 mm coverage.  The dust at 3 mm is removed too: ~5% of thin dust with beta = 1.5, ~18% if the dust is optically thick; a small bias on column, none on morphology.  Optically thick (UC/HC) HII regions are under-subtracted, by up to ~5x, and stay as residual peaks; extended free-free that the 3 mm image recovers better than the 1.3 mm one is over-subtracted (negative, so no contour).
-    W51-IRS2: ALMA-IMF B3 and B6 12m robust 0 (98.6 and 224.5 GHz), common beam 0.51 x 0.44" (2600 au); predicted free-free is a median 33% of the 1.3 mm where T_B(1.3 mm) &gt; 3 K, 10% above 10 K, 8% above 30 K.  The ridge stays; the HII shell and the HII region in the lower left go.  Neither image is primary-beam corrected (no pb files on the laptop) [check near the frame edges].  The dashed line at the left is the edge of the B6 field (98% of the frame is covered).  The dust chain at the lower right is faint at 3 mm.
-    Sgr B2 M: 3 mm from the Ginsburg+ 2018 12m-only image (closer in uv coverage to the 1.3 mm than the TC+TE+7m image of the 3 mm layer; 96 GHz assumed [check]); 1.3 mm from the Sanchez-Monge+ 2017 line-free continuum (213 GHz), a single ~36" field (the dashed square); no contours outside it.  The 3 mm under the contours is the TC+TE+7m image; the subtraction used the 12m-only one.  Common beam 0.49 x 0.42" (4000 au).  Predicted free-free is a median 16% of the 1.3 mm above 10 K and 42% above 30 K: M's bright HII regions.  The 1.3 mm image is dynamic-range limited (rms ~2.5 K away from M), so the contours start at 10 K (4 sigma); faint dust is hidden, and most of the 3 mm structure in the frame (the HII regions) gets no contour.  What remains is the central M dust structure.
+    Library: IRS2 46, 58, 62-63, 75, 86, 91; Sgr B2 M 107, 111-112, 121, 127, 132-133.
+    Last build (2026-11-29), 1.3 mm minus free-free, to show the dust (molecular gas) without the ionized gas: both bands smoothed to one common beam, all of the 3 mm treated as optically thin free-free and scaled to 1.3 mm (S ~ nu^-0.1, factor 0.92), subtracted, then converted to N(H2) at an assumed T_d = 40 K [check], keeping the optical depth, with the opacity used on slide 7 (0.0114 cm^2/g of gas at 271.1 GHz, beta = 1.75; mu = 2.8).  Cyan contours over the 3 mm layer at N(H2) = 3e23, 1e24, 3e24, 1e25, 3e25 cm^-2 for W51-IRS2 and 1e25, 3e25 for Sgr B2 M: the level set of slide 7, each panel drawing only the levels at or above 4 sigma of its residual (W51: 4 sigma = 0.14 K, so 1e23 = 0.13 K is dropped; Sgr B2 M: 4 sigma = 9.9 K, 1e25 = 10.4 K).  Columns scale as ~1/T: x2.3 at 20 K, x0.37 at 100 K; pixels optically thick at 40 K (the hot cores) sit inside the top contour.  The 1.3 mm coverage edge is not drawn.  The dust at 3 mm is removed too: ~5% of thin dust with beta = 1.5, ~18% if the dust is optically thick; a small bias on column, none on morphology.  Optically thick (UC/HC) HII regions are under-subtracted, by up to ~5x, and stay as residual peaks; extended free-free that the 3 mm image recovers better than the 1.3 mm one is over-subtracted (negative, so no contour).
+    W51-IRS2: ALMA-IMF B3 and B6 12m robust 0 (98.6 and 224.5 GHz), common beam 0.51 x 0.44" (2600 au); predicted free-free is a median 33% of the 1.3 mm where T_B(1.3 mm) &gt; 3 K, 10% above 10 K, 8% above 30 K.  The ridge stays; the HII shell and the HII region in the lower left go.  Neither image is primary-beam corrected (no pb files on the laptop) [check near the frame edges].  The B6 field ends just inside the left edge of the frame (98% covered; the edge is not drawn).  The dust chain at the lower right is faint at 3 mm.
+    Sgr B2 M: 3 mm from the Ginsburg+ 2018 12m-only image (closer in uv coverage to the 1.3 mm than the TC+TE+7m image of the 3 mm layer; 96 GHz assumed [check]); 1.3 mm from the Sanchez-Monge+ 2017 line-free continuum (213 GHz), a single ~36" field; no contours outside it (the field edge is not drawn).  The 3 mm under the contours is the TC+TE+7m image; the subtraction used the 12m-only one.  Common beam 0.49 x 0.42" (4000 au).  Predicted free-free is a median 16% of the 1.3 mm above 10 K and 42% above 30 K: M's bright HII regions.  The 1.3 mm image is dynamic-range limited (rms ~2.5 K away from M), so the contours start at 1e25 cm^-2 (10.4 K, 4 sigma); faint dust is hidden, and most of the 3 mm structure in the frame (the HII regions) gets no contour.  What remains is the central M dust structure.
     Registration: the 1.3 mm vs 3 mm offsets (0.08" W51, 0.13" Sgr B2) are under 1/3 beam and not applied.</aside>
 </section>
 
-<section>
+<section id=11-below-not-vetted>
     Below here has not been vetted
 </section>
 
-<section id=7.2-sgrb2-sf-history class=disc data-background-color="black">
+<section id=12-sgrb2-sf-history class=disc data-background-color="black">
   <h4>Sgr&nbsp;B2: recent stars beside an embedded ridge</h4>
   <!-- (2026-11-29) star-formation-history summary, Adam: "add, just after my new placeholder "below here has not been vetted", slides that summarize
        the star formation histories of the regions as we've learned from Nazar and Taehwa's work.  We should be able to pull slides directly from my latest talks"
@@ -1089,12 +1126,12 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Tension to keep in mind: the same abstract says "no extended population of young stellar objects has been detected ... this result hints that star formation has only just begun in the cloud."  That is about embedded YSOs (the ALMA cores have A_V &gt; ~200, so JWST cannot see them).  The "slightly older" population is the revealed, excess-bearing one.
     Credit [check]: the legends credit the 4.8 um excess sources to Budaiev+ 2026, as on the Granada and CfA slides.  The paper itself discusses 4.8 um excess only next to ALMA YSOs (its matched-YSO figure); the full-field strict-excess catalog (732 sources) and its density map (f480m_excess_density_20260907.fits; contours at 2-6% excess fraction, 4"/px) may be Nazar's newer work.  The contours are an excess FRACTION of 2-6%: most stars in the field (many of them CMZ field stars) have no excess, so do not compare this number with the W51 disk fraction on the next slide.
     Numbers for questions (not on the slide): Ginsburg+ 2018: 271 compact 3 mm sources over ~12 x 3 pc, "an extended star formation event, not just an isolated starburst"; all YSOs at N(H2) &gt;~ 2e23 cm^-2.  Budaiev+ 2024: 371 sources at 3 mm and 218 at 1 mm in N and M; source counting gives ~2800 Msun of stars in N and ~6900 Msun in M, SFR ~0.004 and ~0.009 Msun/yr.  Budaiev+ 2026 cite ~0.74 Myr since pericentre passage on the Kruijssen+ 2015 orbit as Sgr B2 N's age scale [check].
-    Library: 122-nircamsgrb2-on-meerkat, 124-miri-mosaic-hii-labels, 125-asymmetry, 126-budaiev2026-fig7; the asymmetry cartoon is also on 15-what-sets-them-up.</aside>
+    Library: 130-nircamsgrb2-on-meerkat, 132-miri-mosaic-hii-labels, 133-asymmetry, 134-budaiev2026-fig7; the asymmetry cartoon is also on 23-what-sets-them-up.</aside>
 </section>
 
-<section id=7.3-w51-sf-history class=disc>
+<section id=13-w51-sf-history class=disc>
   <h4>W51: stars with disks crowd the protoclusters</h4>
-  <!-- (2026-11-29) star-formation-history summary (same request as 7.2).  UNPUBLISHED figures: crops of Taehwa Yoo's JWST paper II draft (Overleaf; /Users/adam/work/w51/Yoo2026JWST2/),
+  <!-- (2026-11-29) star-formation-history summary (same request as 12).  UNPUBLISHED figures: crops of Taehwa Yoo's JWST paper II draft (Overleaf; /Users/adam/work/w51/Yoo2026JWST2/),
        made by hfs_2026_scripts/local_only/make_yoo_sfh_crops.py into dropbox_only/hfs_extreme_assets/ (untracked).  Do not share. -->
   <div class=figrow style="--fig-h:390px;">
     <figure style="flex:0 0 auto; width:362px;"><img src="dropbox_only/hfs_extreme_assets/yoo_inprep_popmap2_lower_upper.jpg"><figcaption>Star density: no 4.8&nbsp;&micro;m excess (top), excess (bottom); contours: 870&nbsp;&micro;m dust; bullseyes: W51-IRS2 (upper left) and W51-E</figcaption></figure>
@@ -1116,10 +1153,10 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Spatial (draft): the lower branch is densest in the northern outskirts (left in this figure, which has the orientation of the draft's overview figure) and weaker at W51-E and the south; the upper branch peaks near the two protoclusters.  All counts drop at the center of W51-IRS2, where the bright background limits detection.  The draft gives two readings: the lower branch is more evolved (more time to move out, or it has cleared its surroundings), or the background removal (a spatial cut) left contamination; it cannot rule the second out.
     Disk fraction (draft): N_upper / (N_upper + N_lower) = 48-66%.  It counts hot inner disks only (transitional disks are missed), and it depends on the gas column: inside the 870 um Sigma_gas contours it rises from 48% at ~700 Msun/pc^2 to 66% at ~3000 Msun/pc^2, then sits near 59% above 1e4 (panel a of the draft figure, not shown).  The comparison clusters are the draft's compilation (e.g. NGC 2024 and TCC ~35% at 0.3 Myr, ONC ~36% at 1.5 Myr, Taurus ~49% at 2 Myr); their selections (bands, mass ranges) differ from W51's, so the comparison is indicative [check].  The draft text does not yet discuss panel (b).
     Age scale: the OB stars in W51A are &lt;~1 Myr (Okumura+ 2000); the draft adopts 1 Myr isochrones.
-    Library: 41-49 (Taehwa's JWST images), 72-w51-edgeon-layers, 79-80 (fragment maps), 81-w51-cmd-space.</aside>
+    Library: 49-57 (Taehwa's JWST images), 80-w51-edgeon-layers, 87-88 (fragment maps), 89-w51-cmd-space.</aside>
 </section>
 
-<section id=8-early-ridge-hfs class=disc>
+<section id=14-early-ridge-hfs class=disc>
   <h4>Early: still hub-filament systems, but ridge-like</h4>
   <div class=figrow style="--fig-h:460px;">
     <figure><img src="almaimf_assets/W51-E_almaimf_lb_zoom.png"><figcaption>W51-E: cores strung N&ndash;S from e2 to e8 (ALMA-IMF; 0.2&nbsp;pc bar). Inset: e2 with long baselines (5000&nbsp;au bar) <span class=chk>[check data]</span></figcaption></figure>
@@ -1135,17 +1172,17 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     <a href="https://ui.adsabs.harvard.edu/abs/2020ApJ...905...25G/abstract">Goddi+ 2020</a> (inset);
     <a href="https://ui.adsabs.harvard.edu/abs/2011A%26A...533A..94H/abstract">Hill+ 2011</a>;
     <a href="https://ui.adsabs.harvard.edu/abs/2018ARA%26A..56...41M/abstract">Motte+ 2018</a>;
-    <a href="https://ui.adsabs.harvard.edu/abs/2012A%26A...543L...3H/abstract">Hennemann+ 2012</a> (DR21); W51 &amp; Sgr&nbsp;B2 areas: slide 2
+    <a href="https://ui.adsabs.harvard.edu/abs/2012A%26A...543L...3H/abstract">Hennemann+ 2012</a> (DR21); W51 &amp; Sgr&nbsp;B2 areas: slide 3
   </div>
   <aside class=notes>At early stages these are still roughly hub-filament systems, but more ridge-like: the hub sits inside a pc-scale ridge above 1e23.
     Sgr B2 N: many filaments (Schworer+ 2019: 8 filaments, 0.1-0.5 pc, velocity gradients 20-100 km/s/pc, total ~0.16 Msun/yr; hub mass ~2000 Msun assumes 250 K).
     W51-E figure (2026-11-27): replaced the 2014 desktop figure (desktopstuff/w51e2filament.png) with almaimf_assets/W51-E_almaimf_lb_zoom.png, the ALMA-IMF W51-E image with a long-baseline inset on e2, as used in ascona2022_feedback.  [check] which band the ALMA-IMF panel is, and whether the inset is the Goddi+ 2020 (~20 mas) or the Ginsburg+ 2017 long-baseline data; no script for this figure was found.  What it shows: a N-S chain of compact cores from e2 through e8 and south (the W51-E ridge), with W51 Main's ionized emission to the west; in the inset, e2 plus streamers to the NW.
     Earlier question, still open: W51-E as one long filament?  Earlier check: W51-E's aspect ratio is only ~1.7-1.9 at 0.5 pc, so "ridge" fits better than "filament" at that scale.
-    Areas: DR21 from Hennemann+ 2012 (Herschel); W51 (ATLASGAL, T = 20-30 K) and Sgr B2 (SCUBA column map) from our matched-scale figure, slide 2.  Sgr B2 above 3e23: 64 pc2, ~1e6 Msun.
-    Library: Sgr B2 N filaments 93-97, 100, 106, 107; W51-E filament 58-60, 70 (N2H+), 39/40 (W51SW giant filament).</aside>
+    Areas: DR21 from Hennemann+ 2012 (Herschel); W51 (ATLASGAL, T = 20-30 K) and Sgr B2 (SCUBA column map) from our matched-scale figure, slide 3.  Sgr B2 above 3e23: 64 pc2, ~1e6 Msun.
+    Library: Sgr B2 N filaments 101-105, 108, 114, 115; W51-E filament 66-68, 78 (N2H+), 47/48 (W51SW giant filament).</aside>
 </section>
 
-<section id=9-later-filaments-vanish class=disc>
+<section id=15-later-filaments-vanish class=disc>
   <h4>Later: the filaments disappear</h4>
   <div class=side>
     <figure style="--fig-h:470px; flex:0 0 auto; width:520px;"><img src="colloquium_assets/rgb_overview_aplpy_withlabels.png"><figcaption>W51: ridge-embedded protoclusters (e2/e8, North/IRS2) and the exposed W51 Main/IRS1 between them</figcaption></figure>
@@ -1161,11 +1198,11 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <aside class=notes>At later stages the filaments disappear.  The simplest reading: the inflow from large scales is cut off.  Feedback from the massive stars affects the largest scales, the reservoir, most.
     Ginsburg+ 2016 (JVLA): "The majority of the bolometric luminosity in W51 most likely comes from a third population of OB stars between these clusters"; "feedback may shut off the large-scale accretion of diffuse gas onto the W51 protoclusters, implying that they are evolving toward a state of gas exhaustion rather than gas expulsion."
     "No filaments feed them" is my reading of the images, not a statement from the paper [check].
-    The Purcell cartoon (library 148) would fit here as the cartoon version of this sequence.
-    Library: W51 large scale 23-38, JWST 41-49; Sgr B2 MIRI 121, 124; cartoon 148; end states Wd1/Wd2 152-153.</aside>
+    The Purcell cartoon (library 156) would fit here as the cartoon version of this sequence.
+    Library: W51 large scale 31-46, JWST 49-57; Sgr B2 MIRI 129, 132; cartoon 156; end states Wd1/Wd2 160-161.</aside>
 </section>
 
-<section id=10-column-decides class=disc>
+<section id=16-column-decides class=disc>
   <h4>Feedback wins at low column, loses at high column</h4>
   <table style="margin-top:18px;">
     <tr><th></th><th>reservoir<br><span class=lbl>10&ndash;50 pc</span></th><th>ridge<br><span class=lbl>1&ndash;5 pc</span></th><th>hub<br><span class=lbl>&lt;&nbsp;0.1 pc</span></th></tr>
@@ -1183,14 +1220,14 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     <a href="https://ui.adsabs.harvard.edu/abs/2012MNRAS.424..377D/abstract">Dale+ 2012</a>
   </div>
   <aside class=notes>Why the reservoir goes first: all of these scale with column, and the column changes by three orders of magnitude from the reservoir to the hub.
-    Derived, not measured: A_V = N(H2)/9.4e20; tau_IR = kappa_R Sigma with kappa_R = 3-10 cm2/g of gas (Semenov+ 2003 at ~100-400 K; at ~20 K it is ~0.1-0.2, so the reservoir tau_IR is really ~0.01; see slide 20 notes); P/k = (pi/2) G Sigma^2 / k for a self-gravitating slab, compared with 2 n_e k (1e4 K).
+    Derived, not measured: A_V = N(H2)/9.4e20; tau_IR = kappa_R Sigma with kappa_R = 3-10 cm2/g of gas (Semenov+ 2003 at ~100-400 K; at ~20 K it is ~0.1-0.2, so the reservoir tau_IR is really ~0.01; see slide 28 notes); P/k = (pi/2) G Sigma^2 / k for a self-gravitating slab, compared with 2 n_e k (1e4 K).
     Sigma_crit: Grudic+ 2018 fit eps_int = (1/eps_max + Sigma_crit/Sigma)^-1; best fit Sigma_crit = 2800 +- 100 Msun/pc2, eps_max = 0.77 +- 0.05 (checked in their arXiv source 2026-11-27).  The abstract states that Sigma predicts eps_int and that SFE saturates near 1 at high Sigma.  Fall+ 2010: SFE depends on protocluster mass and size only through mean Sigma (momentum-driven feedback).
     Dale+ 2012 (SPH, ionization only): "dense filamentary structures and accretion flows limit the quantities of gas that can be ionized"; the most massive (1e6 Msun) clouds are "largely dynamically unaffected".
     Caveat: v_esc of the whole W51 GMC (~6e5 Msun over ~25 pc) is ~14 km/s, comparable to c_s(HII), so the reservoir is not cleared by being unbound as a whole; it is the low-column outskirts and the gas between the protoclusters that go.
     Option: this could be a backup (vertical) slide if 25 minutes is tight.</aside>
 </section>
 
-<section id=11-small-scales-trapped class=disc>
+<section id=17-small-scales-trapped class=disc>
   <h4>Small scales: the radiation stays inside</h4>
   <div class=figrow style="--fig-h:400px;">
     <figure><img src="almaimf-w51-assets/ch3oh_temperature_map_e2.png"><figcaption>W51 e2: CH<sub>3</sub>OH temperature</figcaption></figure>
@@ -1210,15 +1247,15 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Ginsburg+ 2017 (ALMA, 3 x 1.5 pc of W51): T &gt; 100 K out to ~5000 au from each of three proto-O stars with no ionizing radiation detected; "the more mature massive stars that illuminate compact HII regions have little effect on their surrounding dense gas".
     Ginsburg+ 2016: "a direct measurement of the low mass loss rate via ionized gas outflow from W51 IRS2".
     HII density-diameter figure: Rivera-Soto+ 2020 (VLA 2 cm + H77alpha, ALMA H30alpha), the n_e vs D comparison in their paper; the plotted file is from Oct 2021, [check] it is the published version.  It includes W51 IRS2's d2 and d7 as well as the W51-E e-sources, so the caption says W51 A, not W51-E.  D ~ 0.003-0.04 pc (d2 smallest, e6 largest), n_e ~ 1e4-5e5 from continuum and recombination lines (two points per source where both exist); the paper: diameters for 10/20 sources of 1e-3 to 1e-2 pc, "mostly ionized by early B-type stars", ionized gas always (7/7) outflowing.  The points lie near the Garay &amp; Lizano / Kim &amp; Koo relations.  They are small; "denser than usual for their size" is not what this plot shows, so the caption gives only the sizes.
-    Ridge pressure (slide 10): ~1e9 K cm^-3 in W51, the pressure of a UC HII region with n_e ~ 5e4: the HII regions are pressure-confined.
-    Library: hot cores 61-66, NH3 T_K 73, free-free 75, HII sizes 76, Sgr B2 N hot core 97.</aside>
+    Ridge pressure (slide 16): ~1e9 K cm^-3 in W51, the pressure of a UC HII region with n_e ~ 5e4: the HII regions are pressure-confined.
+    Library: hot cores 69-74, NH3 T_K 81, free-free 83, HII sizes 84, Sgr B2 N hot core 105.</aside>
 </section>
 
-<section id=12-w51-e2w-done-accreting class=disc>
+<section id=18-w51-e2w-done-accreting class=disc>
   <h4>W51 e2w: a massive star that has finished accreting</h4>
-  <!-- (2026-11-28) figure: crop of the slide 8 inset, labeled; script hfs_2026_scripts/make_e2w_figures.py -->
+  <!-- (2026-11-28) figure: crop of the slide 14 inset, labeled; script hfs_2026_scripts/make_e2w_figures.py -->
   <div class=side>
-    <figure style="--fig-h:520px; width:586px;"><img src="assets/hfs_ridges/w51e2_inset_labeled.png"><figcaption>W51 e2, ALMA long baselines (the inset on slide 8) <span class=chk>[check data]</span></figcaption></figure>
+    <figure style="--fig-h:520px; width:586px;"><img src="assets/hfs_ridges/w51e2_inset_labeled.png"><figcaption>W51 e2, ALMA long baselines (the inset on slide 14) <span class=chk>[check data]</span></figcaption></figure>
     <div class=txt>
       <ul>
         <li>e2w: hypercompact HII region, &asymp;&nbsp;1700&nbsp;au across; Q<sub>0</sub>&nbsp;&gtrsim;&nbsp;2&times;10<sup>48</sup>&nbsp;s<sup>&minus;1</sup>, a late-O star</li>
@@ -1236,7 +1273,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     e2e: <a href="https://ui.adsabs.harvard.edu/abs/2016A%26A...589A..44G/abstract">Goddi+ 2016</a>, <a href="https://ui.adsabs.harvard.edu/abs/2020ApJ...905...25G/abstract">Goddi+ 2020</a>
   </div>
   <aside class=notes>e2w is an O star that has (essentially) finished accreting, sitting 4000 au from one that has not.
-    Figure: the long-baseline inset from slide 8 (almaimf_assets/W51-E_almaimf_lb_zoom.png), cropped at its frame and labeled at the Ginsburg+ 2017 table positions (e2w 19:23:43.91 +14:30:34.61; e2e 43.963 +34.56; e2nw 43.874 +35.99), placed using the parent image's RA/Dec axes.  Same [check] as slide 8 on which data the inset shows (Goddi+ 2020 1.3 mm or our band 3 long baselines).  The inset's 5000 au bar implies ~5.1 kpc; the slide uses 5.4 kpc.
+    Figure: the long-baseline inset from slide 14 (almaimf_assets/W51-E_almaimf_lb_zoom.png), cropped at its frame and labeled at the Ginsburg+ 2017 table positions (e2w 19:23:43.91 +14:30:34.61; e2e 43.963 +34.56; e2nw 43.874 +35.99), placed using the parent image's RA/Dec axes.  Same [check] as slide 14 on which data the inset shows (Goddi+ 2020 1.3 mm or our band 3 long baselines).  The inset's 5000 au bar implies ~5.1 kpc; the slide uses 5.4 kpc.
     Size: Rivera-Soto+ 2020, D = 0.0082 pc (~1700 au), optically thick at cm wavelengths, Lyman continuum &gt;~ 1e47 s^-1 from the radio alone.
     Q0: Izquierdo's free-free model (github.com/andizq/w51-e2w-model): Q0 = 10^48.33 s^-1 from the model's ionized gas (Vacca+ 1996 eq. 13).  A lower limit if dust absorbs ionizing photons or some escape.  The notebook says "B0 or O9.5" (Vacca+ 1996 Tables 5-7); the Martins+ 2005 dwarf calibration puts 10^48.3 at about O8.5 V [check].  Slide says "late-O".  No mass on the slide.
     Ginsburg+ 2017: "the bright HII regions, including e2w, e1, and d2, all lack any sign of an outflow or a surrounding rotating molecular structure."  Enhanced molecular emission around e2w: upper limit 1 arcsec ~ 5400 au; e2w and d2 "likely turned on their ionizing radiation (contracted onto the main sequence) only recently."  So accretion stopped by about the time it ignited: "most of the accretion is done by the time an HII region ignites."
@@ -1244,10 +1281,10 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     e2e: outflow (Ginsburg+ 2017; Goddi+ 2020), streamers (Goddi+ 2020), infall from NH3 (Goddi+ 2016: v_e2e - v_e2w ~ -0.9 km/s, infall ~1.2 km/s at 4000 au for i = 45 deg).  Separation e2w-e2e 0.77 arcsec = 4200 au at 5.4 kpc, PA 94 deg.
     Caveat: Rivera-Soto+ 2020 see an inverse P Cygni profile toward e2 (an infall candidate), but note that e2-W is the cm HC HII region and "accretion activity seems to be concentrated in e2-E", so the profile may be a blend.
     Talks: Pandey (T26), IRAS 19520+2759: bloated, still-accreting protostar (L &gt; 1e5 Lsun, weak cm emission, Keplerian disk with 10-15 Msun dynamical mass, six filaments converging on it): the stage before e2w.  Komesh (T45): ALMA observations of HC HII regions inside hot cores (accretion, rotation, winds, feedback; runaway/walkaway stars).  Question for Komesh: do any of their HC HII regions show accretion signatures of their own?
-    Library: hot cores 61-66; e2e outflow 63-65.</aside>
+    Library: hot cores 69-74; e2e outflow 71-73.</aside>
 </section>
 
-<section id=13-w51-e2w-the-test class=disc>
+<section id=19-w51-e2w-the-test class=disc>
   <h4>What e2w tests: accretion after ignition, feedback in the hub</h4>
   <!-- (2026-11-28) figure: public cutouts from github.com/andizq/w51-e2w-model; script hfs_2026_scripts/make_e2w_figures.py -->
   <div class=figrow style="--fig-h:370px;">
@@ -1274,12 +1311,12 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Detectability: the Lacy jet (W51 IRS2) shows that an ionized outflow is easily seen in the recombination-line data; "If outflows of comparable mass were being launched from the stars at the centers of HCHII regions (e.g., e2w), we would detect these flows ... the HCHII region sources are accreting substantially less than the dust continuum sources."  No quantitative limit yet.
     Feedback in the hub: e2w's HII region has not stopped e2e, 4200 au away, from accreting.  Two generations of massive stars within a few thousand years in one core; Ginsburg+ 2017 suggest the HII-region stars may be "merely uninteractive witnesses to continued collapse" (Peters+ 2010).  Calibrated: one source; d2 is the other HC HII region with remnant molecular gas.
     Talks: Suin (T42): simulations of a 1e4 Msun HFS with an ionizing star of 20, 34 or 100 Msun, varying its position relative to the hub and the magnetization; outcomes from "flickering HII regions too weak to escape the gravitational potential well, to disruptive bubbles that disperse the central hub."  e2w looks like the trapped end so far.  Böhm (T25), W33 Main: HII regions drive an anisotropic blister/champagne flow through low-density channels while organized inflow continues ("feedback appears to be redirected by the hub-filament geometry").
-    Library: free-free 75, HII sizes 76; Sgr B2 N outflow escape valve: slide 5.</aside>
+    Library: free-free 83, HII sizes 84; Sgr B2 N outflow escape valve: slide 6.</aside>
 </section>
 
-<section id=14.1-w49a-hub class=disc>
+<section id=20-w49a-hub class=disc>
   <h4>W49A: filaments converge on the hub from ~100&nbsp;pc</h4>
-  <!-- (2026-11-28) W49 slides 14.1-14.3 (temporary ids), Adam: "let's add a few slides (around slide 16ish) on W49.  Pull from Roberto's work, especially the recent stuff where I'm coauthor."  Published figures from the public arXiv sources, cropped/resized only: hfs_2026_scripts/make_w49_figures.py -> assets/hfs_builds/w49_* (untracked) -->
+  <!-- (2026-11-28) W49 slides 20-22 (temporary ids; 20-22 since the 2026-11-29 renumbering), Adam: "let's add a few slides (around slide 16ish) on W49.  Pull from Roberto's work, especially the recent stuff where I'm coauthor."  Published figures from the public arXiv sources, cropped/resized only: hfs_2026_scripts/make_w49_figures.py -> assets/hfs_builds/w49_* (untracked) -->
   <div class=figrow style="--fig-h:410px;">
     <figure style="flex:0 0 auto; width:382px;"><img src="assets/hfs_builds/w49_gm13_sigma_gmc.jpg"><figcaption>The W49 GMC (CO, 58&Prime; beam); the box is the right panel</figcaption></figure>
     <figure style="flex:0 0 auto; width:382px;"><img src="assets/hfs_builds/w49_gm13_sigma_w49n.jpg"><figcaption>W49N (SMA + IRAM 30&nbsp;m, 2.2&Prime;)</figcaption></figure>
@@ -1303,10 +1340,10 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Their summary: "The mass of the GMC is distributed in a hierarchical network of filaments. At scales &lt;10 pc, a triple, centrally condensed structure peaks toward the ring of HC HII regions in W49N. This structure extends to scales from ~10 to 100 pc through filaments that radially converge toward W49N and its less prominent neighbor W49S. The W49A starburst most likely formed from global gravitational contraction with localized collapse in a 'hub-filament' geometry."
     Masses (notes only): GMC ~1.1e6 Msun within 60 pc; ~2e5 Msun within 6 pc, of which ~1% is photoionized; the central clusters already &gt;~5e4 Msun.  Their point 3: feedback "is still not enough to entirely disrupt the GMC, but further stellar mass growth could be enough to allow radiation pressure to clear the cloud and halt star formation."
     Luminosity: "one of the handful of Galactic star formation regions exceeding a bolometric luminosity of 1e7 Lsun" (Juarez-Gama+ 2026, citing Sievers+ 1991 and Lin+ 2016); L_bol ~3.7e7 Lsun.  Distance: maser parallax of W49N, 11.1 kpc (Zhang+ 2013).  The ring of HC/UC HII regions: Welch+ 1987 (who read the double-peaked lines as collapse toward the ring), De Pree+ 1997.
-    Interpretation (mine): W49A is the case before evacuation: hub and filaments intact and the HII regions still compact; compare W51-IRS2 (slides 7, 7.1) and Sgr B2 M (slide 7.1).</aside>
+    Interpretation (mine): W49A is the case before evacuation: hub and filaments intact and the HII regions still compact; compare W51-IRS2 (slides 9, 10) and Sgr B2 M (slide 10).</aside>
 </section>
 
-<section id=14.2-w49n-core-to-hii class=disc>
+<section id=21-w49n-core-to-hii class=disc>
   <h4>W49N: hot cores give way to HII regions quickly</h4>
   <!-- (2026-11-28) left: Nony+ 2024 Fig. 2 top panel; bottom: stage durations redrawn from their Fig. 5 numbers (CSS .w49tl) -->
   <div class=side>
@@ -1339,10 +1376,10 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Timeline: my redraw of their Fig. 5 with their numbers, for W49N (the VLA X-band field, 109 cores).  Stage counts: hot core, no HII 12; hot core + HII 5; HII + dust core, no hot core 23 (22); HII, no dust core 57 (58).  Durations scale with counts, assuming a steady state and 3e5 yr for the H/UC HII phase (85 objects): hot core 17 cores -&gt; ~6e4 yr; massive protostellar core 40 -&gt; ~1.4e5 yr; overlap 5 -&gt; ~2e4 yr.  The bars are durations; placing the HII onset 2e4 yr before the hot core ends follows from the overlap count and their stage order [check that this reads right].
     Their caveats: the lifetimes could be upper limits if hot cores subfragment.  The fraction of hot cores with an HII region (5/17) is smaller than earlier estimates in W49 (6/12, Wilner+ 2001) and Sgr B2 (5/8, Bonfand+ 2017).
     Their conclusion: "This indicates a rapid dispersal of the inner molecule envelope once the HC HII is formed."
-    Interpretation (mine): as in W51-IRS2 and Sgr B2 M (slide 7.1), gas survives into the HII phase on large scales, but the small-scale envelope goes quickly.</aside>
+    Interpretation (mine): as in W51-IRS2 and Sgr B2 M (slide 10), gas survives into the HII phase on large scales, but the small-scale envelope goes quickly.</aside>
 </section>
 
-<section id=14.3-w49a-radio-zams class=disc>
+<section id=22-w49a-radio-zams class=disc>
   <h4>W49A: HII regions show a deficit of the most massive stars</h4>
   <!-- (2026-11-28) Juarez-Gama+ 2026 (arXiv:2608.05453) Fig. 1 and Fig. 6 top left -->
   <div class=figrow style="--fig-h:390px;">
@@ -1363,10 +1400,10 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Masses (notes only): the 87 stars add up to ~1.7e3 Msun and ~5.5e6 Lsun, below L_bol ~3.7e7 Lsun.
     Their two explanations.  (1) The radio-detectable HII phase is shorter for more massive stars: if t_HII ~ M^-a, the observed slope is Gamma_IMF + a, so a Salpeter IMF needs a &gt;= 0.54.  (2) W49A is still assembling its most massive members; that would need about a dozen stars with UC/HC HII regions still accreting fast enough to gain several Msun, but not so fast that they bloat and stop producing enough ionizing photons for an HII region.  They do not rule out an intrinsic IMF difference.
     Say if asked: this is a census of compact HII regions, so it counts stars that still have one, not all the stars.
-    Possible link: backup slide 22 has an open "[your other hints]" item on the upper-mass cutoff; this result could go there, but the paper's first explanation is a lifetime bias, not a cutoff [check whether to use it there].</aside>
+    Possible link: backup slide 30 has an open "[your other hints]" item on the upper-mass cutoff; this result could go there, but the paper's first explanation is a lifetime bias, not a cutoff [check whether to use it there].</aside>
 </section>
 
-<section id=15-what-sets-them-up class=disc>
+<section id=23-what-sets-them-up class=disc>
   <h4>Open question: what assembles these regions?</h4>
   <!-- (2026-11-27) cartoons: W51 face-on sketch (Ginsburg+ 2015 Fig. 28); CMZ inflow (Tress+ 2026 Fig. 22a); Sgr B2 asymmetry (Budaiev+ 2026 Fig. HII_cand_asymmetry right panel, central crop, north up, east left) -->
   <div class=figrow style="--fig-h:280px;">
@@ -1400,10 +1437,10 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Ginsburg+ 2012 (BGPS): 18 candidate massive protoclusters (&gt;1e4 Msun, r &lt;~ 2.5 pc) in the first quadrant outside the central kpc, all already forming massive stars; tau_starless &lt; 0.5 Myr; CFR(&gt;1e4 Msun) &lt;~ 5 per Myr.
     Fujita+ 2021 (Nobeyama 45 m CO): W51 A has ~6e5 Msun of molecular gas in multiple velocity components over ~20 km/s; they argue for cloud-cloud collisions.  Hasegawa+ 1994: a large-scale cloud collision near Sgr B2 (13CO shell / hole / clump).  Gramze+ 2023: overshooting bar-lane gas colliding in the CMZ.  These are proposals; none is established as the cause.
     Weng+ 2026 / Sgr C (134) shows an O protostar fed by streamers in the CMZ: CMZ hubs are not all Sgr B2-like.
-    Library: W51 CO by velocity 23-34, 35-36; CMZ 84, 132-139.</aside>
+    Library: W51 CO by velocity 31-42, 43-44; CMZ 92, 140-147.</aside>
 </section>
 
-<section id=16-do-filaments-shield class=disc>
+<section id=24-do-filaments-shield class=disc>
   <h4>Open question: do the filaments shield the inflow?</h4>
   <div class=side>
     <div class=txt><ul>
@@ -1423,16 +1460,16 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Dale+ 2012: "dense filamentary structures and accretion flows limit the quantities of gas that can be ionized, particularly in the higher density clusters".  Peters+ 2010: HII regions trapped, then flickering; companion paper Peters+ 2010b: "intermittent shielding by dense filaments in the gravitationally unstable accretion flow".  Kumar+ 2020: "Radiation pressure and feedback can escape into the inter-filamentary voids."
     So the theory is suggestive; the observational test is open.  What a test would need: inflow rates along filaments (velocity gradients x line mass) for hubs at different feedback stages, from pre-HII to UC HII to exposed (ALMA-IMF, ACES).
     Meeting overlap: Bohm (W33 Main, Day 2) reports ionized gas escaping through low-density channels, "feedback appears to be redirected by the hub-filament geometry".  Worth a nod.
-    Figure: the Sgr B2 N accretion-flow figure (file in dropbox_only/).  Adam (2026-11-28): "I'm pretty sure that is published anyway, but it's definitely OK to share" (this figure and slide 4's backdrop).</aside>
+    Figure: the Sgr B2 N accretion-flow figure (file in dropbox_only/).  Adam (2026-11-28): "I'm pretty sure that is published anyway, but it's definitely OK to share" (this figure and slide 5's backdrop).</aside>
 </section>
 
 <!-- ===== BACKUP (2026-11-27): trapped radiation pressure =====
-     After the last talk slide (16), before the figure library.  Four top-level slides:
-     17 the argument (Murray, Thompson & Quataert), 18 what the simulations find (Krumholz & Thompson,
-     Skinner & Ostriker, Menon+), 19 the SFE results, 20 where W51 / Sgr B2 sit on the same Sigma axis.
+     After the last talk slide (24), before the figure library.  Four top-level slides:
+     25 the argument (Murray, Thompson & Quataert), 26 what the simulations find (Krumholz & Thompson,
+     Skinner & Ostriker, Menon+), 27 the SFE results, 28 where W51 / Sgr B2 sit on the same Sigma axis.
      Paper figures in assets/radpress/ are rendered from the public arXiv sources (figure numbers in the file names);
      assets/radpress/sigma_regimes_w51_sgrb2.png is made by hfs_2026_scripts/make_sigma_regimes_figure.py. -->
-<section id=17-backup-radpress-argument class=disc>
+<section id=25-backup-radpress-argument class=disc>
   <div class=bkup>backup</div>
   <h4>Trapped radiation pressure: the argument</h4>
   <div class=side>
@@ -1451,7 +1488,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
         <tr><td>10</td><td>530 <span class=lbl>M<sub>max</sub>&nbsp;60</span></td><td class=win>2.5</td></tr>
         <tr><td>3</td><td>880</td><td class=win>4.9</td></tr>
       </table>
-      <div style="font-size:14px; color:#666; line-height:1.3; margin-top:8px;">&kappa;<sub>R</sub>&nbsp;=&nbsp;10: peak of real dust (Semenov+ 2003, &sim;400&nbsp;K); 3: at 100&nbsp;K.  M<sub>max</sub> rows: ZAMS L/M from slide 22.  Full trapping, one zone: the case most favorable to radiation.</div>
+      <div style="font-size:14px; color:#666; line-height:1.3; margin-top:8px;">&kappa;<sub>R</sub>&nbsp;=&nbsp;10: peak of real dust (Semenov+ 2003, &sim;400&nbsp;K); 3: at 100&nbsp;K.  M<sub>max</sub> rows: ZAMS L/M from slide 30.  Full trapping, one zone: the case most favorable to radiation.</div>
     </div>
   </div>
   <div class=refs>
@@ -1469,10 +1506,10 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Murray+ 2005: momentum-driven winds; Eddington-like luminosity L_M = 4 f_g c sigma^4 / G.
     Derived (my arithmetic): bullet 1 with Psi = 1700 erg/s/g (880 Lsun/Msun, what Menon+ adopt) gives Sigma = 2 Psi / (pi G c) = 0.54 g/cm2 = 2600 Msun/pc2, i.e. N(H2) ~ 1.2e23, close to Grudic+ 2018's fitted Sigma_crit = 2800.  Table: eps = 4 pi G c / (kappa_R Psi) = 2.51e4 cgs / (kappa_R Psi); 1 Lsun/Msun = 1.92 erg/s/g.  Single zone, f_trap = tau_IR: the most favorable case for radiation, before any leakage.
     kappa_R from Menon+ 2022 Fig. 1 (Semenov+ 2003 Rosseland mean): ~3 at 100 K, peak ~8-10 near 400 K, ~0.1 at 20 K; dust sublimates above ~1200 K.
-    The only ways to reach balance are kappa_R Psi &gt;~ 2.5e4 cgs: dust-to-gas &gt;~ 3x solar, or a light-to-mass ratio well above a standard IMF, e.g. individual massive stars (Menon+ 2022 conclusions).  This is why the upper-mass cutoff (slide 22) matters: a lower M_max moves every row further from balance.</aside>
+    The only ways to reach balance are kappa_R Psi &gt;~ 2.5e4 cgs: dust-to-gas &gt;~ 3x solar, or a light-to-mass ratio well above a standard IMF, e.g. individual massive stars (Menon+ 2022 conclusions).  This is why the upper-mass cutoff (slide 30) matters: a lower M_max moves every row further from balance.</aside>
 </section>
 
-<section id=18-backup-radpress-leaks class=disc>
+<section id=26-backup-radpress-leaks class=disc>
   <div class=bkup>backup</div>
   <h4>Trapped radiation pressure: simulations find less</h4>
   <div class=figrow style="--fig-h:320px;">
@@ -1504,7 +1541,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Your Ascona 2022 aside (ascona2022_feedback.html): HII regions are optically thin in the near-IR, so IR trapping inside them is ineffective; hot cores are very optically thick (Sigma &gt;~ 1 g/cm2) but also massive and gravitationally dominated.</aside>
 </section>
 
-<section id=19-backup-radpress-sfe class=disc>
+<section id=27-backup-radpress-sfe class=disc>
   <div class=bkup>backup</div>
   <h4>Radiation pressure does not set the SFE of dense clouds</h4>
   <div class=figrow style="--fig-h:330px;">
@@ -1530,15 +1567,15 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Menon+ 2023 (UV + IR): "cannot be regulated by radiation pressure for clouds with Sigma_cloud &gt;~ 1e3"; clouds with Sigma &lt;~ 1e5 become super-Eddington once SFE ~ 80% and launch outflows at 0.5-2 v_esc (15-30 km/s); the UV impulse launches the outflow and the IR roughly doubles the mass flux.  Their clouds are isolated, with radiation as the only feedback.
     Grudic+ 2018 (FIRE physics: SNe, winds, radiation): eps_int = (1/eps_max + Sigma_crit/Sigma)^-1, best fit Sigma_crit = 2800 +- 100 Msun/pc2, eps_max = 0.77 +- 0.05 (verified in their arXiv source).
     Crocker+ 2018 (analytic, direct + indirect): eps_max ~ 0.9 at Sigma ~ 1e5 (Z/Zsun)^-1 Msun/pc2; clouds above it expand during star formation.  Menon+ 2022 ran two clouds above that Sigma and found no regulation.
-    Menon+ 2024: with solar-neighborhood dust, the SFE drops ~20% for 4x Psi_UV and ~50% for ~10x; low dust abundance cancels the effect.  Interpretation (mine): the lower upper-mass cutoff hinted at on slide 22 would move Psi the other way and make radiation pressure weaker still.
+    Menon+ 2024: with solar-neighborhood dust, the SFE drops ~20% for 4x Psi_UV and ~50% for ~10x; low dust abundance cancels the effect.  Interpretation (mine): the lower upper-mass cutoff hinted at on slide 30 would move Psi the other way and make radiation pressure weaker still.
     Menon+ 2025: compact clouds with Sigma &gt;~ 1e4 leak &gt;~ 80% of their LyC, because the SFE is high and the gas is then dispersed by radiation-pressure-driven outflows at ~3 v_esc.  Relevant if asked "where does the radiation go?".</aside>
 </section>
 
-<section id=20-backup-radpress-w51-sgrb2 class=disc>
+<section id=28-backup-radpress-w51-sgrb2 class=disc>
   <div class=bkup>backup</div>
   <h4>Where W51 and Sgr&nbsp;B2 sit</h4>
   <div class=figrow style="--fig-h:420px;">
-    <figure><img src="assets/radpress/sigma_regimes_w51_sgrb2.png"><figcaption>Columns from slide 10 on the &Sigma; axis of the simulations; dots: Menon+ 2022, 2023 clouds</figcaption></figure>
+    <figure><img src="assets/radpress/sigma_regimes_w51_sgrb2.png"><figcaption>Columns from slide 16 on the &Sigma; axis of the simulations; dots: Menon+ 2022, 2023 clouds</figcaption></figure>
   </div>
   <ul>
     <li>Only the reservoir is in the regime where radiation pressure can limit star formation</li>
@@ -1553,18 +1590,18 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     <a href="https://ui.adsabs.harvard.edu/abs/2017ApJ...842...92G/abstract">Ginsburg+ 2017</a>;
     <a href="https://ui.adsabs.harvard.edu/abs/2026AJ....172...51B/abstract">Budaiev+ 2026</a>
   </div>
-  <aside class=notes>Backup.  My figure (hfs_2026_scripts/make_sigma_regimes_figure.py): bars are the reservoir / ridge / hub columns from the slide 10 table (1e22; 1e23-1e24; 1e25 cm^-2), converted with mu = 2.8 per H2 (1e23 cm^-2 = 2240 Msun/pc2).  Dots: Menon+ 2023 UV+IR clouds (3.2e2-3.2e5) and Menon+ 2022 IR-only clouds (3.2e3-3.2e6), labeled with the 2022 time-averaged f_trap.  Shading: the Menon+ 2023 regime where radiation limits the SFE (Sigma &lt;~ 1e3).
+  <aside class=notes>Backup.  My figure (hfs_2026_scripts/make_sigma_regimes_figure.py): bars are the reservoir / ridge / hub columns from the slide 16 table (1e22; 1e23-1e24; 1e25 cm^-2), converted with mu = 2.8 per H2 (1e23 cm^-2 = 2240 Msun/pc2).  Dots: Menon+ 2023 UV+IR clouds (3.2e2-3.2e5) and Menon+ 2022 IR-only clouds (3.2e3-3.2e6), labeled with the 2022 time-averaged f_trap.  Shading: the Menon+ 2023 regime where radiation limits the SFE (Sigma &lt;~ 1e3).
     Caveat: Menon's clouds are isolated 1e6 Msun clouds with R set by Sigma, radiation-only, no magnetic fields and no inflow from larger scales.  Our three scales are nested parts of one system, not separate clouds.  The comparison is on Sigma only, which Fall+ 2010 and Grudic+ 2018 argue is the parameter that controls the SFE.
-    Bullet 2 is derived: with Psi = 880 Lsun/Msun, direct radiation needs eps &gt; 1 above Sigma ~ 2600 Msun/pc2 = N(H2) 1.2e23 (slide 17), close to the Hill+ 2011 / Motte+ 2018 ridge definition (1e23).  Interpretation (mine, [check] before saying it aloud): the ridge threshold may mark where single-scattering radiation pressure stops being able to clear gas.  The 1e23 ridge cut is an observational convention, so this could be a coincidence.
-    Bullet 3: tau_IR from the slide 10 table (kappa_R = 3-10 at Sigma ~ 47 g/cm2 gives 100-500).  Ginsburg+ 2017: T &gt; 100 K out to ~5000 au around each proto-O star.  Budaiev+ 2026: "infrared radiation finds geometric escape routes even in the densest, most heavily embedded regions".  This is the observed counterpart of the channels in the simulations (slide 18), which is interpretation.
-    Note on slide 10: its reservoir tau_IR (0.1-0.5) uses kappa_R for 100-300 K.  Reservoir dust at ~20 K has kappa_R ~ 0.1-0.2 (Menon+ 2022 Fig. 1), so tau_IR ~ 0.01 there.</aside>
+    Bullet 2 is derived: with Psi = 880 Lsun/Msun, direct radiation needs eps &gt; 1 above Sigma ~ 2600 Msun/pc2 = N(H2) 1.2e23 (slide 25), close to the Hill+ 2011 / Motte+ 2018 ridge definition (1e23).  Interpretation (mine, [check] before saying it aloud): the ridge threshold may mark where single-scattering radiation pressure stops being able to clear gas.  The 1e23 ridge cut is an observational convention, so this could be a coincidence.
+    Bullet 3: tau_IR from the slide 16 table (kappa_R = 3-10 at Sigma ~ 47 g/cm2 gives 100-500).  Ginsburg+ 2017: T &gt; 100 K out to ~5000 au around each proto-O star.  Budaiev+ 2026: "infrared radiation finds geometric escape routes even in the densest, most heavily embedded regions".  This is the observed counterpart of the channels in the simulations (slide 26), which is interpretation.
+    Note on slide 16: its reservoir tau_IR (0.1-0.5) uses kappa_R for 100-300 K.  Reservoir dust at ~20 K has kappa_R ~ 0.1-0.2 (Menon+ 2022 Fig. 1), so tau_IR ~ 0.01 there.</aside>
 </section>
 
-<section id=21-backup-hfs-columns class=disc>
+<section id=29-backup-hfs-columns class=disc>
   <div class=bkup>backup</div>
   <h4>Where W51 and Sgr&nbsp;B2 sit among hub-filament systems</h4>
   <div class=figrow style="--fig-h:470px;">
-    <figure><img src="assets/radpress/sigma_hfs_references_w51_sgrb2.png"><figcaption>Columns from slide 10 against published filaments, hubs and ridges, each at its own resolution (Herschel: &sim;0.03&ndash;0.3&nbsp;pc)</figcaption></figure>
+    <figure><img src="assets/radpress/sigma_hfs_references_w51_sgrb2.png"><figcaption>Columns from slide 16 against published filaments, hubs and ridges, each at its own resolution (Herschel: &sim;0.03&ndash;0.3&nbsp;pc)</figcaption></figure>
   </div>
   <ul>
     <li>Reservoirs, averaged over 10&ndash;50&nbsp;pc, have the column of the densest Gould Belt filament crests and of nearby HFS hubs</li>
@@ -1582,16 +1619,16 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     <a href="https://ui.adsabs.harvard.edu/abs/2012A%26A...543L...3H/abstract">Hennemann+ 2012</a>;
     <a href="https://ui.adsabs.harvard.edu/abs/2016A%26A...592A..54A/abstract">Andr&eacute;+ 2016</a>
   </div>
-  <aside class=notes>Backup, companion to slide 20: same Sigma axis and the same W51 / Sgr B2 bars, but the references are the filaments and hubs this symposium will show, not the radiation-pressure thresholds.  My figure: hfs_2026_scripts/make_sigma_hfs_figure.py (every number and its source is in the docstring).
+  <aside class=notes>Backup, companion to slide 28: same Sigma axis and the same W51 / Sgr B2 bars, but the references are the filaments and hubs this symposium will show, not the radiation-pressure thresholds.  My figure: hfs_2026_scripts/make_sigma_hfs_figure.py (every number and its source is in the docstring).
     Reference values: Gould Belt crests "from a few 1e20 up to a few 1e22" (Arzoumanian+ 2019); ~90% of prestellar cores above A_V ~ 7 = 7e21 (Konyves+ 2015); nearby HFS hubs "exceeding 1e22" (Myers 2009); Hi-GAL HFS hubs 2x (prestellar) to 10x (protostellar) their filaments (Kumar+ 2020; a ratio, so it is a note on the figure, not a bar); IRDCs from ~1e22 (Peretto &amp; Fuller 2009 extraction level) to A_V ~ 100 (Kainulainen &amp; Tan 2013); DR21 ridge &gt; 1e23 over 2.3 pc2 with 15 000 Msun (Hennemann+ 2012); "N_H ~ 1e23" for massive hubs and ridges is the summary in the Trevino-Morales+ 2019 introduction.
     Derived by me, not quoted: Mon R2 filaments 30-100 Msun/pc at an assumed W = 0.1 pc (Sigma = 300-1000); Mon R2 hub mean 1700 Msun / pi (1 pc)^2 = 540 Msun/pc2 = 2.4e22; DR21 mean 6500 Msun/pc2 = 2.9e23; NGC 6334 500-2000 Msun/pc over W ~ 0.15 pc = 3300-13 000 Msun/pc2 = 1.5-6e23.
     Resolution caveat (say it if asked): the columns are at different physical scales.  Herschel at 36 arcsec is ~0.03 pc in the Gould Belt and ~0.25 pc at DR21; the W51 / Sgr B2 hub value is from ALMA at &lt; 0.1 pc.  At Herschel resolution (36 arcsec = 0.9 pc at 5.4 kpc) the W51 hubs would read ~1e23-1e24 [check], i.e. in the ridge row, so part of the factor ~100 in bullet 3 is resolution.  Bullet 1 is less affected: the reservoir is a large-scale average and still reaches the crest values.
     Interpretation (mine): the extreme regions are not a different kind of structure; their reservoir sits where nearby hubs sit, and their hubs extend the HFS sequence by about two decades in column.</aside>
 </section>
 
-<section id=22-where-massive-stars-form class=disc>
+<section id=30-where-massive-stars-form class=disc>
   <div class=bkup>backup</div>
-  <!-- (2026-11-28) moved here from the spine (was between 0-title and the ridge figure, now 2) when the gallery became the opener -->
+  <!-- (2026-11-28) moved here from the spine (was between 0-title and the ridge figure, now 3) when the gallery became the opener -->
   <h4>Where do &gt;50&nbsp;M<sub>&#9737;</sub> stars form today?</h4>
   <div class=side>
     <div class=txt><ul>
@@ -1625,211 +1662,211 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Kalari+ 2022 (Gemini/Zorro speckle): R136 WN5h stars a1, a3 at 150-200 Msun, "lowering significantly the present-day masses of some of the most-massive stars known" (Crowther+ 2010 had ~300 for a1).
     [Adam: add the hints you have in mind.  I did not use the Padoan+ ZAMS-deficit draft (proprietary).]
     L/M table: my calculation, Kroupa 2001 broken power law 0.08-Mmax, Tout+ 1996 ZAMS L(M) at Z=0.02 (extrapolated above 100 Msun), every star on the ZAMS at once.  That is a ceiling: any age spread or incomplete sampling lowers it.
-    Eddington comparison: L/M_Edd = 4 pi G c / kappa_R = 1.3e4/kappa_R Lsun/Msun; kappa_R ~ 3-10 cm2/g of gas: the Semenov+ 2003 Rosseland mean as plotted in Menon+ 2022 Fig. 1, ~3 at 100 K, peaking at ~8-10 near 400 K (checked 2026-11-27; see backup slide 17).  Even a fully sampled ZAMS population sits near or below it, and gas mass lowers the cluster's L/M further: trapped IR radiation pressure is marginal at best.</aside>
+    Eddington comparison: L/M_Edd = 4 pi G c / kappa_R = 1.3e4/kappa_R Lsun/Msun; kappa_R ~ 3-10 cm2/g of gas: the Semenov+ 2003 Rosseland mean as plotted in Menon+ 2022 Fig. 1, ~3 at 100 K, peaking at ~8-10 near 400 K (checked 2026-11-27; see backup slide 25).  Even a fully sampled ZAMS population sits near or below it, and gas mass lowers the cluster's L/M further: trapped IR radiation pressure is marginal at best.</aside>
 </section>
 
-<!-- ===== figure library (slides 23 on) ===== -->
+<!-- ===== figure library (slides 31 on) ===== -->
 <!-- ===== W51 ===== -->
-<section id=23-figures-w51-bgpsgrayscale-nooverlay class=figslide>
+<section id=31-figures-w51-bgpsgrayscale-nooverlay class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/figures__w51_bgpsgrayscale_nooverlay.png">
   <div class=figsrc>~/work/w51/figures/w51_bgpsgrayscale_nooverlay.png</div>
 </section>
-<section id=24-figures-w51-bgpsgrayscale-cooverlay-45to class=figslide>
+<section id=32-figures-w51-bgpsgrayscale-cooverlay-45to class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/figures__w51_bgpsgrayscale_cooverlay_45to55.png">
   <div class=figsrc>~/work/w51/figures/w51_bgpsgrayscale_cooverlay_45to55.png</div>
 </section>
-<section id=25-figures-w51-bgpsgrayscale-cooverlay-55to class=figslide>
+<section id=33-figures-w51-bgpsgrayscale-cooverlay-55to class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/figures__w51_bgpsgrayscale_cooverlay_55to60.png">
   <div class=figsrc>~/work/w51/figures/w51_bgpsgrayscale_cooverlay_55to60.png</div>
 </section>
-<section id=26-figures-w51-bgpsgrayscale-cooverlay-60to class=figslide>
+<section id=34-figures-w51-bgpsgrayscale-cooverlay-60to class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/figures__w51_bgpsgrayscale_cooverlay_60to65.png">
   <div class=figsrc>~/work/w51/figures/w51_bgpsgrayscale_cooverlay_60to65.png</div>
 </section>
-<section id=27-figures-w51-bgpsgrayscale-cooverlay-65to class=figslide>
+<section id=35-figures-w51-bgpsgrayscale-cooverlay-65to class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/figures__w51_bgpsgrayscale_cooverlay_65to75.png">
   <div class=figsrc>~/work/w51/figures/w51_bgpsgrayscale_cooverlay_65to75.png</div>
 </section>
-<section id=28-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
+<section id=36-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_blue.png">
   <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_blue.png</div>
 </section>
-<section id=29-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
+<section id=37-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_cyan.png">
   <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_cyan.png</div>
 </section>
-<section id=30-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
+<section id=38-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_green.png">
   <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_green.png</div>
 </section>
-<section id=31-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
+<section id=39-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_orange.png">
   <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_orange.png</div>
 </section>
-<section id=32-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
+<section id=40-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_purple.png">
   <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_purple.png</div>
 </section>
-<section id=33-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
+<section id=41-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_red.png">
   <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_red.png</div>
 </section>
-<section id=34-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
+<section id=42-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_yellow.png">
   <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_yellow.png</div>
 </section>
-<section id=35-hi-co-dust-m0-35-rgb-labeled-w51 class=figslide>
+<section id=43-hi-co-dust-m0-35-rgb-labeled-w51 class=figslide>
   <img class=fig src="assets/HI-CO-Dust_m0.35_RGB_labeled_W51.png">
   <div class=figsrc>assets/HI-CO-Dust_m0.35_RGB_labeled_W51.png</div>
 </section>
-<section id=36-hi4pi-co-dust-innergal-withatlasgalorang class=figslide>
+<section id=44-hi4pi-co-dust-innergal-withatlasgalorang class=figslide>
   <img class=fig src="almaimf_assets/HI4PI_CO_Dust_innergal_withATLASGALOrangetransparent_zoomboxW51_ALMA-IMFtargets.png">
   <div class=figsrc>almaimf_assets/HI4PI_CO_Dust_innergal_withATLASGALOrangetransparent_zoomboxW51_ALMA-IMFtargets.png</div>
 </section>
-<section id=37-rgb-overview-aplpy-withlabels class=figslide>
+<section id=45-rgb-overview-aplpy-withlabels class=figslide>
   <img class=fig src="colloquium_assets/rgb_overview_aplpy_withlabels.png">
   <div class=figsrc>colloquium_assets/rgb_overview_aplpy_withlabels.png</div>
 </section>
-<section id=38-rgb-irs2-aplpy-withlabels class=figslide>
+<section id=46-rgb-irs2-aplpy-withlabels class=figslide>
   <img class=fig src="assets/rgb_irs2_aplpy_withlabels.png">
   <div class=figsrc>assets/rgb_irs2_aplpy_withlabels.png</div>
 </section>
-<section id=39-downloads-w51sw-giant-filament class=figslide>
+<section id=47-downloads-w51sw-giant-filament class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/Downloads__W51SW_giant_filament.png">
   <div class=figsrc>~/Downloads/W51SW_giant_filament.png</div>
 </section>
-<section id=40-w51-filament-mm-vs-n2hp class=figslide>
+<section id=48-w51-filament-mm-vs-n2hp class=figslide>
   <!-- (2026-11-28) white-canvas render: hfs_2026_scripts/local_only/w51_giant_filament/filfig.py DATADIR OUT [white|black]; black original kept as w51_giant_filament_mm_vs_n2hp.png -->
   <img class=fig src="assets/hfs_ridges/w51_giant_filament_mm_vs_n2hp_wb.png">
   <div class=figsrc>assets/hfs_ridges/w51_giant_filament_mm_vs_n2hp_wb.png (same field and orientation as the previous slide)</div>
   <aside class=notes>The darkest part of this filament is opaque from 2 to 4.8 microns (contrast tau about 1 in every band, flattened by foreground emission), so N(H2) is at least ~3e22, probably more. ALMA 12m 3 mm continuum: 1 sigma per 0.45 arcsec beam corresponds to ~2e23 cm^-2 at 20 K, so the lane is not detected; only compact sources show up. Single-dish 850 micron at 14 arcsec dilutes a 2 arcsec filament by ~8x and it sits on the W51 ridge. N2H+ 1-0 (ALMA-IMF 12m) is detected along the lane, peaking ~2-3 arcsec off the darkest extinction.</aside>
 </section>
-<section id=41-taehwa-jwst-overview-360-410-560 class=figslide>
+<section id=49-taehwa-jwst-overview-360-410-560 class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/Taehwa_JWST__overview_360-410-560.png">
   <div class=figsrc>~/work/w51/Taehwa_JWST/overview_360-410-560.png</div>
 </section>
-<section id=42-jwst-w51-color class=figslide>
+<section id=50-jwst-w51-color class=figslide>
   <img class=fig src="assets/Taehwa/JWST_W51_Color.png">
   <div class=figsrc>assets/Taehwa/JWST_W51_Color.png</div>
 </section>
-<section id=43-w51-photoshop class=figslide>
+<section id=51-w51-photoshop class=figslide>
   <img class=fig src="assets/Taehwa/w51_photoshop.png">
   <div class=figsrc>assets/Taehwa/w51_photoshop.png</div>
 </section>
-<section id=44-w51-rgb-560-480-410-irs2 class=figslide>
+<section id=52-w51-rgb-560-480-410-irs2 class=figslide>
   <img class=fig src="assets/Taehwa/w51_RGB_560_480_410_IRS2.png">
   <div class=figsrc>assets/Taehwa/w51_RGB_560_480_410_IRS2.png</div>
 </section>
-<section id=45-w51-rgb-360-335-210 class=figslide>
+<section id=53-w51-rgb-360-335-210 class=figslide>
   <img class=fig src="assets/w51_RGB_360-335-210.png">
   <div class=figsrc>assets/w51_RGB_360-335-210.png</div>
 </section>
-<section id=46-w51-rgb-182-162-140-log class=figslide>
+<section id=54-w51-rgb-182-162-140-log class=figslide>
   <img class=fig src="assets/w51_RGB_182-162-140_log.png">
   <div class=figsrc>assets/w51_RGB_182-162-140_log.png</div>
 </section>
-<section id=47-w51jwst-highlights-panelh class=figslide>
+<section id=55-w51jwst-highlights-panelh class=figslide>
   <img class=fig src="assets/Taehwa/w51jwst_highlights_panelh.png">
   <div class=figsrc>assets/Taehwa/w51jwst_highlights_panelh.png</div>
 </section>
-<section id=48-w51jwst-highlights-paneld class=figslide>
+<section id=56-w51jwst-highlights-paneld class=figslide>
   <img class=fig src="assets/Taehwa/w51jwst_highlights_paneld.png">
   <div class=figsrc>assets/Taehwa/w51jwst_highlights_paneld.png</div>
 </section>
-<section id=49-highlights-cutouts class=figslide>
+<section id=57-highlights-cutouts class=figslide>
   <img class=fig src="assets/Taehwa/highlights_cutouts.png">
   <div class=figsrc>assets/Taehwa/highlights_cutouts.png</div>
 </section>
-<section id=50-w51-irs2-b3-spw0-12m-n2hp-image-rgb class=figslide>
+<section id=58-w51-irs2-b3-spw0-12m-n2hp-image-rgb class=figslide>
   <img class=fig src="colloquium_assets/W51-IRS2_B3_spw0_12M_n2hp.image.rgb.png">
   <div class=figsrc>colloquium_assets/W51-IRS2_B3_spw0_12M_n2hp.image.rgb.png</div>
 </section>
-<section id=51-w51-n2hp class=figslide>
+<section id=59-w51-n2hp class=figslide>
   <img class=fig src="starformmapper_assets/w51_n2hp.gif">
   <div class=figsrc>starformmapper_assets/w51_n2hp.gif</div>
 </section>
-<section id=52-w51-e-multicolor-b3 class=figslide>
+<section id=60-w51-e-multicolor-b3 class=figslide>
   <img class=fig src="almaimf_assets/W51-E_multicolor_B3.png">
   <div class=figsrc>almaimf_assets/W51-E_multicolor_B3.png</div>
 </section>
-<section id=53-w51-e-multicolor-b6 class=figslide>
+<section id=61-w51-e-multicolor-b6 class=figslide>
   <img class=fig src="almaimf_assets/W51-E_multicolor_B6.png">
   <div class=figsrc>almaimf_assets/W51-E_multicolor_B6.png</div>
 </section>
-<section id=54-w51-irs2-almaimf-parent class=figslide>
+<section id=62-w51-irs2-almaimf-parent class=figslide>
   <img class=fig src="almaimf-w51-assets/W51_IRS2_almaimf_parent.png">
   <div class=figsrc>almaimf-w51-assets/W51_IRS2_almaimf_parent.png</div>
 </section>
-<section id=55-w51-irs2-almaimf-lb-zoom class=figslide>
+<section id=63-w51-irs2-almaimf-lb-zoom class=figslide>
   <img class=fig src="almaimf-w51-assets/W51_IRS2_almaimf_lb_zoom.png">
   <div class=figsrc>almaimf-w51-assets/W51_IRS2_almaimf_lb_zoom.png</div>
 </section>
-<section id=56-w51-e-velocity-contours class=figslide>
+<section id=64-w51-e-velocity-contours class=figslide>
   <img class=fig src="almaimf_assets/sio/W51-E_velocity_contours.png">
   <div class=figsrc>almaimf_assets/sio/W51-E_velocity_contours.png</div>
 </section>
-<section id=57-w51-irs2-velocity-contours class=figslide>
+<section id=65-w51-irs2-velocity-contours class=figslide>
   <img class=fig src="almaimf_assets/sio/W51-IRS2_velocity_contours.png">
   <div class=figsrc>almaimf_assets/sio/W51-IRS2_velocity_contours.png</div>
 </section>
-<section id=58-desktopstuff-w51e2filament class=figslide>
+<section id=66-desktopstuff-w51e2filament class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/desktopstuff__w51e2filament.png">
   <div class=figsrc>~/Desktop/desktopstuff/w51e2filament.png</div>
 </section>
-<section id=59-rgb-zooms-w51e8fil-ch3oh-hnco-continuum- class=figslide>
+<section id=67-rgb-zooms-w51e8fil-ch3oh-hnco-continuum- class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/rgb_zooms__W51e8fil_ch3oh_hnco_continuum_aplpy_kucontours.png">
   <div class=figsrc>~/work/w51/alma/figures/rgb_zooms/W51e8fil_ch3oh_hnco_continuum_aplpy_kucontours.png</div>
 </section>
-<section id=60-figures-methanol-e8fil class=figslide>
+<section id=68-figures-methanol-e8fil class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/figures__methanol_e8fil.png">
   <div class=figsrc>~/work/w51/alma/figures/methanol_e8fil.png</div>
 </section>
-<section id=61-w51e2e class=figslide>
+<section id=69-w51e2e class=figslide>
   <img class=fig src="assets/w51e2e.png">
   <div class=figsrc>assets/w51e2e.png</div>
 </section>
-<section id=62-w51north class=figslide>
+<section id=70-w51north class=figslide>
   <img class=fig src="assets/w51north.png">
   <div class=figsrc>assets/w51north.png</div>
 </section>
-<section id=63-e2e-withzoom class=figslide>
+<section id=71-e2e-withzoom class=figslide>
   <img class=fig src="colloquium_assets/e2e_withzoom.png">
   <div class=figsrc>colloquium_assets/e2e_withzoom.png</div>
 </section>
-<section id=64-outflows-over-methanol-e2e class=figslide>
+<section id=72-outflows-over-methanol-e2e class=figslide>
   <img class=fig src="colloquium_assets/outflows_over_methanol_e2e.png">
   <div class=figsrc>colloquium_assets/outflows_over_methanol_e2e.png</div>
 </section>
-<section id=65-w51e2-cycle3green-sio-outflows-aplpy-zoo class=figslide>
+<section id=73-w51e2-cycle3green-sio-outflows-aplpy-zoo class=figslide>
   <img class=fig src="colloquium_assets/W51e2_cycle3green_SiO_outflows_aplpy_zoom.png">
   <div class=figsrc>colloquium_assets/W51e2_cycle3green_SiO_outflows_aplpy_zoom.png</div>
 </section>
-<section id=66-ch3oh-temperature-map-e2 class=figslide>
+<section id=74-ch3oh-temperature-map-e2 class=figslide>
   <img class=fig src="almaimf-w51-assets/ch3oh_temperature_map_e2.png">
   <div class=figsrc>almaimf-w51-assets/ch3oh_temperature_map_e2.png</div>
 </section>
-<section id=67-goddi2020-outfloww51irs2 class=figslide>
+<section id=75-goddi2020-outfloww51irs2 class=figslide>
   <img class=fig src="colloquium_assets/goddi2020_outfloww51irs2.png">
   <div class=figsrc>colloquium_assets/goddi2020_outfloww51irs2.png</div>
 </section>
-<section id=68-w51northtriplezoom class=figslide>
+<section id=76-w51northtriplezoom class=figslide>
   <img class=fig src="FrontiersAssets/W51NorthTripleZoom.png">
   <div class=figsrc>FrontiersAssets/W51NorthTripleZoom.png</div>
 </section>
-<section id=69-w51n-overview class=figslide>
+<section id=77-w51n-overview class=figslide>
   <img class=fig src="assets/Derod/W51N_Overview.png">
   <div class=figsrc>assets/Derod/W51N_Overview.png</div>
 </section>
 
 <!-- copied from HighMassClustersEnvironments_StarFormMapper.html -->
-<section id=70-w51e-n2hp-flow>
+<section id=78-w51e-n2hp-flow>
     <h4> More material is flowing in to be heated</h4>
     <img src="starformmapper_assets/w51_n2hp.gif">
     <div>W51-E N<sub class=smaller>2</sub>H+ from ALMA-IMF</div>
 </section>
 
 <!-- copied from sfde2025.html -->
-<section id=71-almaimf-n2hp-flows>
+<section id=79-almaimf-n2hp-flows>
     <div style="margin:auto; margin-top:10%">
         <h4>ALMA-IMF data highlights</h4>
         <div class=smaller> Gas flows in N<sub>2</sub>H+ filaments (<a href="https://arxiv.org/abs/2404.07363">Álvarez-Gutiérrez+ 2024</a>)</div>
@@ -1859,147 +1896,147 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 </section>
 
 <!-- copied from sfde2025.html -->
-<section id=72-w51-edgeon-layers>
+<section id=80-w51-edgeon-layers>
     <img style='float:left; width:70%;' src='assets/Taehwa/w51jwst_highlights_panelh.png'>
     <div style='float:right; max-width:30%;' class=smaller> The extinction-producing layers seen at short wavelengths are not the ALMA star-forming gas: <div class=smaller>this hints at edge-on filamentary (or planar) structures</div>
         <br>
     <img style='float:center; width:150px; margin-top:0%; margin:auto; height: 100%; object-fit: contain; overflow: hidden;' src="assets/Taehwa/taehwa_yoo_f2022_uf_astro.jpeg">
     </div>
 </section>
-<section id=73-w51-kinetic-temperature-map-nh3 class=figslide>
+<section id=81-w51-kinetic-temperature-map-nh3 class=figslide>
   <img class=fig src="almaimf-w51-assets/w51_kinetic_temperature_map_nh3.png">
   <div class=figsrc>almaimf-w51-assets/w51_kinetic_temperature_map_nh3.png</div>
 </section>
-<section id=74-w51-linewidth-narrow-map class=figslide>
+<section id=82-w51-linewidth-narrow-map class=figslide>
   <img class=fig src="aas236_assets/W51_Linewidth_narrow_map.png">
   <div class=figsrc>aas236_assets/W51_Linewidth_narrow_map.png</div>
 </section>
-<section id=75-w51e-b3-r2-minus-freefree class=figslide>
+<section id=83-w51e-b3-r2-minus-freefree class=figslide>
   <img class=fig src="almaimf-w51-assets/W51E_b3_r2_minus_freefree.png">
   <div class=figsrc>almaimf-w51-assets/W51E_b3_r2_minus_freefree.png</div>
 </section>
-<section id=76-hii-density-vs-diameter-w51 class=figslide>
+<section id=84-hii-density-vs-diameter-w51 class=figslide>
   <img class=fig src="almaimf-w51-assets/HII_density_vs_diameter_w51.png">
   <div class=figsrc>almaimf-w51-assets/HII_density_vs_diameter_w51.png</div>
 </section>
-<section id=77-w51e-overview-hires class=figslide>
+<section id=85-w51e-overview-hires class=figslide>
   <img class=fig src="assets/Taehwa/W51E_overview_hires.png">
   <div class=figsrc>assets/Taehwa/W51E_overview_hires.png</div>
 </section>
-<section id=78-w51irs2-overview-hires class=figslide>
+<section id=86-w51irs2-overview-hires class=figslide>
   <img class=fig src="assets/Taehwa/W51IRS2_overview_hires.png">
   <div class=figsrc>assets/Taehwa/W51IRS2_overview_hires.png</div>
 </section>
-<section id=79-w51-hires-fragment-map-with-new-detectio class=figslide>
+<section id=87-w51-hires-fragment-map-with-new-detectio class=figslide>
   <img class=fig src="assets/Taehwa/w51_hires_fragment_map_with_new_detections_and_hotcores_overview.png">
   <div class=figsrc>assets/Taehwa/w51_hires_fragment_map_with_new_detections_and_hotcores_overview.png</div>
 </section>
-<section id=80-w51eb6-onetomany-labeled class=figslide>
+<section id=88-w51eb6-onetomany-labeled class=figslide>
   <!-- (2026-11-28) black canvas whitened outside the panels: hfs_2026_scripts/whiten_canvas.py (command in its docstring); original kept -->
   <img class=fig src="assets/Taehwa/W51EB6_OneToMany_labeled_wb.png">
   <div class=figsrc>assets/Taehwa/W51EB6_OneToMany_labeled.png (Taehwa; canvas whitened)</div>
 </section>
-<section id=81-w51-cmd-space class=figslide>
+<section id=89-w51-cmd-space class=figslide>
   <img class=fig src="assets/Taehwa/W51_CMD_space.png">
   <div class=figsrc>assets/Taehwa/W51_CMD_space.png</div>
 </section>
-<section id=82-w51e-nircammiri class=figslide>
+<section id=90-w51e-nircammiri class=figslide>
   <img class=fig src="assets/w51e_nircammiri.png">
   <div class=figsrc>assets/w51e_nircammiri.png</div>
 </section>
-<section id=83-w51irs2-nircam class=figslide>
+<section id=91-w51irs2-nircam class=figslide>
   <img class=fig src="assets/w51irs2_nircam.png">
   <div class=figsrc>assets/w51irs2_nircam.png</div>
 </section>
 
 <!-- ===== Sgr B2 ===== -->
-<section id=84-acesmustang-mark-sgrb2mandn class=figslide>
+<section id=92-acesmustang-mark-sgrb2mandn class=figslide>
   <img class=fig src="assets/cmz/acesMUSTANG_mark_sgrb2mANDn.png">
   <div class=figsrc>assets/cmz/acesMUSTANG_mark_sgrb2mANDn.png</div>
 </section>
-<section id=85-panel-sgrb2 class=figslide>
+<section id=93-panel-sgrb2 class=figslide>
   <img class=fig src="assets/cmz/panel_sgrb2.jpg">
   <div class=figsrc>assets/cmz/panel_sgrb2.jpg</div>
 </section>
-<section id=86-sgrb2-overview class=figslide>
+<section id=94-sgrb2-overview class=figslide>
   <img class=fig src="almaimf_assets/sgrb2_overview.png">
   <div class=figsrc>almaimf_assets/sgrb2_overview.png</div>
 </section>
-<section id=87-figures-rgb-overview-aplpy-withlabels class=figslide>
+<section id=95-figures-rgb-overview-aplpy-withlabels class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/figures__rgb_overview_aplpy_withlabels.png">
   <div class=figsrc>~/work/sgrb2/SgrB2_ALMA_3mm_Mosaic/figures/rgb_overview_aplpy_withlabels.png</div>
 </section>
-<section id=88-figures-scuba-column-saturated-matchedto class=figslide>
+<section id=96-figures-scuba-column-saturated-matchedto class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/figures__SCUBA_column_saturated_matchedtooverview.png">
   <div class=figsrc>~/work/sgrb2/SgrB2_ALMA_3mm_Mosaic/figures/SCUBA_column_saturated_matchedtooverview.png</div>
 </section>
-<section id=89-figures-hc3n-grayscale-with-hcn-red-fill class=figslide>
+<section id=97-figures-hc3n-grayscale-with-hcn-red-fill class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/figures__HC3N_grayscale_with_HCN_red_filled_contours.png">
   <div class=figsrc>~/work/sgrb2/SgrB2_ALMA_3mm_Mosaic/figures/HC3N_grayscale_with_HCN_red_filled_contours.png</div>
 </section>
-<section id=90-figures-hc3n-grayscale-with-hcn-red-fill class=figslide>
+<section id=98-figures-hc3n-grayscale-with-hcn-red-fill class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/figures__HC3N_grayscale_with_HCN_red_filled_contours_zoom.png">
   <div class=figsrc>~/work/sgrb2/SgrB2_ALMA_3mm_Mosaic/figures/HC3N_grayscale_with_HCN_red_filled_contours_zoom.png</div>
 </section>
-<section id=91-sgrb2-hc3n-channelmaps class=figslide>
+<section id=99-sgrb2-hc3n-channelmaps class=figslide>
   <img class=fig src="FrontiersAssets/SgrB2_HC3N_channelmaps.png">
   <div class=figsrc>FrontiersAssets/SgrB2_HC3N_channelmaps.png</div>
 </section>
-<section id=92-meng2019-fig1-sgrb2overview class=figslide>
+<section id=100-meng2019-fig1-sgrb2overview class=figslide>
   <img class=fig src="assets/Meng2019_Fig1_SgrB2overview.png">
   <div class=figsrc>assets/Meng2019_Fig1_SgrB2overview.png</div>
 </section>
-<section id=93-schworer2019-fig8 class=figslide>
+<section id=101-schworer2019-fig8 class=figslide>
   <img class=fig src="assets/cmz_papers/schworer2019_fig8.jpg">
   <div class=figsrc>assets/cmz_papers/schworer2019_fig8.jpg</div>
 </section>
-<section id=94-schworer2019-fig2 class=figslide>
+<section id=102-schworer2019-fig2 class=figslide>
   <img class=fig src="colloquium_assets/Schworer2019_fig2.svg">
   <div class=figsrc>colloquium_assets/Schworer2019_fig2.svg</div>
 </section>
-<section id=95-schworer2019-fig4 class=figslide>
+<section id=103-schworer2019-fig4 class=figslide>
   <img class=fig src="colloquium_assets/Schworer2019_fig4.svg">
   <div class=figsrc>colloquium_assets/Schworer2019_fig4.svg</div>
 </section>
-<section id=96-schworer2019-fig1 class=figslide>
+<section id=104-schworer2019-fig1 class=figslide>
   <img class=fig src="colloquium_assets/schworer2019_fig1.svg">
   <div class=figsrc>colloquium_assets/schworer2019_fig1.svg</div>
 </section>
-<section id=97-schworer2019-sgrb2nhotcore class=figslide>
+<section id=105-schworer2019-sgrb2nhotcore class=figslide>
   <img class=fig src="colloquium_assets/Schworer2019_SgrB2NHotCore.png">
   <div class=figsrc>colloquium_assets/Schworer2019_SgrB2NHotCore.png</div>
 </section>
-<section id=98-figures-sgrb2n-rgb class=figslide>
+<section id=106-figures-sgrb2n-rgb class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/figures__SgrB2N_RGB.png">
   <div class=figsrc>~/work/sgrb2/alma_lb/figures/SgrB2N_RGB.png</div>
 </section>
-<section id=99-figures-sgrb2m-rgb class=figslide>
+<section id=107-figures-sgrb2m-rgb class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/figures__SgrB2M_RGB.png">
   <div class=figsrc>~/work/sgrb2/alma_lb/figures/SgrB2M_RGB.png</div>
 </section>
-<section id=100-figures-sgrb2n-filamentaryaccretion class=figslide>
+<section id=108-figures-sgrb2n-filamentaryaccretion class=figslide>
   <img class=fig src="dropbox_only/hfs_extreme_assets/figures__sgrb2n_filamentaryaccretion.png">
   <div class=figsrc>~/Dropbox (Personal)/proposals/nsfgrants/2025/pantarei/figures/sgrb2n_filamentaryaccretion.png</div>
 </section>
-<section id=101-sanchezmonge2017-fig4 class=figslide>
+<section id=109-sanchezmonge2017-fig4 class=figslide>
   <img class=fig src="assets/cmz_papers/sanchezmonge2017_fig4.jpg">
   <div class=figsrc>assets/cmz_papers/sanchezmonge2017_fig4.jpg</div>
 </section>
-<section id=102-sanchezmonge2017-fig5 class=figslide>
+<section id=110-sanchezmonge2017-fig5 class=figslide>
   <img class=fig src="assets/cmz_papers/sanchezmonge2017_fig5.jpg">
   <div class=figsrc>assets/cmz_papers/sanchezmonge2017_fig5.jpg</div>
 </section>
-<section id=103-cores-on-continuum-peak-fulln-zoomin class=figslide>
+<section id=111-cores-on-continuum-peak-fulln-zoomin class=figslide>
   <img class=fig src="assets/cores_on_continuum_peak_fullN_zoomin.png">
   <div class=figsrc>assets/cores_on_continuum_peak_fullN_zoomin.png</div>
 </section>
-<section id=104-cores-on-continuum-peak-full-zoomin class=figslide>
+<section id=112-cores-on-continuum-peak-full-zoomin class=figslide>
   <img class=fig src="assets/cores_on_continuum_peak_full_zoomin.png">
   <div class=figsrc>assets/cores_on_continuum_peak_full_zoomin.png</div>
 </section>
 
 <!-- copied from colloquium_2026_cfa.html -->
-<section id=105-sanchezmonge2017-summary data-background-color="black" class=cmzp>
+<section id=113-sanchezmonge2017-summary data-background-color="black" class=cmzp>
   <h4>Sgr B2(N) is one dominant core; Sgr B2(M) is fragmented</h4>
   <div class=cmzp-ref><a href="https://ui.adsabs.harvard.edu/abs/2017A%26A...604A...6S" title="The physical and chemical structure of Sagittarius B2. II. Continuum millimeter emission of Sgr B2(M) and Sgr B2(N) with ALMA">S&aacute;nchez-Monge+ 2017, A&amp;A 604, A6</a> <span class=cmzp-me>&middot; AG: author 4 of 11</span></div>
   <div class="cmzp-body stack">
@@ -2014,7 +2051,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 </section>
 
 <!-- copied from colloquium_2026_cfa.html -->
-<section id=106-schworer2019-summary data-background-color="black" class=cmzp>
+<section id=114-schworer2019-summary data-background-color="black" class=cmzp>
   <h4>Eight filaments converge on the Sgr B2(N) hub</h4>
   <div class=cmzp-ref><a href="https://ui.adsabs.harvard.edu/abs/2019A%26A...628A...6S" title="The physical and chemical structure of Sagittarius B2. IV. Converging filaments in the high-mass cluster forming region Sgr B2(N)">Schw&ouml;rer+ 2019, A&amp;A 628, A6</a> <span class=cmzp-me>&middot; AG: author 5 of 10</span></div>
   <div class="cmzp-body side">
@@ -2030,7 +2067,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 </section>
 
 <!-- copied from colloquium_sep2026_granada.html -->
-<section id=107-sgrb2n-accretion-outflow>
+<section id=115-sgrb2n-accretion-outflow>
         <h6>Sgr B2 N Accretion + Outflow</h6>
         <img src='assets/Nazar/SgrB2N_SiO_outflow_withmaser_noaxislabels.png' style="width:50%; float:left;">
         <div style="position:absolute; top:69px; left:0; width:50%; text-align:center; color:white; background-color:rgba(0,0,0,0.5); z-index:100; white-space:nowrap; overflow:hidden;">
@@ -2044,123 +2081,123 @@ we don't know what assembles these most massive filaments, but it doesn't look l
             <img src='colloquium_assets/Schworer2019_fig4.svg' style="object-fit: cover; object-position: top; width: 100%; max-width: none; height: auto; clip-path: inset(0 0 50% 0);">
         </div>
     </section>
-<section id=108-sgrb2n-sio-outflow-withmaser-noaxislabel class=figslide>
+<section id=116-sgrb2n-sio-outflow-withmaser-noaxislabel class=figslide>
   <img class=fig src="assets/Nazar/SgrB2N_SiO_outflow_withmaser_noaxislabels.png">
   <div class=figsrc>assets/Nazar/SgrB2N_SiO_outflow_withmaser_noaxislabels.png</div>
 </section>
-<section id=109-schworer2021-sgrb2n-outflow class=figslide>
+<section id=117-schworer2021-sgrb2n-outflow class=figslide>
   <img class=fig src="colloquium_assets/Schworer2021_SgrB2N_outflow.png">
   <div class=figsrc>colloquium_assets/Schworer2021_SgrB2N_outflow.png</div>
 </section>
-<section id=110-n-miri-almacont-and-outflow class=figslide>
+<section id=118-n-miri-almacont-and-outflow class=figslide>
   <img class=fig src="assets/Nazar/N_Miri_ALMAcont_and_outflow.png">
   <div class=figsrc>assets/Nazar/N_Miri_ALMAcont_and_outflow.png</div>
 </section>
-<section id=111-budaiev2025-fig1 class=figslide>
+<section id=119-budaiev2025-fig1 class=figslide>
   <img class=fig src="assets/cmz_papers/budaiev2025_fig1.jpg">
   <div class=figsrc>assets/cmz_papers/budaiev2025_fig1.jpg</div>
 </section>
-<section id=112-sgrb2-n-overview class=figslide>
+<section id=120-sgrb2-n-overview class=figslide>
   <img class=fig src="assets/Nazar/SgrB2_N_overview.png">
   <div class=figsrc>assets/Nazar/SgrB2_N_overview.png</div>
 </section>
-<section id=113-sgrb2-m-overview class=figslide>
+<section id=121-sgrb2-m-overview class=figslide>
   <img class=fig src="assets/Nazar/SgrB2_M_overview.png">
   <div class=figsrc>assets/Nazar/SgrB2_M_overview.png</div>
 </section>
-<section id=114-budaiev2024-fig1 class=figslide>
+<section id=122-budaiev2024-fig1 class=figslide>
   <img class=fig src="assets/cmz_papers/budaiev2024_fig1.jpg">
   <div class=figsrc>assets/cmz_papers/budaiev2024_fig1.jpg</div>
 </section>
-<section id=115-ginsburg2018a-fig8 class=figslide>
+<section id=123-ginsburg2018a-fig8 class=figslide>
   <img class=fig src="assets/cmz_papers/ginsburg2018a_fig8.jpg">
   <div class=figsrc>assets/cmz_papers/ginsburg2018a_fig8.jpg</div>
 </section>
-<section id=116-ginsburg2018a-fig17 class=figslide>
+<section id=124-ginsburg2018a-fig17 class=figslide>
   <img class=fig src="assets/cmz_papers/ginsburg2018a_fig17.jpg">
   <div class=figsrc>assets/cmz_papers/ginsburg2018a_fig17.jpg</div>
 </section>
-<section id=117-ginsburg2018b-fig1 class=figslide>
+<section id=125-ginsburg2018b-fig1 class=figslide>
   <img class=fig src="assets/cmz_papers/ginsburg2018b_fig1.jpg">
   <div class=figsrc>assets/cmz_papers/ginsburg2018b_fig1.jpg</div>
 </section>
-<section id=118-sources-per-1to1-resolved-out-new class=figslide>
+<section id=126-sources-per-1to1-resolved-out-new class=figslide>
   <img class=fig src="assets/Nazar/sources_per_1to1_resolved_out_new.png">
   <div class=figsrc>assets/Nazar/sources_per_1to1_resolved_out_new.png</div>
 </section>
-<section id=119-sgrb2-spatial-buildup-m class=figslide>
+<section id=127-sgrb2-spatial-buildup-m class=figslide>
   <img class=fig src="assets/Nazar/sgrb2_spatial_buildup_M.png">
   <div class=figsrc>assets/Nazar/sgrb2_spatial_buildup_M.png</div>
 </section>
-<section id=120-sgrb2-mst-clustering class=figslide>
+<section id=128-sgrb2-mst-clustering class=figslide>
   <img class=fig src="assets/Nazar/sgrb2_mst_clustering.png">
   <div class=figsrc>assets/Nazar/sgrb2_mst_clustering.png</div>
 </section>
-<section id=121-sgr-b2-miri-mosaic class=figslide>
+<section id=129-sgr-b2-miri-mosaic class=figslide>
   <img class=fig src="assets/sgrb2/SGR-B2_MIRI_Mosaic.png">
   <div class=figsrc>assets/sgrb2/SGR-B2_MIRI_Mosaic.png</div>
 </section>
-<section id=122-nircamsgrb2-on-meerkat class=figslide>
+<section id=130-nircamsgrb2-on-meerkat class=figslide>
   <img class=fig src="assets/Nazar/NIRCAMSgrB2_on_MEERKAT.jpg">
   <div class=figsrc>assets/Nazar/NIRCAMSgrB2_on_MEERKAT.jpg</div>
 </section>
-<section id=123-sgrb2-rgb-405-360-300 class=figslide>
+<section id=131-sgrb2-rgb-405-360-300 class=figslide>
   <img class=fig src="assets/sgrb2/SgrB2_RGB_405-360-300.png">
   <div class=figsrc>assets/sgrb2/SgrB2_RGB_405-360-300.png</div>
 </section>
-<section id=124-miri-mosaic-hii-labels class=figslide>
+<section id=132-miri-mosaic-hii-labels class=figslide>
   <img class=fig src="assets/Nazar/miri_mosaic_hii_labels.png">
   <div class=figsrc>assets/Nazar/miri_mosaic_hii_labels.png</div>
 </section>
-<section id=125-asymmetry class=figslide>
+<section id=133-asymmetry class=figslide>
   <img class=fig src="assets/Nazar/asymmetry.png">
   <div class=figsrc>assets/Nazar/asymmetry.png</div>
 </section>
-<section id=126-budaiev2026-fig7 class=figslide>
+<section id=134-budaiev2026-fig7 class=figslide>
   <img class=fig src="assets/cmz_papers/budaiev2026_fig7.jpg">
   <div class=figsrc>assets/cmz_papers/budaiev2026_fig7.jpg</div>
 </section>
-<section id=127-alma2024-nograd-contours-bolocam-zoomin- class=figslide>
+<section id=135-alma2024-nograd-contours-bolocam-zoomin- class=figslide>
   <img class=fig src="assets/Desmond/ALMA2024_nograd_contours_bolocam_zoomin_300dpi.png">
   <div class=figsrc>assets/Desmond/ALMA2024_nograd_contours_bolocam_zoomin_300dpi.png</div>
 </section>
-<section id=128-jeff2024-fig1 class=figslide>
+<section id=136-jeff2024-fig1 class=figslide>
   <img class=fig src="assets/cmz_papers/jeff2024_fig1.jpg">
   <div class=figsrc>assets/cmz_papers/jeff2024_fig1.jpg</div>
 </section>
-<section id=129-miri-fullfov class=figslide>
+<section id=137-miri-fullfov class=figslide>
   <img class=fig src="assets/sgrb2ds/miri_fullfov.jpg">
   <div class=figsrc>assets/sgrb2ds/miri_fullfov.jpg</div>
 </section>
-<section id=130-f3-alma class=figslide>
+<section id=138-f3-alma class=figslide>
   <img class=fig src="assets/sgrb2ds/f3_alma.jpg">
   <div class=figsrc>assets/sgrb2ds/f3_alma.jpg</div>
 </section>
-<section id=131-ds9-protostar-figure class=figslide>
+<section id=139-ds9-protostar-figure class=figslide>
   <img class=fig src="assets/sgrb2ds/ds9_protostar_figure.png">
   <div class=figsrc>assets/sgrb2ds/ds9_protostar_figure.png</div>
 </section>
 
 <!-- ===== CMZ context ===== -->
-<section id=132-aces-vi-filaments class=figslide>
+<section id=140-aces-vi-filaments class=figslide>
   <img class=fig src="assets/aces/aces_VI_filaments.png">
   <div class=figsrc>assets/aces/aces_VI_filaments.png</div>
 </section>
-<section id=133-battersby2026-fig1 class=figslide>
+<section id=141-battersby2026-fig1 class=figslide>
   <img class=fig src="assets/cmz_papers/battersby2026_fig1.jpg">
   <div class=figsrc>assets/cmz_papers/battersby2026_fig1.jpg</div>
 </section>
-<section id=134-aces-pare-bfield class=figslide>
+<section id=142-aces-pare-bfield class=figslide>
   <img class=fig src="assets/aces/aces_pare_bfield.png">
   <div class=figsrc>assets/aces/aces_pare_bfield.png</div>
 </section>
-<section id=135-pare2026-fig3 class=figslide>
+<section id=143-pare2026-fig3 class=figslide>
   <img class=fig src="assets/cmz_papers/pare2026_fig3.jpg">
   <div class=figsrc>assets/cmz_papers/pare2026_fig3.jpg</div>
 </section>
 
 <!-- copied from colloquium_2026_cfa.html -->
-<section id=136-weng2026-sgrc-streamers data-background-color="black" class=cmzp>
+<section id=144-weng2026-sgrc-streamers data-background-color="black" class=cmzp>
   <h4>A Keplerian disk and streamers feed an O-type protostar</h4>
   <div class=cmzp-ref><a href="https://ui.adsabs.harvard.edu/abs/2026ApJ..1003..219W" title="The Keplerian Disk, Envelope, and Streamers Surrounding an Early O-type Protostar in the Sagittarius C Cloud of the Central Molecular Zone">Weng+ 2026, ApJ 1003, 219</a> <span class=cmzp-me>&middot; AG: author 8 of 25</span></div>
   <div class="cmzp-body stack">
@@ -2175,75 +2212,75 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 </section>
 
 <!-- copied from almaimf_garching2026.html -->
-<section id=137-pare-bfield-filaments>
+<section id=145-pare-bfield-filaments>
         <h4 style='font-size:90%'>Magnetic fields support the large filaments</h4>
         <img src="assets/aces/aces_pare_bfield.png" style="max-height:74%; max-width:100%;">
         <div class=smaller2>Comparing HNCO filaments to SOFIA/JCMT polarization: many filaments sit in magnetically dominated environments that resist collapse.</div>
         <div class=smaller3>Par&eacute;+ 2025 &mdash; <a href="https://arxiv.org/abs/2511.18029">arXiv:2511.18029</a></div>
     </section>
-<section id=138-compare-brick-sgrb2-colpdf-sans class=figslide>
+<section id=146-compare-brick-sgrb2-colpdf-sans class=figslide>
   <img class=fig src="colloquium_assets/compare_brick_sgrb2_colPDF_sans.svg">
   <div class=figsrc>colloquium_assets/compare_brick_sgrb2_colPDF_sans.svg</div>
 </section>
-<section id=139-ngc4945-zoom-sgrb2-crop class=figslide>
+<section id=147-ngc4945-zoom-sgrb2-crop class=figslide>
   <img class=fig src="colloquium_assets/ngc4945_zoom_sgrb2_crop.png">
   <div class=figsrc>colloquium_assets/ngc4945_zoom_sgrb2_crop.png</div>
 </section>
 
 <!-- ===== Comparisons ===== -->
-<section id=140-frag-flux-20250808 class=figslide>
+<section id=148-frag-flux-20250808 class=figslide>
   <img class=fig src="assets/Taehwa/frag_flux_20250808.png">
   <div class=figsrc>assets/Taehwa/frag_flux_20250808.png</div>
 </section>
-<section id=141-nfragvsmaxflux-temperature3 class=figslide>
+<section id=149-nfragvsmaxflux-temperature3 class=figslide>
   <img class=fig src="assets/Taehwa/NfragVsMaxFlux_temperature3.png">
   <div class=figsrc>assets/Taehwa/NfragVsMaxFlux_temperature3.png</div>
 </section>
-<section id=142-flux-fragmentation-for-adam class=figslide>
+<section id=150-flux-fragmentation-for-adam class=figslide>
   <img class=fig src="assets/Nazar/flux_fragmentation_for_Adam.png">
   <div class=figsrc>assets/Nazar/flux_fragmentation_for_Adam.png</div>
 </section>
-<section id=143-sgrb2-vs-alma-imf-histogram class=figslide>
+<section id=151-sgrb2-vs-alma-imf-histogram class=figslide>
   <img class=fig src="almaimf_assets/SgrB2_vs_ALMA-IMF_histogram.png">
   <div class=figsrc>almaimf_assets/SgrB2_vs_ALMA-IMF_histogram.png</div>
 </section>
-<section id=144-sgrb2-vs-alma-imf-histogram-3mm-hii-incl class=figslide>
+<section id=152-sgrb2-vs-alma-imf-histogram-3mm-hii-incl class=figslide>
   <img class=fig src="assets/Nazar/antoniodaley/SgrB2_vs_ALMA-IMF_histogram_3mm_HII_included.png">
   <div class=figsrc>assets/Nazar/antoniodaley/SgrB2_vs_ALMA-IMF_histogram_3mm_HII_included.png</div>
 </section>
-<section id=145-almaimf-vs-sgrb2-color-magnitude class=figslide>
+<section id=153-almaimf-vs-sgrb2-color-magnitude class=figslide>
   <img class=fig src="assets/Nazar/almaimf_vs_sgrb2_color_magnitude.png">
   <div class=figsrc>assets/Nazar/almaimf_vs_sgrb2_color_magnitude.png</div>
 </section>
-<section id=146-g010-62-b3-spw0-12m-n2hp-image-rgb class=figslide>
+<section id=154-g010-62-b3-spw0-12m-n2hp-image-rgb class=figslide>
   <img class=fig src="colloquium_assets/G010.62_B3_spw0_12M_n2hp.image.rgb.png">
   <div class=figsrc>colloquium_assets/G010.62_B3_spw0_12M_n2hp.image.rgb.png</div>
 </section>
-<section id=147-g012-80-b3-spw0-12m-n2hp-image-rgb class=figslide>
+<section id=155-g012-80-b3-spw0-12m-n2hp-image-rgb class=figslide>
   <img class=fig src="colloquium_assets/G012.80_B3_spw0_12M_n2hp.image.rgb.png">
   <div class=figsrc>colloquium_assets/G012.80_B3_spw0_12M_n2hp.image.rgb.png</div>
 </section>
-<section id=148-purcell-cartoon-clusteredhmsf class=figslide>
+<section id=156-purcell-cartoon-clusteredhmsf class=figslide>
   <img class=fig src="colloquium_assets/Purcell_Cartoon_ClusteredHMSF.svg">
   <div class=figsrc>colloquium_assets/Purcell_Cartoon_ClusteredHMSF.svg</div>
 </section>
-<section id=149-smilgys2017 class=figslide>
+<section id=157-smilgys2017 class=figslide>
   <img class=fig src="assets/Smilgys2017.png">
   <div class=figsrc>assets/Smilgys2017.png</div>
 </section>
-<section id=150-walker2015-tracing0-fig7-annotated class=figslide>
+<section id=158-walker2015-tracing0-fig7-annotated class=figslide>
   <img class=fig src="assets/Walker2015_Tracing0_Fig7_annotated.png">
   <div class=figsrc>assets/Walker2015_Tracing0_Fig7_annotated.png</div>
 </section>
-<section id=151-gammavssigmagas-withtheory class=figslide>
+<section id=159-gammavssigmagas-withtheory class=figslide>
   <img class=fig src="assets/GammaVsSigmaGas_withTheory.png">
   <div class=figsrc>assets/GammaVsSigmaGas_withTheory.png</div>
 </section>
-<section id=152-wd2-nircammiri class=figslide>
+<section id=160-wd2-nircammiri class=figslide>
   <img class=fig src="assets/wd2_nircammiri.png">
   <div class=figsrc>assets/wd2_nircammiri.png</div>
 </section>
-<section id=153-wd1-nircam-miri-composite class=figslide>
+<section id=161-wd1-nircam-miri-composite class=figslide>
   <img class=fig src="assets/Wd1_nircam_miri_composite.png">
   <div class=figsrc>assets/Wd1_nircam_miri_composite.png</div>
 </section>

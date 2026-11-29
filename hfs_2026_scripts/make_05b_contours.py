@@ -65,8 +65,6 @@ def render_contours(tb, name, sig, color, lw=2.2):
     fig = plt.figure(figsize=((NX + 0.01) / dpi, (NY + 0.01) / dpi), dpi=dpi)    # (+0.01: 9.2 in x 100 dpi floors to 919 px)
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_axis_off()
     ax.contour(np.ma.masked_invalid(tb), levels=lev, colors=[color], linewidths=lw)
-    if not cov.all():
-        ax.contour(cov.astype(float), levels=[0.5], colors=['w'], linewidths=1.1, linestyles='--')
     ax.set_xlim(-0.5, NX - 0.5); ax.set_ylim(-0.5, NY - 0.5)
     p = os.path.join(OUT, name); fig.savefig(p, dpi=dpi, transparent=True); plt.close(fig)
     im = Image.open(p); assert im.size == (NX, NY), im.size

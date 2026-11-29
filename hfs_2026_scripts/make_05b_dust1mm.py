@@ -11,16 +11,16 @@ Then column density at one assumed dust temperature, with the optical depth kept
   tau = -ln(1 - T_B / J_nu(T_d)),  N(H2) = tau / (kappa_nu * 2.8 m_p),
   kappa_nu from dust_emissivity (0.0114 cm^2/g of gas at 271.1 GHz, beta = 1.75), as the old W51 analysis (masscalc.py).
   T_d = 40 K for both regions [check]; pixels with T_B >= J_nu(T_d) (thick at 40 K: the hot cores) are put above the top level.
-Levels N(H2) = 1e24, 3e24, 1e25, 3e25 cm^-2; a level whose T_B equivalent is below 4 sigma of the residual is dropped
+Levels N(H2) = 1e23, 3e23, 1e24, 3e24, 1e25, 3e25 cm^-2 (shared with 7.1); a level whose T_B equivalent is below 4 sigma of the residual is dropped
 (W51-E: 1e24 is 3.8 sigma, dropped; Sgr B2 N: 1e25 and 3e25 only).  At 40 K, 3e25 is tau ~ 1.2-1.3: temperature-sensitive.
 The residual rms is the 1.3 mm noise itself (the same where the 3 mm is empty), not subtraction residuals.
 Data (all published):
   W51-E     3 mm: ALMA-IMF B3 12m robust 0 (the image of the 3 mm layer).  1.3 mm: Ginsburg+ 2017 B6 12m (2013.1.00308.S,
             W51_te_continuum_best.fits, 0.21 x 0.19"); no frequency in its header: 226.6 GHz, the old analysis'
-            continuum_frequency (constants.py / masscalc.py).  Mosaic edge inside the frame (dashed).
+            continuum_frequency (constants.py / masscalc.py).  The mosaic edge falls inside the frame (not drawn).
   Sgr B2 N  3 mm: Ginsburg+ 2018 12m TE only (as 7.1, 0.49 x 0.42"; 96 GHz assumed [check]).  1.3 mm: Sanchez-Monge+ 2017
             continuum of the whole 211-275 GHz survey (alvaro/SgrB2N_all_b04_continuum.fits, 0.4"); nu = RESTFRQ = 242.04 GHz
-            (the header's CRVAL3 is 273.06 GHz) [check].  Single field ~36" across: the frame is only partly covered (dashed).
+            (the header's CRVAL3 is 273.06 GHz) [check].  Single field ~36" across: the frame is only partly covered (edge not drawn: Adam, "hide the dotted outlines").
 Writes (untracked, new names) assets/hfs_builds/w51e_2pc_dust1mm_ncont.png and sgrb2n_2pc_dust1mm_ncont.png;
 --check DIR also writes each contour layer blended on its 3 mm PNG into DIR.
 """
@@ -47,7 +47,7 @@ OUT = os.path.join(ROOT, 'assets', 'hfs_builds')
 NX, NY = 920, 837
 PCPX = 2.0 / NX
 TD = 40.                                       # K, assumed dust temperature [check]
-LEVELS = (1e24, 3e24, 1e25, 3e25)              # N(H2), cm^-2 (1e23 and 3e23 are below 4 sigma in both panels)
+LEVELS = (1e23, 3e23, 1e24, 3e24, 1e25, 3e25)  # N(H2), cm^-2; the same set as 7.1 (make_07_dust1mm.py --ncontours); 1e23-1e24 are below 4 sigma here
 COLOR = '#00ffff'
 
 
@@ -139,8 +139,6 @@ def render(nh2, cov, sig, J, tpn, name):
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_axis_off()
     ax.contour(np.ma.masked_invalid(np.log10(np.clip(np.where(cov, nh2, np.nan), 1e20, None))), levels=np.log10(lev),
                colors=[COLOR], linewidths=2.2)
-    if not cov.all():
-        ax.contour(cov.astype(float), levels=[0.5], colors=['w'], linewidths=1.1, linestyles='--')
     ax.set_xlim(-0.5, NX - 0.5); ax.set_ylim(-0.5, NY - 0.5)
     p = os.path.join(OUT, name); fig.savefig(p, dpi=dpi, transparent=True); plt.close(fig)
     im = Image.open(p); assert im.size == (NX, NY), im.size

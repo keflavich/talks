@@ -24,7 +24,7 @@ from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
-PANEL = os.path.join(ROOT, 'assets/hfs_builds/sgrb2m_2pc_miri.jpg')
+PANEL = os.path.join(ROOT, 'assets/hfs_builds/sgrb2m_2pc_miri_wcsfix.jpg')   # (2026-11-30) was sgrb2m_2pc_miri.jpg, whose JWST layers sat 1.57" off (AVM of the source PNG)
 MOS = os.path.join(ROOT, 'assets/sgrb2/SGR-B2_MIRI_Mosaic.png')
 P_XY, P_WH = (492.0, 59.344), (460.0, 419.0)              # slide 10 right-hand .stack (measured in the deck, 2:1 layout)
 M_LT, M_WH, M_ROT = (238.12, 149.16), (1058.05, 465.85), -3.333   # slide 12 <img> (copied from the deck, 2:1 layout)

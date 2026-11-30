@@ -146,13 +146,8 @@
     /* (2026-11-29) slide 3 builds 3-4: Taehwa Yoo's unpublished JWST figures on a white card over the panels (local-only images) */
     .hz-ridge .yoocard { position:absolute; left:10px; top:2px; width:1250px; height:592px; background:#fff; display:flex; flex-wrap:wrap; justify-content:center; align-content:flex-start; column-gap:10px; z-index:5; }   /* (2026-11-30) 2:1: moved with the frame, (12, 112) -> (10, 7) */
     .reveal .hz-ridge .yoocard img { margin:0; border:none; box-shadow:none; max-width:none; max-height:none; width:auto; background:none; }
-    /* (2026-11-30) slide 3 build 3: Taehwa's CMD (O / B bands) with the counts beside it */
-    .hz-ridge .yoon { width:440px; align-self:center; text-align:left; padding-left:26px; box-sizing:border-box; }
-    .hz-ridge .yoon-o { font-size:50px; font-weight:bold; color:#7570b3; line-height:1.15; }
-    .hz-ridge .yoon-b { font-size:32px; font-weight:bold; color:#1b9e77; margin-top:22px; line-height:1.2; }
-    .hz-ridge .yoon-s { font-size:21px; color:#666; margin-top:6px; line-height:1.3; }
-    .hz-ridge .yoon sub { font-size:75%; vertical-align:-0.2em; }
-    .hz-ridge .yoon-d { vertical-align:-1px; }
+    /* (2026-11-30) slide 3 build 3: Taehwa's CMD as an overlay card over the Sgr B2 panel only (from just right of W51's last x tick label to past the color bar); W51 stays visible */
+    .hz-ridge .yoocard.yoo-b2 { left:586px; top:2px; width:670px; height:612px; padding-top:6px; box-sizing:border-box; border-radius:4px; box-shadow:0 2px 12px rgba(0,0,0,.35); }
     .hz-ridge .yoocap { flex-basis:100%; font-size:15px; line-height:1.3; color:#555; text-align:center; margin-top:8px; }
     /* (2026-11-28) slide 4: the filamentary systems over the slide 3 ALMA frame; captions in the slide 3 O-star slots */
     .hz-hfs .hfs-h { position:absolute; top:12px; left:1264px; width:262px; text-align:left; font-size:26px; line-height:1.2; color:#222; }
@@ -1662,19 +1657,15 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <!-- (2026-11-29) builds 3-5 (Adam's TODO in the notes): JWST from Taehwa Yoo's UNPUBLISHED paper II draft; local-only images (dropbox_only/), do not share.
        (3) his Fig 15, (4) Fig 16-style cutouts on the stars with the largest free-free deficit, (5) back to the ALMA view.  hfs_2026_scripts/local_only/make_yoo_massive_cutouts.py
        (2026-11-30) new build 3: Taehwa's CMD slide (O / B star bands) with the O-star count; the builds above are now 4-6.
+       (2026-11-30, later) Adam: the CMD is an overlay that blocks out Sgr B2 temporarily, not the whole figure; the slide keeps the original ~20 O stars
+       (no count on the CMD card); Fig 15 and the cutouts are not shown (commented out below), so the builds are now: ALMA + numbers, CMD, back.
        Adam: "here's Taehwa's CMD slide.  Let's mask out the excess text but use this to show roughly how many O-stars there are in W51."
        Image: hfs_2026_scripts/local_only/make_yoo_cmd_count.py (local only; unpublished) -->
-  <div class="fragment fade-in-then-out yoocard" data-fragment-index=2 style="height:748px">
-    <img src="dropbox_only/hfs_extreme_assets/yoo_inprep_cmd_v5_masked.png" style="height:690px">
-    <div class=yoon>
-      <div class=yoon-o>&asymp;&thinsp;60&ndash;70 O&nbsp;stars</div>
-      <div class=yoon-s>earlier than O9.5&nbsp;V (&ge;&thinsp;15.6&nbsp;M<sub>&#9737;</sub>),<br>no IR excess</div>
-      <div class=yoon-b>+ &asymp;&thinsp;110&ndash;130 B&nbsp;stars</div>
-      <div class=yoon-s>10&ndash;15.6&nbsp;M<sub>&#9737;</sub></div>
-      <div class=yoon-s style="margin-top:18px"><svg class=yoon-d width=14 height=14 viewBox="0 0 10 10"><path d="M5 0.4 L9.6 5 L5 9.6 L0.4 5Z" fill="#1e90ff" stroke="#123" stroke-width=0.7 /></svg> forced photometry in &ge;&thinsp;1 band:<br>8 of the O, 20 of the B stars</div>
-    </div>
-    <div class=yoocap>JWST NIRCam, W51-E + W51-IRS2 field (Yoo+ in prep.): stars without IR excess.  Each band holds the stars that deredden (along the arrow) onto that stretch of the 1&nbsp;Myr isochrone.</div>
+  <div class="fragment fade-in-then-out yoocard yoo-b2" data-fragment-index=2>
+    <img src="dropbox_only/hfs_extreme_assets/yoo_inprep_cmd_v5_masked.png" style="height:560px">
+    <div class=yoocap style="font-size:14px; margin-top:4px">JWST NIRCam, W51 (Yoo+ in prep.): stars without IR excess, dereddened along the arrow onto the 1&nbsp;Myr isochrone</div>
   </div>
+  <!-- (2026-11-30) Adam: builds /2 and /3 (his Fig 15, and the Fig 16-style cutouts) "should not be shown"; kept here, commented out.
   <div class="fragment fade-in-then-out yoocard" data-fragment-index=3>
     <img src="dropbox_only/hfs_extreme_assets/yoo_inprep_fig15a_cmd.png" style="height:500px"><img src="dropbox_only/hfs_extreme_assets/yoo_inprep_fig15b_qlyc.png" style="height:500px">
     <div class=yoocap>JWST NIRCam, W51 (Yoo+ in prep.): stars with no IR excess that have ALMA / VLA counterparts.<br>(a) dereddened onto the 1 Myr isochrone; (b) Q<sub>LyC</sub> expected from the isochrone (curve) vs. measured from the free-free (points)</div>
@@ -1683,7 +1674,8 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     <img src="dropbox_only/hfs_extreme_assets/yoo_inprep_fig15b_qlyc.png" style="height:530px"><img src="dropbox_only/hfs_extreme_assets/yoo_inprep_lowq_cutouts.png" style="height:530px">
     <div class=yoocap>NIRCam F480M / F335M / F210M, 3&Prime; fields (Yoo+ in prep. style); contours: ALMA 3 mm (cyan), VLA 2 cm (yellow), compact emission only (1&Prime; high-pass), 3, 6, 12&sigma;</div>
   </div>
-  <i class="fragment custom yoo-back" data-fragment-index=5></i>
+  -->
+  <i class="fragment custom yoo-back" data-fragment-index=3></i>
   <aside class=notes>Figure source (was the on-slide footnote): hfs_2026_scripts/make_ridge_column.py (W51: ATLASGAL, T=30 K; Sgr B2: SCUBA col. map; same pc and color scale | ALMA 3 mm, both at 0.02 pc).  The panel labels no longer give the beam: both ALMA panels are at the same 0.021 pc resolution (W51 smoothed from 0.28 to 0.80 arcsec).  Both ALMA panels carry a 1 pc scale bar.
     Build.  (Before this slide, the end of the gallery zoom) Single-dish N(H2) at matched physical scale, 18 x 18 pc each: W51 from ATLASGAL 870 um (optically thin, T = 30 K); Sgr B2 from the SCUBA 450/850 um column map with Herschel dust temperatures.  Contours 1e23 (cyan), 3e23 (light blue), 1e24 (white), also marked on the color bar.  W51 has one compact peak above 1e24; Sgr B2 has ~11 pc^2 above it.
     (1, on entry) Dashed boxes: the 6 x 6 pc fields of the next step, with the next step's ALMA panels already shown in them at 1/3 size.  (2) Animated zoom: the two ALMA panels grow x3 to full size, then the axes and color bar change over.
@@ -1699,15 +1691,15 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     TODO: back this up with the counts of HCHII/UCHII regions from my 2016 VLA paper.  Also, bring in new JWST data from Taehwa, use his Fig 15 and overlay the JWST data in a build.  I want to ask Taehwa for a better version of the CMD for showing the total number of massive stars.  Also want to see a set of cutouts like Fig 16 for those massives stars, especially the ones with orders-of-magnitude low measured Qlyc -->
     Sgr B2: Ginsburg+ 2018 catalog (2018ApJ...853..171G; SgrB2_ALMA_3mm_Mosaic/tables/continuum_photometry_forpub.csv): 194 of its 297 sources lie in the panel, including all 57 HII regions and 137 mm cores.  Formed: G18 assumed every HII region holds a &gt;20 Msun star (57, an upper bound); the free-free Lyman rates of Meng+ 2022 (2022A&amp;A...666A..31M; lower limits) put 14-20 of their 51 UCHII regions in the panel at O9-O9.5 V or earlier (log Q &gt;= 47.9 / 47.56), so 20-55.  Forming: G18 treat the cores as YSOs that will exceed ~8 Msun; for a Kroupa IMF to 120 Msun, 28% of stars &gt;8 Msun are &gt;20 Msun, so ~40; Budaiev+ 2024 (2024ApJ...961....4B) infer 2800 + 6900 Msun forming in N + M alone, ~30 at the W51 normalization (19 O stars per 6700 Msun).  [check]
     Comparison: W51 ~40, Sgr B2 ~50-95 in the same 6 x 6 pc.
-    (3) JWST O-star count (2026-11-30, from Taehwa Yoo's CMD slide, sent by Adam) [unpublished: check with Taehwa before showing or sharing].  Panel (b) of his slide, the v5 catalog with forced photometry, with the file names, counts and 'CT06' masked.  Lower-branch NIRCam stars (no IR excess) with isochrone mass &gt; 10 Msun in F162M vs F162M - F210M; each band holds the stars that deredden along the CT06 vector onto the 1 Myr PARSEC isochrone: purple = earlier than O9.5 V (log L &gt;= 4.68, M &gt;= 15.55 Msun, Martins+ 2005), green = 10 Msun to O9.5 V.  His counts: O 67 = 59 catalog + 8 with forced photometry in at least one band; B (&gt;= 10 Msun) 127 = 107 + 20.  His older catalog (panel a) gives the same 67 O stars (59 + 8) and 108 B (95 + 13).  On the slide: ~60-70 O, ~110-130 B.
+    (3) JWST CMD over the Sgr B2 panel (2026-11-30, from Taehwa Yoo's CMD slide, sent by Adam) [unpublished: check with Taehwa before showing or sharing].  Panel (b) of his slide, the v5 catalog with forced photometry, with the file names, counts and 'CT06' masked.  Lower-branch NIRCam stars (no IR excess) with isochrone mass &gt; 10 Msun in F162M vs F162M - F210M; each band holds the stars that deredden along the CT06 vector onto the 1 Myr PARSEC isochrone: purple = earlier than O9.5 V (log L &gt;= 4.68, M &gt;= 15.55 Msun, Martins+ 2005), green = 10 Msun to O9.5 V.  His counts: O 67 = 59 catalog + 8 with forced photometry in at least one band; B (&gt;= 10 Msun) 127 = 107 + 20.  His older catalog (panel a) gives the same 67 O stars (59 + 8) and 108 B (95 + 13).  Not on the slide (Adam, 2026-11-30): the slide keeps the original ~20 O stars (from L_IR, right-hand box); the other stars in the bands are possibly line-of-sight contaminants, so we ignore them.  The card covers only the Sgr B2 panel, so the W51 panel stays visible next to it.
     Field: the whole NIRCam mosaic over W51-E and W51-IRS2, larger than the 6 x 6 pc panel the right-hand numbers refer to.  The draft gives 4.65 x 6.47 arcmin and '38 pc^2'; at 5.4 kpc that box is 7.3 x 10.2 pc = 74 pc^2 [check with Taehwa].
     Against the right-hand W51 number: the cut here is O9.5 V (15.6 Msun), the right-hand numbers use &gt; 20 Msun.  For a Salpeter / Kroupa slope to 120 Msun, ~70% of stars above 15.6 Msun are above 20 Msun, so 67 -&gt; ~45 at &gt; 20 Msun, vs ~20 formed from L_IR (Ginsburg+ 2016; 2 pc, a lower limit) [check].
     Caveats: isochrone masses assume 1 Myr and single stars (an unresolved binary sits too high); the band a star falls in depends on the extinction law; reddened background giants could land in the bands unless removed (the draft separates background sources with the gas density map) [check whether that cut is applied here].
-    JWST builds (4)-(6) (were (3)-(5)), added 2026-11-29 from Taehwa Yoo's UNPUBLISHED JWST paper II draft (/Users/adam/work/w51/Yoo2026JWST2/) [unpublished: check with Taehwa before showing or sharing].
+    (2026-11-30) Builds (4) and (5) below are commented out in the HTML (Adam: not shown); (6) is now build (4).  JWST builds (4)-(6) (were (3)-(5)), added 2026-11-29 from Taehwa Yoo's UNPUBLISHED JWST paper II draft (/Users/adam/work/w51/Yoo2026JWST2/) [unpublished: check with Taehwa before showing or sharing].
     (4) His Fig 15.  Lower-branch NIRCam stars (no 4.8 um excess, i.e. bare photospheres) that have ALMA or VLA counterparts, dereddened (CT06 law) onto the 1 Myr PARSEC isochrone: 90 and 87 Msun for the two on VLA e20 and e22 (0.04 pc apart, the e20-e22 group); 10.9, 12.9 and 18.3 Msun for three with ALMA counterparts; 3.5 / 4.3 / 7.8 (degenerate) for W51IRS2-59.  (b) Q_LyC from the isochrone vs. Q from ALMA 3 mm / VLA 2 cm, all flux taken as optically thin free-free (so a lower limit).  The draft also finds 7 spectroscopic O stars in the lower branch (cross-match to Figueredo+ 2008, Bik+ 2019, Barbosa+ 2022); 2047 lower-branch, 1232 upper-branch (IR excess) and 658 very red W51 sources.  (2026-11-30) The better CMD for counting the massive stars is now build (3).
     (5) Fig 16-style 3 arcsec cutouts on the four with the largest deficit, read off Fig 15b by eye [check with Taehwa]: e20 + e22 (~90 Msun each; Q_ff / Q_iso ~1e-5, ~1e45 vs ~6e49 s^-1), W51IRS2-64 (18 Msun; ~1e-3), W51IRS2-30 (13 Msun, tentative; ~1e-2), W51IRS2-29 (11 Msun; ~1e-1 from 3 mm, but its 2 cm Q matches the isochrone).  W51IRS2-59 left out (its Q_ff is above the curve).  Names are Yoo+ 2025 PPO catalog ids (2025ApJ...994..233Y, Zenodo 16235156; W51E-76 is 0.05 arcsec from e20).  The ticks are on the ALMA / VLA positions; NIRCam stars sit on them.  Contours are 1 arcsec high-passed, so they show compact emission only.
     What the cutouts show: e20 and e22 are bright, saturated NIRCam stars with at most weak compact 2 cm / 3 mm emission, but they sit on extended free-free (unfiltered 2 cm ~0.5 mJy/beam across the field, ~0.7 at e20); IRS2-30 and IRS2-29 sit inside the IRS2 HII region (~2.5 and ~0.7 mJy/beam).  So the point-source Q_ff misses most of the free-free, and these stars are more likely driving larger, diffuse HII regions than lacking them; the draft says the same for e20 / e22, after Ginsburg+ 2016 [check].  For the O-star count: the compact-HII-region count (15) misses O stars like these.
-    (6) Back to the ALMA view, so the step to slide 4 is unchanged.  Drop (6) if the cutouts should hand straight to slide 4.
+    (6, now 4) Back to the ALMA view after the CMD, so the step to slide 4 is unchanged.
     Figure: hfs_2026_scripts/local_only/make_yoo_massive_cutouts.py (local only).</aside>
 </section>
 <!-- (2026-11-28) the filamentary systems over the slide 3 ALMA frame, spatially matched.  Frames: hfs_2026_scripts/make_ridge_column.py hfs1|hfs2; registration in hfs_2026_scripts/ridge_hfs_overlays.py -->
@@ -2802,55 +2794,9 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 </section>
 
 <!-- ===== figure library (slides 31 on) ===== -->
-<!-- ===== W51 ===== -->
-<section id=31-figures-w51-bgpsgrayscale-nooverlay class=figslide>
-  <img class=fig src="dropbox_only/hfs_extreme_assets/figures__w51_bgpsgrayscale_nooverlay.png">
-  <div class=figsrc>~/work/w51/figures/w51_bgpsgrayscale_nooverlay.png</div>
-</section>
-<section id=32-figures-w51-bgpsgrayscale-cooverlay-45to class=figslide>
-  <img class=fig src="dropbox_only/hfs_extreme_assets/figures__w51_bgpsgrayscale_cooverlay_45to55.png">
-  <div class=figsrc>~/work/w51/figures/w51_bgpsgrayscale_cooverlay_45to55.png</div>
-</section>
-<section id=33-figures-w51-bgpsgrayscale-cooverlay-55to class=figslide>
-  <img class=fig src="dropbox_only/hfs_extreme_assets/figures__w51_bgpsgrayscale_cooverlay_55to60.png">
-  <div class=figsrc>~/work/w51/figures/w51_bgpsgrayscale_cooverlay_55to60.png</div>
-</section>
-<section id=34-figures-w51-bgpsgrayscale-cooverlay-60to class=figslide>
-  <img class=fig src="dropbox_only/hfs_extreme_assets/figures__w51_bgpsgrayscale_cooverlay_60to65.png">
-  <div class=figsrc>~/work/w51/figures/w51_bgpsgrayscale_cooverlay_60to65.png</div>
-</section>
-<section id=35-figures-w51-bgpsgrayscale-cooverlay-65to class=figslide>
-  <img class=fig src="dropbox_only/hfs_extreme_assets/figures__w51_bgpsgrayscale_cooverlay_65to75.png">
-  <div class=figsrc>~/work/w51/figures/w51_bgpsgrayscale_cooverlay_65to75.png</div>
-</section>
-<section id=36-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
-  <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_blue.png">
-  <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_blue.png</div>
-</section>
-<section id=37-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
-  <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_cyan.png">
-  <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_cyan.png</div>
-</section>
-<section id=38-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
-  <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_green.png">
-  <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_green.png</div>
-</section>
-<section id=39-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
-  <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_orange.png">
-  <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_orange.png</div>
-</section>
-<section id=40-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
-  <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_purple.png">
-  <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_purple.png</div>
-</section>
-<section id=41-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
-  <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_red.png">
-  <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_red.png</div>
-</section>
-<section id=42-pvdiagrams-w51-filamentpvdiagrams-co32in class=figslide>
-  <img class=fig src="dropbox_only/hfs_extreme_assets/pvdiagrams__W51_FilamentPVDiagrams_co32included_regrid_yellow.png">
-  <div class=figsrc>~/work/w51/pvdiagrams/W51_FilamentPVDiagrams_co32included_regrid_yellow.png</div>
-</section>
+
+
+
 <section id=43-hi-co-dust-m0-35-rgb-labeled-w51 class=figslide>
   <img class=fig src="assets/HI-CO-Dust_m0.35_RGB_labeled_W51.png">
   <div class=figsrc>assets/HI-CO-Dust_m0.35_RGB_labeled_W51.png</div>

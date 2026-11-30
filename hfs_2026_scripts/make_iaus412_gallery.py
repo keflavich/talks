@@ -14,7 +14,21 @@ Usage:  python make_iaus412_gallery.py CACHE_DIR OUT.png [authors|regions|common
   common  - one log scale for every panel, 10 - 3e5 MJy/sr, colorbar; region name + distance (build 3)
   w49res  - common scale, every panel smoothed to the W49A beam: 18.1" at 11.1 kpc = 0.97 pc (build 4)
 (2026-11-28: region names and distances on every build, speakers on build 1 only.)
+Layout (optional 4th argument):
+  grid - 5 x 4 on a 1792 x 1344 canvas (4:3 deck), the 20 IAUS 412 regions (default; the original builds)
+  wide - 7 x 3 on a 2472 x 1236 canvas, shown at 1536 x 768 (2:1 deck for the Mysuru LED wall), all 21 panels incl.
+         Mon R2.  Distance increases UPWARD (bottom row = nearest seven, top row = farthest seven, each row left to right),
+         because the audience's heads hide the lower part of the screen.  Same 330 px panels at a 338 px pitch from x = 10
+         as hfs_2026_scripts/retile_iaus412_gallery_wide.py (PR #1), but rendered natively; prints every panel's slide box.
 Writes only OUT.png and FITS files in CACHE_DIR.
+
+(2026-11-30) Mon R2 added (Adam: "add Mon R2 to the opening grid slide.  bit.ly/pokhrel2020 has the Herschel data").  No
+IAUS 412 abstract names it, so it has no speaker on build 1.  Its panel is reprojected from the Pokhrel+ 2020 (ApJ 896, 60)
+SPIRE 250 um map, MonR2/monr2_250um_ccplanck.fits in their data release (bit.ly/pokhrel2020 -> Google Drive; HIPE reduction
+from Level 1, Planck-calibrated zero point); give its path in the environment variable POKHREL_MONR2_250 the first time
+(the 330 px cut-out is then cached in CACHE_DIR like the others).  Distance 860 +- 31 pc (Pokhrel+ 2020, Gaia DR2).
+The ESA HiPS covers Mon R2 too: on this grid, Pokhrel = 0.998 x HiPS + 23 MJy/sr, i.e. the same map with a higher zero
+point, which lifts only the faint end on the common-scale builds (median 87 -> 110 MJy/sr).
 
 Regions (2026-11-27), from the IAUS 412 "Talk Abstracts Booklet" and "Posters Booklet"
 (https://aries.res.in/iaus412-hfs2026/programme.html).  Distances: from the abstract when it gives one,
@@ -42,6 +56,7 @@ TALKS = [
     ('Serpens South', '18h30m03s -02d02m00s', 0.436, 'Moharana; Caza; Karam', 'T6, T7, T38', 'Ortiz-Leon+ 2017'),
     ('IC 5146 Streamer', '21h46m30s +47d34m00s', 0.60, 'Kauffmann', 'T32', 'Wang+ 2020; Dewangan+ 2023'),
     ('Cepheus A', '22h56m18s +62d01m49s', 0.70, 'Panigrahy; Chakali', 'T29, T49', 'Moscadelli+ 2009'),
+    ('Mon R2', '06h07m46.6s -06d23m09s', 0.86, '', '', 'Pokhrel+ 2020 (Gaia DR2, 860 +- 31 pc)'),   # (2026-11-30) not an IAUS 412 region; wide layout only
     ('NGC 2316', '06h59m41.7s -07d46m07s', 1.3, 'Sharma', 'T39', 'Sharma+ 2024'),
     ('DR21 ridge', '20h39m01s +42d22m00s', 1.4, 'Li; Chenatil; Kauffmann', 'T22, T32, T36', 'Rygl+ 2012'),
     ('Rosette', '06h34m37.7s +04d12m44s', 1.6, 'Kauffmann', 'T32', 'Schneider+ 2012 (HOBYS) [check: Gaia ~1.4]'),
@@ -59,6 +74,8 @@ TALKS = [
 ]
 
 HIPS = 'ESAVO/P/HERSCHEL/SPIRE-250'
+LOCAL = {'Mon R2': 'POKHREL_MONR2_250'}   # panel -> environment variable with the input map (reprojected, not from the HiPS)
+WIDE_ONLY = {'Mon R2'}                    # the 5 x 4 grid has no free slot
 
 
 def fname(cache, name):
@@ -71,6 +88,20 @@ def fetch(cache, name, pos, d):
         return fn
     c = SkyCoord(pos, frame='icrs')
     fov = np.degrees(FOV_PC / (d * 1e3))
+    if name in LOCAL:   # same grid as a hips2fits cut-out (CRPIX = NPIX/2, CDELT = fov/NPIX), bilinear reprojection
+        from astropy.wcs import WCS
+        from reproject import reproject_interp
+        src = os.environ.get(LOCAL[name])
+        if not src:
+            sys.exit(f'{name}: set {LOCAL[name]} to the input FITS file (see the docstring)')
+        hdu = fits.open(src)['image']
+        w = WCS(naxis=2); w.wcs.ctype = ['RA---TAN', 'DEC--TAN']; w.wcs.crval = [c.ra.deg, c.dec.deg]
+        w.wcs.crpix = [NPIX / 2] * 2; w.wcs.cdelt = [-fov / NPIX, fov / NPIX]
+        im, _ = reproject_interp((hdu.data.astype(float), WCS(hdu.header)), w, shape_out=(NPIX, NPIX), order='bilinear')
+        h = w.to_header(); h['BUNIT'] = 'MJy/sr'; h['HISTORY'] = 'reprojected from ' + os.path.basename(src)
+        os.makedirs(cache, exist_ok=True)
+        fits.writeto(fn, im, h)
+        return fn
     q = urllib.parse.urlencode(dict(hips=HIPS, width=NPIX, height=NPIX, fov=fov, projection='TAN', coordsys='icrs',
                                     rotation_angle=0, ra=c.ra.deg, dec=c.dec.deg, format='fits'))
     r = urllib.request.Request('https://alasky.cds.unistra.fr/hips-image-services/hips2fits?' + q,
@@ -145,22 +176,30 @@ MODES = {  # mode: (labels, scale, smooth)
 }
 
 
-def main(cache, out, mode='names'):
+def main(cache, out, mode='names', layout='grid'):
     labels, scale, smooth = MODES[mode]
-    T = TALKS
-    ncol, nrow = 5, int(np.ceil(len(T) / 5))
-    gap, strip = 8, 110          # strip on the right holds the colorbar (builds 3-4); canvas is exactly 4:3
+    gap = 8
+    if layout == 'wide':         # 7 x 3, distance increasing upward; canvas 2472 x 1236 (2:1), grid at the top
+        T = TALKS
+        ncol, nrow, X0 = 7, 3, 10
+        cells = [(nrow - 1 - i // ncol, i % ncol) for i in range(len(T))]
+        W, H = 2472, 1236
+    else:                        # 5 x 4 by distance, left to right and top to bottom; strip on the right holds the colorbar
+        T = [t for t in TALKS if t[0] not in WIDE_ONLY]
+        ncol, nrow, X0 = 5, int(np.ceil(len(T) / 5)), 0
+        cells = [divmod(i, ncol) for i in range(len(T))]
     GW = ncol * NPIX + (ncol - 1) * gap
-    H = nrow * NPIX + (nrow - 1) * gap
-    W = GW + strip
+    GH = nrow * NPIX + (nrow - 1) * gap
+    if layout != 'wide':
+        W, H = GW + 110, GH      # canvas is exactly 4:3
     dpi = 100
     fig = plt.figure(figsize=(W / dpi, H / dpi), dpi=dpi, facecolor='white')
     cmap = plt.get_cmap('inferno').copy()
     cmap.set_bad('#555555')
     pcpx = FOV_PC / NPIX
     for i, (name, pos, d, pres, nums, dref) in enumerate(T):
-        r, c = divmod(i, ncol)
-        ax = fig.add_axes([c * (NPIX + gap) / W, 1 - ((r + 1) * NPIX + r * gap) / H, NPIX / W, NPIX / H])
+        r, c = cells[i]
+        ax = fig.add_axes([(X0 + c * (NPIX + gap)) / W, 1 - ((r + 1) * NPIX + r * gap) / H, NPIX / W, NPIX / H])
         im, sat = prep(fits.getdata(fetch(cache, name, pos, d)))
         if smooth:
             im = smooth_to_common(im, d, pcpx)
@@ -178,7 +217,7 @@ def main(cache, out, mode='names'):
             ax.text(9, NPIX - 9, name, color='white', fontsize=20, fontweight='bold', ha='left', va='top', bbox=box)
             dtxt = f'{d * 1e3:.0f} pc' if d < 1 else f'{d:g} kpc'
             ax.text(9, NPIX - 50, dtxt, color='white', fontsize=18, ha='left', va='top', bbox=box)
-        if labels == 'authors':   # speakers, bottom left (above the 5 pc bar in panel 0); two lines if too wide
+        if labels == 'authors' and pres:   # speakers, bottom left (above the 5 pc bar in panel 0); two lines if too wide
             who = pres.replace('; ', ', ')
             y0 = 58 if i == 0 else 9
             kw = dict(color='white', fontsize=15, ha='left', va='bottom', bbox=box,
@@ -202,18 +241,23 @@ def main(cache, out, mode='names'):
         from matplotlib.cm import ScalarMappable
         from matplotlib.colors import LogNorm
         cmap2 = plt.get_cmap('inferno').copy()
-        cax = fig.add_axes([(GW + 16) / W, 0.08, 22 / W, 0.80])
+        cax = fig.add_axes([(X0 + GW + 16) / W, 1 - 0.92 * GH / H, 22 / W, 0.80 * GH / H])
         cb = fig.colorbar(ScalarMappable(norm=LogNorm(VMIN, VMAX), cmap=cmap2), cax=cax, extend='max',
                           extendfrac=0.03)
         cb.set_ticks([10, 100, 1e3, 1e4, 1e5])
         cb.set_ticklabels(['10', '100', '10$^3$', '10$^4$', '10$^5$'])
         cb.ax.tick_params(labelsize=15, length=5, colors='#333333')
         cb.outline.set_visible(False)
-        fig.text((GW + 8) / W, 0.055, 'MJy sr$^{-1}$', fontsize=14, color='#333333', ha='left', va='top')
-        fig.text((GW + 8) / W, 0.905, '250 µm', fontsize=14, color='#333333', ha='left', va='bottom')
+        fig.text((X0 + GW + 8) / W, 1 - 0.945 * GH / H, 'MJy sr$^{-1}$', fontsize=14, color='#333333', ha='left', va='top')
+        fig.text((X0 + GW + 8) / W, 1 - 0.095 * GH / H, '250 µm', fontsize=14, color='#333333', ha='left', va='bottom')
     fig.savefig(out, dpi=dpi, facecolor='white')
-    print('wrote', out, W, H, mode)
+    print('wrote', out, W, H, mode, layout)
+    if layout == 'wide':         # panel boxes on the 1536 x 768 slide, for the deck's CSS
+        k = 1536 / W
+        for i, (r, c) in sorted(enumerate(cells), key=lambda ic: ic[1]):
+            print(f'  {T[i][0]:20s} row {r} col {c}: slide ({(X0 + c * (NPIX + gap)) * k:.2f}, {r * (NPIX + gap) * k:.2f}), '
+                  f'size {NPIX * k:.2f}')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], *(sys.argv[3:4] or ['names']))
+    main(sys.argv[1], sys.argv[2], *(sys.argv[3:5] or ['authors']))

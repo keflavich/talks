@@ -31,6 +31,23 @@
     .figslide img.fig { display:block; margin:12px auto 0 auto; max-width:1480px; max-height:722px; width:auto; height:auto; object-fit:contain; }
     .figslide img.fig[src$=".svg"] { width:1000px; height:722px; }
     .figslide .figsrc { position:absolute; bottom:4px; left:10px; font-size:11px; color:#999; font-family:monospace; text-align:left; }
+    /* (2026-11-30) title slide (0-title): title, speaker, event, then the people whose work is on the slides */
+    .reveal section.ttl { text-align:left; padding:72px 70px 0 70px; box-sizing:border-box; }
+    .reveal section.ttl h2 { font-size:50px; line-height:1.15; margin:0 0 26px 0; text-transform:none; text-wrap:balance; max-width:1250px; }
+    .ttl .ttl-who { font-size:36px; font-weight:bold; }
+    .ttl .ttl-aff { font-size:24px; color:#555; margin-top:2px; }
+    .ttl .ttl-ev { font-size:22px; color:#777; margin-top:4px; }
+    .ttl .ttl-ppl { display:flex; gap:56px; margin-top:34px; font-size:21px; line-height:1.4; }
+    .ttl .ttl-h { font-size:17px; letter-spacing:.08em; text-transform:uppercase; color:#999; margin-bottom:6px; }
+    .ttl .ttl-grp { flex:0 0 auto; }
+    .ttl .ttl-grp span { color:#888; font-size:17px; margin-left:6px; }
+    .ttl .ttl-col { flex:1 1 0; }
+    .ttl .ttl-col p { margin:0 0 5px 0; padding-left:108px; text-indent:-108px; }
+    .ttl .ttl-col b { display:inline-block; min-width:108px; text-indent:0; color:#333; }
+    .ttl .ttl-col .ttl-more { color:#777; }
+    .ttl .ttl-fund { margin-top:26px; font-size:15px; color:#888; display:flex; align-items:center; gap:14px; }
+    .reveal .ttl .ttl-fund img { height:42px; width:auto; margin:0; border:0; box-shadow:none; background:none; }
+    .ttl .ttl-foot { margin-top:10px; font-size:15px; color:#888; }
     /* (2026-11-27) discussion slides (class=disc): title, figure row and/or side-by-side text, short refs line.
        .chk marks items still to verify; hide them all with  .disc .chk {display:none}  */
     .reveal section.disc { text-align:left; }
@@ -85,7 +102,7 @@
        with Mon R2), farthest row on top: W51 at (426.25, 0), Sgr B2 at (846.29, 0), panels 205.05 px.  Slide 3's frame (figstack)
        now sits at (10, 20), so the zoom targets are W51 (147.86, 147.54) and Sgr B2 (595.24, 126.37), both 220.05 px (x 1.07315), the same sky as before. */
     .hz-gal .hz-dim { top:0; left:0; width:1536px; height:768px; background:#fff; opacity:0; transition:opacity .4s ease; }
-    .hz-gal .hz-col { left:10px; top:20px; width:1000px; height:486px; max-width:none; max-height:none; margin:0; border:none; box-shadow:none; background:none; opacity:0; transition:opacity .3s ease; }
+    .hz-gal .hz-col { left:10px; top:-12px; width:1250px; height:607.5px; max-width:none; max-height:none; margin:0; border:none; box-shadow:none; background:none; opacity:0; transition:opacity .3s ease; }
     .hz-gal .hz-src { bottom:4px; left:10px; font-size:11px; color:#999; font-family:monospace; text-align:left; white-space:nowrap; opacity:0; transition:opacity .3s ease; }
     .hz-gal .hz-p { top:0; width:205.05px; height:205.05px; overflow:hidden; transform-origin:0 0;
                     opacity:0; box-shadow:0 0 0 0 rgba(26,127,214,0); transition:opacity .3s ease, box-shadow .3s ease; }
@@ -93,13 +110,17 @@
     .hz-gal .hz-w51   { left:426.25px; } .hz-gal .hz-w51 > img   { left:-426.25px; }
     .hz-gal .hz-sgrb2 { left:846.29px; } .hz-gal .hz-sgrb2 > img { left:-846.29px; }
     .hz-gal:has(.hz-zoom.visible) .hz-key { opacity:0; transition:opacity .4s ease; }
+    /* (2026-11-30) the key's bold part changes with the image builds; the later rule wins when both are visible */
+    .hz-gal .hzk2, .hz-gal .hzk3 { display:none; }
+    .hz-gal:has(.hz-scom.visible) .hzk1 { display:none; } .hz-gal:has(.hz-scom.visible) .hzk2 { display:inline; }
+    .hz-gal:has(.hz-sw49.visible) .hzk2 { display:none; } .hz-gal:has(.hz-sw49.visible) .hzk3 { display:inline; }
     .hz-gal .hz-key { position:absolute; left:14px; top:648px; width:1100px; font-size:22px; line-height:1.3; color:#333; text-align:left; }   /* (2026-11-30) under the grid (its bottom is at y = 625) */
     .hz-gal:has(.hz-hi.visible) .hz-dim { opacity:.82; transition:opacity .5s ease; }
     .hz-gal:has(.hz-hi.visible) .hz-p { opacity:1; box-shadow:0 0 0 3px rgba(26,127,214,1); transition:opacity .15s ease, box-shadow .5s ease, transform 1.2s ease-in-out .3s; }
     .hz-gal:has(.hz-zoom.visible) .hz-dim { opacity:1; }
     .hz-gal:has(.hz-zoom.visible) .hz-p { opacity:0; box-shadow:0 0 0 0 rgba(26,127,214,0); transition:transform 1.3s ease-in-out, box-shadow .4s ease, opacity .5s ease 1.8s; }
-    .hz-gal:has(.hz-zoom.visible) .hz-w51   { transform:translate(-278.39px,147.54px) scale(1.07315); }
-    .hz-gal:has(.hz-zoom.visible) .hz-sgrb2 { transform:translate(-251.05px,126.37px) scale(1.07315); }
+    .hz-gal:has(.hz-zoom.visible) .hz-w51   { transform:translate(-243.925px,147.425px) scale(1.341438); }   /* (2026-11-30) slide 3 frame x1.25 at (10, -12); was translate(-278.39px,147.54px) scale(1.07315) */
+    .hz-gal:has(.hz-zoom.visible) .hz-sgrb2 { transform:translate(-104.740px,120.963px) scale(1.341438); }   /* was translate(-251.05px,126.37px) scale(1.07315) */
     .hz-gal:has(.hz-zoom.visible) .hz-col, .hz-gal:has(.hz-zoom.visible) .hz-src { opacity:1; transition:opacity .5s ease 1.2s; }
     /* (2026-11-28) slide 2 fragment 5: Sgr B2 vs. NGC 4945 over the dimmed gallery; W51 + Sgr B2 panels stay put (bottom row, y >= 579).
        The figure is emig_cont_n4945.png (the Ascona 2022 slide 13 figure without its Sgr B2 copy); the red 10 pc box on its 93 GHz panel
@@ -111,27 +132,38 @@
     .hz-gal .hz-sbc { margin-top:16px; font-size:14px; line-height:1.3; color:#666; }
     .hz-gal .chk, .hz-ridge .chk { color:#d33; font-size:80%; font-weight:bold; vertical-align:super; }
     /* (2026-11-28) slide 3: O-star best guess under each ALMA panel (panels 396.09 px wide at x = 61.84 / 510.05; axis label ends near y = 611) */
-    .hz-ridge .ostar { position:absolute; left:1040px; width:470px; text-align:left; font-size:25px; line-height:1.3; color:#222; }
+    .hz-ridge .ostar { position:absolute; left:1264px; width:262px; text-align:left; font-size:22px; line-height:1.3; color:#222; }
     .hz-ridge .ostar .osub { margin-top:5px; font-size:15px; line-height:1.3; color:#666; }
     .hz-ridge .ostar .oreg, .hz-hfs .ostar .oreg { font-size:19px; color:#777; margin-bottom:2px; }
     /* (2026-11-30) 2:1: slides 3 and 4 share one frame at (10, 20) (was centred at (12, 125)); their text moved to the right column */
     .figslide.hz-ridge .figstack, .figslide.hz-hfs .figstack { position:absolute; left:10px; top:20px; margin:0; }
+    /* (2026-11-30) Adam: "the figures should span the page.  Squish the text to the right more."  The frame is scaled x1.25 about its
+       top-left and moved up to top -12 (the PNG's content then spans slide x 10-1246, y 8-584); the text column starts at x 1264.
+       Everything registered to the frame moved with it: slide 2's hz-col / hz-zoom targets and slide 4's hz-b2nfly (new = (10, -12) + 1.25 x (old - (10, 20))). */
+    .figslide.hz-ridge .figstack, .figslide.hz-hfs .figstack { top:-12px; transform:scale(1.25); transform-origin:0 0; }
     .hz-ridge .ostar sub { font-size:85%; vertical-align:-0.2em; }
     .reveal .hz-ridge .ostar.fragment.visible { transition:opacity .4s ease 1.0s, visibility 0s; }
     /* (2026-11-29) slide 3 builds 3-4: Taehwa Yoo's unpublished JWST figures on a white card over the panels (local-only images) */
-    .hz-ridge .yoocard { position:absolute; left:10px; top:7px; width:1000px; height:494px; background:#fff; display:flex; flex-wrap:wrap; justify-content:center; align-content:flex-start; column-gap:10px; z-index:5; }   /* (2026-11-30) 2:1: moved with the frame, (12, 112) -> (10, 7) */
+    .hz-ridge .yoocard { position:absolute; left:10px; top:2px; width:1250px; height:592px; background:#fff; display:flex; flex-wrap:wrap; justify-content:center; align-content:flex-start; column-gap:10px; z-index:5; }   /* (2026-11-30) 2:1: moved with the frame, (12, 112) -> (10, 7) */
     .reveal .hz-ridge .yoocard img { margin:0; border:none; box-shadow:none; max-width:none; max-height:none; width:auto; background:none; }
-    .hz-ridge .yoocap { flex-basis:100%; font-size:13px; line-height:1.3; color:#555; text-align:center; margin-top:8px; }
+    /* (2026-11-30) slide 3 build 3: Taehwa's CMD (O / B bands) with the counts beside it */
+    .hz-ridge .yoon { width:440px; align-self:center; text-align:left; padding-left:26px; box-sizing:border-box; }
+    .hz-ridge .yoon-o { font-size:50px; font-weight:bold; color:#7570b3; line-height:1.15; }
+    .hz-ridge .yoon-b { font-size:32px; font-weight:bold; color:#1b9e77; margin-top:22px; line-height:1.2; }
+    .hz-ridge .yoon-s { font-size:21px; color:#666; margin-top:6px; line-height:1.3; }
+    .hz-ridge .yoon sub { font-size:75%; vertical-align:-0.2em; }
+    .hz-ridge .yoon-d { vertical-align:-1px; }
+    .hz-ridge .yoocap { flex-basis:100%; font-size:15px; line-height:1.3; color:#555; text-align:center; margin-top:8px; }
     /* (2026-11-28) slide 4: the filamentary systems over the slide 3 ALMA frame; captions in the slide 3 O-star slots */
-    .hz-hfs .hfs-h { position:absolute; top:30px; left:1040px; width:470px; text-align:left; font-size:32px; line-height:1.2; color:#222; }
-    .hz-hfs .ostar { position:absolute; left:1040px; width:470px; text-align:left; font-size:24px; line-height:1.3; color:#222; }
+    .hz-hfs .hfs-h { position:absolute; top:12px; left:1264px; width:262px; text-align:left; font-size:26px; line-height:1.2; color:#222; }
+    .hz-hfs .ostar { position:absolute; left:1264px; width:262px; text-align:left; font-size:21px; line-height:1.3; color:#222; }
     .hz-hfs .ostar .osub { margin-top:5px; font-size:15px; line-height:1.3; color:#666; }
     .hz-hfs .ostar sub, .hz-hfs .ostar sup { font-size:85%; }
     /* (2026-11-28) Schworer+ 2019 Fig. 1 over its white box in wb_hfs2.png (overlay extent 0.023 / -0.654 / 1.553 / 2.023 pc on the
        Sgr B2 panel -> slide px via the figure's fixed crop; hfs_2026_scripts/make_ridge_column.py: 706.57 / 229.47 / 44.69 x 31.00), inset
        0.45 px each side so the baked 0.8 pt white box line stays whole.  It carries data-id=sgrb2n-schworer,
        so reveal auto-animate grows it into the same picture on slide 5. */
-    .reveal .hz-hfs img.hz-b2nfly { position:absolute; left:705.02px; top:124.92px; width:43.79px; height:30.10px; margin:0; max-width:none; max-height:none; border:0; box-shadow:none; background:none; z-index:5; }
+    .reveal .hz-hfs img.hz-b2nfly { position:absolute; left:878.77px; top:119.15px; width:54.74px; height:37.62px; margin:0; max-width:none; max-height:none; border:0; box-shadow:none; background:none; z-index:5; }
     /* (2026-11-28) slide 5: Schworer+ 2019 Fig. 1 (local PNG, 1201 x 835) as the backdrop, 768 px tall (x 0.919760).  The hub crop Adam
        asked to keep whole (figure px x 212.7-753.6, y 207.9-792.1, found by template match) lands at slide x 1.0-498.5, y 191-729;
        the chart sits in a white card from x 506 that clips the chart PNG's left margin (content x 41-1255 of 1280 -> 0.4217 scale).
@@ -1484,8 +1516,42 @@
 
     <div class="reveal">
       <div class="slides">
-<section id=0-title>
+<section id=0-title class=ttl>
+  <!-- (2026-11-30) Adam: "add a title slide with my name and relevant collaborator names etc."  Collaborators = people whose work is
+       on the main slides (0-30) AND who are on papers with Adam (checked in ADS 2026-11-30); see the notes for who was left out. -->
   <h2>Star formation and hub-filament systems in extreme environments</h2>
+  <div class=ttl-who>Adam Ginsburg</div>
+  <div class=ttl-aff>Department of Astronomy, University of Florida</div>
+  <div class=ttl-ev>IAU Symposium 412 &middot; Mysuru &middot; 4 December 2026</div>
+  <div class=ttl-ppl>
+    <div class=ttl-grp>
+      <div class=ttl-h>UF students</div>
+      <div>Nazar Budaiev<span>Sgr&nbsp;B2</span></div>
+      <div>Taehwa Yoo<span>W51</span></div>
+      <div>Aden Dawson<span>W51</span></div>
+      <div>Savannah Gramze<span>CMZ</span></div>
+    </div>
+    <div class=ttl-col>
+      <div class=ttl-h>Collaborators</div>
+      <p><b>W51</b>Ciriaco Goddi, Rudy Rivera-Soto, Roberto Galv&aacute;n-Madrid</p>
+      <p><b>Sgr&nbsp;B2</b>&Aacute;lvaro S&aacute;nchez-Monge, Peter Schilke, A.&nbsp;Schw&ouml;rer, Fanyi Meng, Xing Lu, Chris De&nbsp;Pree</p>
+      <p><b>W49A</b>Roberto Galv&aacute;n-Madrid, M.&nbsp;Ju&aacute;rez-Gama, Thomas Nony, Chris De&nbsp;Pree</p>
+      <p><b>ALMA-IMF</b>Fr&eacute;d&eacute;rique Motte, Thomas Nony, Fabien Louvet, Timea Csengeri, Patricio Sanhueza, <span class=ttl-more>and the ALMA-IMF team</span></p>
+      <p><b>ACES</b>Steven Longmore, Ashley Barnes, Cara Battersby, Daniel Walker, <span class=ttl-more>and the ACES team</span></p>
+    </div>
+  </div>
+  <div class=ttl-fund>
+    <img src="assets/nsf_logo.jpg"><img src="assets/STSCI_logo.jpg"><img src="colloquium_assets/astropy_logo_notext.svg">
+    <span>Supported by NSF 2008101, 2206511, CAREER 2142300, STScI 1905, 2221, 3523, 5365, 6151, Astropy</span>
+  </div>
+  <div class=ttl-foot>Slides available at <a href="https://keflavich.github.io/talks/hfs_extreme_2026.html">https://keflavich.github.io/talks/hfs_extreme_2026.html</a></div>
+  <aside class=notes>
+    (2026-11-30) Title slide.  [check] the event line (IAUS 412, Mysuru, 4 December 2026).
+    People: collaborators are the people whose work is on slides 0-30 and who share papers with Adam (ADS, 2026-11-30): W51 (Goddi: 8, 14, 18; Rivera-Soto: 17, 18; Galv&aacute;n-Madrid via ALMA-IMF), Sgr B2 (S&aacute;nchez-Monge: 7, 10; Schw&ouml;rer: 4, 5, 14; Meng: 3, 6; Lu: 6; De Pree: 5; Schilke as the Sgr B2 group lead, not cited on a main slide [check]), W49A (Galv&aacute;n-Madrid: 20; Ju&aacute;rez-Gama: 20, 22; Nony: 20, 21; De Pree: 20), ALMA-IMF (2-14), ACES (6, 23, 24).  Initials only where ADS has no first name (A. Schw&ouml;rer, M. Ju&aacute;rez-Gama) [check].
+    Students: Budaiev (Sgr B2: 3, 5-7, 10, 12, 23), Yoo (W51: 3, 13), Dawson (Dawson+ 2025, W51 IRS2 cluster: 9), Gramze (Gramze+ 2023, CMZ collisions: 23).
+    Left off (add if wanted): Desmond Jeff, Theo Richardson, Alyssa Bulatek (UF; not cited on the main slides), Derod Deal (backup slide 77 only); Jens Kauffmann (W49A / DR21 panels on slide 2; 41 shared papers) and Kim Emig (NGC 4945 figure on slide 2; 3 shared papers); John Bally, Elisabeth Mills, J&uuml;rgen Ott, Jonathan Henshaw (on the Vienna colloquium list, not cited here).  Not coauthors with Adam (so not listed as collaborators, although their work is shown): Menon, Grudi&cacute;, Murray, Townsley, Bik, Pokhrel.
+    Funding line copied from colloquium_nov2025_vienna.html.
+  </aside>
 </section>
 
 <section id=1-handful-of-extreme-clouds>
@@ -1528,18 +1594,20 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 <section id=2-iaus412-gallery class=hz-gal>
   <!-- (2026-11-28) opener, sets the context; full-bleed 4-step build; leads straight into 3.  Was backup 0.9.6 (old numbering).  Figure: hfs_2026_scripts/make_iaus412_gallery.py -->
   <div class=bleed>
-    <div><img src="assets/hfs_builds/iaus412_gallery_1_authors_wide21.png"></div>
-    <div class=fragment data-fragment-index=1><img src="assets/hfs_builds/iaus412_gallery_2_regions_wide21.png"></div>
-    <div class=fragment data-fragment-index=2><img src="assets/hfs_builds/iaus412_gallery_3_common_wide21.png"></div>
-    <div class=fragment data-fragment-index=3><img src="assets/hfs_builds/iaus412_gallery_4_w49res_wide21.png"></div>
+    <div><img src="assets/hfs_builds/iaus412_gallery_1_authors_wide21i.png"></div>
+    <div class=fragment data-fragment-index=1><img src="assets/hfs_builds/iaus412_gallery_2_regions_wide21i.png"></div>
+    <div class="fragment hz-scom" data-fragment-index=2><img src="assets/hfs_builds/iaus412_gallery_3_common_wide21i.png"></div>
+    <div class="fragment hz-sw49" data-fragment-index=3><img src="assets/hfs_builds/iaus412_gallery_4_w49res_wide21i.png"></div>
   </div>
   <!-- (2026-11-28) hand-off to 3 (CSS .hz-gal): (4) highlight W51 + Sgr B2; (5) Sgr B2 vs. NGC 4945 pops up (ascona2022_feedback #/13, its red box tied to the gallery's Sgr B2 panel), panels stay in place; (6) both fly to their places on 3, whose single-dish frame fades in under them -->
   <div class=hz-layer>
     <div class=hz-dim></div>
     <img class=hz-col src="assets/hfs_ridges/ridge_column_W51_SgrB2_wb_column.png">
-    <div class="hz-p hz-w51"><img src="assets/hfs_builds/iaus412_gallery_4_w49res_wide21.png"></div>
-    <div class="hz-p hz-sgrb2"><img src="assets/hfs_builds/iaus412_gallery_4_w49res_wide21.png"></div>
-    <div class=hz-key>Herschel 250&nbsp;&micro;m, every field 10&nbsp;&times;&nbsp;10&nbsp;pc, north up.&ensp;Distance increases <b>upward</b>.</div>
+    <div class="hz-p hz-w51"><img src="assets/hfs_builds/iaus412_gallery_4_w49res_wide21i.png"></div>
+    <div class="hz-p hz-sgrb2"><img src="assets/hfs_builds/iaus412_gallery_4_w49res_wide21i.png"></div>
+    <!-- (2026-11-30) was Adam's TODO: 'add here: "Native resolution, minmax", "native resolution, same stretch", "convolved to 11 kpc, same stretch"'.
+         The bold part follows the image builds (CSS .hzk*: .hz-scom = step 3, .hz-sw49 = step 4 on). -->
+    <div class=hz-key>Herschel 250&nbsp;&micro;m &middot; 10&nbsp;&times;&nbsp;10&nbsp;pc boxes &middot; <span class="hzk hzk1">native resolution, each panel min&ndash;max</span><span class="hzk hzk2">native resolution, same stretch</span><span class="hzk hzk3">convolved to the resolution at 11&nbsp;kpc (1&nbsp;pc), same stretch</span></div>
     <i class="fragment custom hz-hi" data-fragment-index=4></i>
     <div class="fragment fade-in-then-out hz-sb" data-fragment-index=5><img src="colloquium_assets/emig_cont_n4945.png"></div>
     <div class="fragment fade-in-then-out hz-sbr" data-fragment-index=5><svg width=1536 height=768 viewBox="0 0 1536 768" fill=none stroke="#e50014"><rect x=896.82 y=561.2 width=26.3 height=26.3 stroke-width=2.5 /><line x1=896.82 y1=561.2 x2=846.29 y2=205.05 stroke-width=2.5 /><line x1=923.12 y1=561.2 x2=1051.34 y2=205.05 stroke-width=2.5 /><rect x=844.79 y=-1.5 width=208.05 height=208.05 stroke-width=3 /></svg></div>
@@ -1547,7 +1615,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     <i class="fragment custom hz-zoom" data-fragment-index=6></i>
   </div>
   <aside class=notes>
-      (2026-11-30) 2:1 version (PR #1 layout, plus Mon R2): the gallery is 7 x 3 with distance increasing UPWARD, so the extreme regions are in the top row, above the audience's heads: top row G148.24+0.41, Sh 2-284, W51, W43-MM1, Sgr B2, IRAS 19520, W49A; middle row NGC 2316 ... G318.049; bottom row Taurus, Musca, Orion A, Serpens South, IC 5146, Cep A, Mon R2.  Images: hfs_2026_scripts/make_iaus412_gallery.py CACHE OUT MODE wide (*_wide21.png; same panels as the 4:3 grid, 5 pc bar in the Taurus panel, bottom left).  Mon R2 (Adam: "add Mon R2 to the opening grid slide") is not an IAUS 412 region, so it has no speaker label; its panel is the Pokhrel+ 2020 SPIRE 250 um map (860 +- 31 pc), whose zero point sits ~23 MJy/sr above the HiPS used for the other panels [check].
+      (2026-11-30) 2:1 version (PR #1 layout, plus Mon R2): the gallery is 7 x 3 with distance increasing UPWARD, so the extreme regions are in the top row, above the audience's heads: top row G148.24+0.41, Sh 2-284, W51, W43-MM1, Sgr B2, IRAS 19520, W49A; middle row NGC 2316 ... G318.049; bottom row Taurus, Musca, Orion A, Serpens South, IC 5146, Cep A, Mon R2.  Images: hfs_2026_scripts/make_iaus412_gallery.py CACHE OUT MODE wide (*_wide21i.png, with the ATLASGAL infill of the saturated cores; *_wide21.png are the max-filled versions; same panels as the 4:3 grid, 5 pc bar in the Taurus panel, bottom left).  Mon R2 (Adam: "add Mon R2 to the opening grid slide") is not an IAUS 412 region, so it has no speaker label; its panel is the Pokhrel+ 2020 SPIRE 250 um map (860 +- 31 pc), whose zero point sits ~23 MJy/sr above the HiPS used for the other panels [check].
 
       <!-- DONE (2026-11-29), was "TODO: make this animation-in-the-notes work".  How: reveal treats these li.fragment as fragments of the slide
            (indices shared with the gallery steps, so no extra clicks) and toggles .visible on them; the speaker view receives this
@@ -1565,7 +1633,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Build (region names and distances on every step): (1) each panel stretched on its own, plus the IAUS 412 speakers on each region.  (2) Same, speakers off.  (3) One common log intensity scale, 10 to 3e5 MJy/sr: about 1e4 MJy/sr at 250 um is N(H2) ~ 1e23 at 20 K [check].  (4) Common scale, every panel smoothed to W49A's physical resolution (18.1 arcsec at 11.1 kpc = 0.97 pc).  (5) W51 and Sgr B2 highlighted.  (6) Sgr B2 vs. a starburst: both panels stay in place and the NGC 4945 figure from ascona2022_feedback (slide 13, 'Sgr B2 is a template for clusters in starbursts') pops up over the dimmed gallery, without its own Sgr B2 copy: its red box points at the gallery's Sgr B2 panel; it goes away on the next step.  (7) Animated zoom into slide 3: the two panels fly to where the same sky sits on the next slide and grow x1.17 (the gallery is 18.9 px/pc, slide 3 is 22.0 px/pc), so each 10 pc gallery field becomes the central 10 pc of an 18 pc panel; slide 3's single-dish frame fades in under them (slide 3 itself opens one step on, with the dashed boxes).  W51 lands centred; the Sgr B2 gallery field is centred 0.96 pc north of the slide 3 panel centre.
     Step 6: Sgr B2 is the most massive in our Galaxy, average or wimpy in starbursts.  The figure: Spitzer IRAC 8 um of NGC 4945 -> ALMA 93 GHz free-free at 2.2 pc (0.12 arcsec).  The red box on the 93 GHz panel is 10 pc on a side, the same field as the gallery's Sgr B2 panel, centered on the compact source at the SW end of the chain (the source the Ascona figure tied to Sgr B2); geometry from hfs_2026_scripts/ngc4945_box_geometry.py.  Emig+ 2020 (2020ApJ...903...50E): 27 bright compact 93 GHz sources, FWHM 1.4-4.0 pc, candidate super star clusters, log M*/Msun = 4.7-6.1 for a 5 Myr age, gas masses ~10x below the stellar masses.  Sgr B2 N or M would be one ordinary source in that list [check against the Sgr B2 N, M stellar masses].  (The galaxy is NGC 4945, not NGC 253; NGC 253's protoclusters are Leroy+ 2018.)
     The point: on 10 pc scales the nearby filaments (0.1 pc wide) are faint threads; at 1 pc resolution they vanish, while W43, W51, Sgr B2 and W49A are bright at any resolution.  Then slide 3: the two extreme ones side by side.
-    Caveats: inner-Galaxy fields sit on a line-of-sight floor of ~1-2e3 MJy/sr (the CMZ ~1.3e4), so step 3 overstates their contrast with the nearby clouds; saturated SPIRE cores (W51, W49A, W33 Main, G328) are filled with the panel maximum, so their peaks are lower limits; Musca and Taurus are only partly covered at this field size.
+    Caveats: inner-Galaxy fields sit on a line-of-sight floor of ~1-2e3 MJy/sr (the CMZ ~1.3e4), so step 3 overstates their contrast with the nearby clouds; saturated SPIRE cores (W51, W49A, W33 Main, G328) are infilled (2026-11-30) with ATLASGAL 870 um x the 250/870 ratio measured on the hole's rim (W51 ~3700, W49A ~3200 MJy/sr per Jy/beam) and interpolated smoothly inward: a rough extrapolation that shows where the core structure is, not a measurement; the cores are warmer than their rims, so the real 250/870 ratio is higher and the filled peaks (W51 1.9e5, W49A 1.5e5 MJy/sr) are probably underestimates [check]; Musca and Taurus are only partly covered at this field size.
     Panels (row by row), with the IAUS 412 talks: Taurus B211/B213 (Khanna; T51); Musca (Khanna; T51); Orion A ISF (Mallick; Puravankara; T20, T47); Serpens South (Moharana; Caza; Karam; T6, T7, T38); IC 5146 Streamer (Kauffmann; T32); Cepheus A (Panigrahy; Chakali; T29, T49); NGC 2316 (Sharma; T39); DR21 ridge (Li; Chenatil; Kauffmann; T22, T32, T36); Rosette (Kauffmann; T32); W33 (Böhm; Dewangan; Chenatil; T25, T35, T36); S309 / Bochum 6 (Aardra S; T46); G328.307+0.423 (Maity; T10); G318.049+0.086 (Gupta; T3); G148.24+0.41 hub (Rawat; T37); Sh 2-284 (NW rim) (Kaur; T34); W51 (this talk; T58); W43-MM1 (Motte; T19); Sgr B2 (this talk; T58); IRAS 19520+2759 (Pandey; T26); W49A (Kauffmann; T32).
     Panel: talk abstract number(s), distance source.
     Taurus B211/B213 and Musca: T51, 140 pc.  Orion A ISF: T20, T47, 400 pc (Kounkel+ 2017).  Serpens South: T6, T7, T38, 436 pc (Ortiz-Leon+ 2017; W40 is the bright source to the east).  IC 5146 Streamer: T32, 600 pc [check: Gaia-based values run 600-800 pc].  Cepheus A: T29, T49, 700 pc (Moscadelli+ 2009).  NGC 2316: T39, 1.3 kpc.  DR21 ridge: T22, T32, T36, 1.4 kpc (Rygl+ 2012).  Rosette: T32, 1.6 kpc (HOBYS value) [check: Gaia gives ~1.4].  W33: T25, T35, T36, 2.4 kpc (Immer+ 2013).  S309 / Bochum 6: T46, 2.5 kpc [check].  G328.307+0.423: T10, 2.65 kpc (ATOMS).  G318.049+0.086: T3, 3.16 kpc (ATOMS).  G148.24+0.41 hub: T37, 3.4 kpc (Rawat+ 2024); centred on the 250 um hub peak, not the cloud centre [check: the booklet title writes G148.14+00.41].  Sh 2-284: T34, 3.8 kpc; centred on the NW rim clump, not the HII cavity [check centre].  W51: this talk, 5.4 kpc (Sato+ 2010).  W43-MM1: T19, 5.5 kpc (Zhang+ 2014).  Sgr B2: this talk, 8.2 kpc (GRAVITY 2019).  IRAS 19520+2759: T26, 9 kpc (Pandey+ 2025).  W49A: T32, 11.1 kpc (Zhang+ 2013).
@@ -1578,7 +1646,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 <!-- copied from (new) -->
 <section id=3-ridge-column-matchedscale class="figslide hz-ridge">
   <!-- (2026-11-28) white background, DR21 box removed, color-coded contour key; build: single-dish N(H2) -> ALMA fields marked -> ALMA 3 mm.  Old black version: assets/hfs_ridges/ridge_column_W51_SgrB2_matchedscale.png -->
-  <!-- TODO: make the figures bigger - there is a lot of wasted whitespace.  We don't need the title space at all -->
+  <!-- DONE (2026-11-30): frame x1.25 at the top of the slide, text squeezed into a 262 px right column (CSS .figslide.hz-ridge .figstack).  Was: TODO: make the figures bigger - there is a lot of wasted whitespace.  We don't need the title space at all -->
   <div class=figstack>
     <div><img src="assets/hfs_ridges/ridge_column_W51_SgrB2_wb_column.png"></div>
     <div class=hz-cbox><img src="assets/hfs_ridges/ridge_column_W51_SgrB2_wb_columnbox.png"></div>
@@ -1592,16 +1660,30 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <div class="fragment ostar" data-fragment-index=1 style="top:290px;"><div class=oreg>Sgr&nbsp;B2, 6&nbsp;&times;&nbsp;6&nbsp;pc</div>&asymp;50 O stars formed + tens more forming <div class=osub>&gt;20&nbsp;M<sub>&#9737;</sub>: 57 HII regions, 137 mm cores, $L_{IR}=3\times10^7$ (Ginsburg+&nbsp;2018; Meng+&nbsp;2022; Budaiev+&nbsp;2024)</div></div>
 
   <!-- (2026-11-29) builds 3-5 (Adam's TODO in the notes): JWST from Taehwa Yoo's UNPUBLISHED paper II draft; local-only images (dropbox_only/), do not share.
-       (3) his Fig 15, (4) Fig 16-style cutouts on the stars with the largest free-free deficit, (5) back to the ALMA view.  hfs_2026_scripts/local_only/make_yoo_massive_cutouts.py -->
-  <div class="fragment fade-in-then-out yoocard" data-fragment-index=2>
-    <img src="dropbox_only/hfs_extreme_assets/yoo_inprep_fig15a_cmd.png" style="height:410px"><img src="dropbox_only/hfs_extreme_assets/yoo_inprep_fig15b_qlyc.png" style="height:410px">
-    <div class=yoocap>JWST NIRCam, W51 (Yoo+ in prep.): stars with no IR excess that have ALMA / VLA counterparts.<br>(a) dereddened onto the 1 Myr isochrone; (b) Q<sub>LyC</sub> expected from the isochrone (curve) vs. measured from the free-free (points)</div>
+       (3) his Fig 15, (4) Fig 16-style cutouts on the stars with the largest free-free deficit, (5) back to the ALMA view.  hfs_2026_scripts/local_only/make_yoo_massive_cutouts.py
+       (2026-11-30) new build 3: Taehwa's CMD slide (O / B star bands) with the O-star count; the builds above are now 4-6.
+       Adam: "here's Taehwa's CMD slide.  Let's mask out the excess text but use this to show roughly how many O-stars there are in W51."
+       Image: hfs_2026_scripts/local_only/make_yoo_cmd_count.py (local only; unpublished) -->
+  <div class="fragment fade-in-then-out yoocard" data-fragment-index=2 style="height:748px">
+    <img src="dropbox_only/hfs_extreme_assets/yoo_inprep_cmd_v5_masked.png" style="height:690px">
+    <div class=yoon>
+      <div class=yoon-o>&asymp;&thinsp;60&ndash;70 O&nbsp;stars</div>
+      <div class=yoon-s>earlier than O9.5&nbsp;V (&ge;&thinsp;15.6&nbsp;M<sub>&#9737;</sub>),<br>no IR excess</div>
+      <div class=yoon-b>+ &asymp;&thinsp;110&ndash;130 B&nbsp;stars</div>
+      <div class=yoon-s>10&ndash;15.6&nbsp;M<sub>&#9737;</sub></div>
+      <div class=yoon-s style="margin-top:18px"><svg class=yoon-d width=14 height=14 viewBox="0 0 10 10"><path d="M5 0.4 L9.6 5 L5 9.6 L0.4 5Z" fill="#1e90ff" stroke="#123" stroke-width=0.7 /></svg> forced photometry in &ge;&thinsp;1 band:<br>8 of the O, 20 of the B stars</div>
+    </div>
+    <div class=yoocap>JWST NIRCam, W51-E + W51-IRS2 field (Yoo+ in prep.): stars without IR excess.  Each band holds the stars that deredden (along the arrow) onto that stretch of the 1&nbsp;Myr isochrone.</div>
   </div>
   <div class="fragment fade-in-then-out yoocard" data-fragment-index=3>
-    <img src="dropbox_only/hfs_extreme_assets/yoo_inprep_fig15b_qlyc.png" style="height:430px"><img src="dropbox_only/hfs_extreme_assets/yoo_inprep_lowq_cutouts.png" style="height:430px">
+    <img src="dropbox_only/hfs_extreme_assets/yoo_inprep_fig15a_cmd.png" style="height:500px"><img src="dropbox_only/hfs_extreme_assets/yoo_inprep_fig15b_qlyc.png" style="height:500px">
+    <div class=yoocap>JWST NIRCam, W51 (Yoo+ in prep.): stars with no IR excess that have ALMA / VLA counterparts.<br>(a) dereddened onto the 1 Myr isochrone; (b) Q<sub>LyC</sub> expected from the isochrone (curve) vs. measured from the free-free (points)</div>
+  </div>
+  <div class="fragment fade-in-then-out yoocard" data-fragment-index=4>
+    <img src="dropbox_only/hfs_extreme_assets/yoo_inprep_fig15b_qlyc.png" style="height:530px"><img src="dropbox_only/hfs_extreme_assets/yoo_inprep_lowq_cutouts.png" style="height:530px">
     <div class=yoocap>NIRCam F480M / F335M / F210M, 3&Prime; fields (Yoo+ in prep. style); contours: ALMA 3 mm (cyan), VLA 2 cm (yellow), compact emission only (1&Prime; high-pass), 3, 6, 12&sigma;</div>
   </div>
-  <i class="fragment custom yoo-back" data-fragment-index=4></i>
+  <i class="fragment custom yoo-back" data-fragment-index=5></i>
   <aside class=notes>Figure source (was the on-slide footnote): hfs_2026_scripts/make_ridge_column.py (W51: ATLASGAL, T=30 K; Sgr B2: SCUBA col. map; same pc and color scale | ALMA 3 mm, both at 0.02 pc).  The panel labels no longer give the beam: both ALMA panels are at the same 0.021 pc resolution (W51 smoothed from 0.28 to 0.80 arcsec).  Both ALMA panels carry a 1 pc scale bar.
     Build.  (Before this slide, the end of the gallery zoom) Single-dish N(H2) at matched physical scale, 18 x 18 pc each: W51 from ATLASGAL 870 um (optically thin, T = 30 K); Sgr B2 from the SCUBA 450/850 um column map with Herschel dust temperatures.  Contours 1e23 (cyan), 3e23 (light blue), 1e24 (white), also marked on the color bar.  W51 has one compact peak above 1e24; Sgr B2 has ~11 pc^2 above it.
     (1, on entry) Dashed boxes: the 6 x 6 pc fields of the next step, with the next step's ALMA panels already shown in them at 1/3 size.  (2) Animated zoom: the two ALMA panels grow x3 to full size, then the axes and color bar change over.
@@ -1613,15 +1695,19 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     W51: Ginsburg+ 2016 (2016A&amp;A...595A..27G, 'The FIR-deduced stellar mass'): L_IR = (2.0 +- 0.5)e7 Lsun within 2 pc (W51 Main + IRS2; a lower limit: saturated Hi-GAL pixels, no mid-IR) -&gt; M_cl = (6.7 +- 2.3)e3 Msun -&gt; N_O = 19 +- 6 (Kroupa IMF, Vacca+ 1996), a lower limit.  6 are spectroscopically confirmed (Figueredo+ 2008: 4; Barbosa+ 2008: 2).  Final mass &gt;= 7e3 + 5e4 Msun x SFE (&gt;= 10%) = 1.2e4 Msun: 'the ~20 O-stars presently formed, plus at least that many expected to form.'
     W51 compact HII regions (2026-11-29), Ginsburg+ 2016 VLA (2016A&amp;A...595A..27G), table 'Source Positions' (0.3-0.5 arcsec; class from the radio SEDs): 10 HCHII (d2, e2, e3, e4, e5, e8n, e8s, e9, e10, e11) + 5 UCHII (d3, e1, e6, e7, e15) = 15, all inside this 6 x 6 pc panel (checked against the panel centre, 19:23:42.0 +14:30:50).  Also 5 candidate colliding-wind binaries (d4e, d4w, d5, d6, d7) and 2 'cCWB/HII' (e13, e14); if real, these are massive binaries too.  The paper: Mehringer 1994's UC/HC regions 'all appear to be B0 or earlier stars based on their radio-derived ionizing photon luminosity', and the ~10-20 O stars not seen in the NIR 'may be the hypercompact HII regions we have detected', though HCHII regions alone cannot supply the total luminosity.  None of the 6 NIR-confirmed O stars (all in the IRS2 HII region) coincide with a compact HII region, so the direct count is 15 + 6 = 21, consistent with N_O = 19 +- 6 from L_IR.  Caveats: B0 V is below the 20 Msun cut, and some HCHII hosts are still accreting, so 21 is not a clean count of &gt;20 Msun stars [check]; the 'HCHII' class rests on rising SEDs (candidates, not resolved shells).  Compare Sgr B2: 57 HII regions in the same 6 x 6 pc (Ginsburg+ 2018).
     <!-- (2026-11-29) part 1 done: the HCHII/UCHII counts are the 'W51 compact HII regions' line below and are on the slide (osub).
-    (2026-11-29) Fig 15 and the Fig 16-style cutouts done as builds 3-4 (local-only images; notes paragraph 'JWST builds' below).  Still open: ask Taehwa for a better CMD for the total number of massive stars.  Original TODO:
+    (2026-11-29) Fig 15 and the Fig 16-style cutouts done as builds 3-4 (local-only images; notes paragraph 'JWST builds' below).  Still open: ask Taehwa for a better CMD for the total number of massive stars.  (2026-11-30) done: his CMD slide is build 3 (paragraph 'JWST O-star count' below).  Original TODO:
     TODO: back this up with the counts of HCHII/UCHII regions from my 2016 VLA paper.  Also, bring in new JWST data from Taehwa, use his Fig 15 and overlay the JWST data in a build.  I want to ask Taehwa for a better version of the CMD for showing the total number of massive stars.  Also want to see a set of cutouts like Fig 16 for those massives stars, especially the ones with orders-of-magnitude low measured Qlyc -->
     Sgr B2: Ginsburg+ 2018 catalog (2018ApJ...853..171G; SgrB2_ALMA_3mm_Mosaic/tables/continuum_photometry_forpub.csv): 194 of its 297 sources lie in the panel, including all 57 HII regions and 137 mm cores.  Formed: G18 assumed every HII region holds a &gt;20 Msun star (57, an upper bound); the free-free Lyman rates of Meng+ 2022 (2022A&amp;A...666A..31M; lower limits) put 14-20 of their 51 UCHII regions in the panel at O9-O9.5 V or earlier (log Q &gt;= 47.9 / 47.56), so 20-55.  Forming: G18 treat the cores as YSOs that will exceed ~8 Msun; for a Kroupa IMF to 120 Msun, 28% of stars &gt;8 Msun are &gt;20 Msun, so ~40; Budaiev+ 2024 (2024ApJ...961....4B) infer 2800 + 6900 Msun forming in N + M alone, ~30 at the W51 normalization (19 O stars per 6700 Msun).  [check]
     Comparison: W51 ~40, Sgr B2 ~50-95 in the same 6 x 6 pc.
-    JWST builds (3)-(5), added 2026-11-29 from Taehwa Yoo's UNPUBLISHED JWST paper II draft (/Users/adam/work/w51/Yoo2026JWST2/) [unpublished: check with Taehwa before showing or sharing].
-    (3) His Fig 15.  Lower-branch NIRCam stars (no 4.8 um excess, i.e. bare photospheres) that have ALMA or VLA counterparts, dereddened (CT06 law) onto the 1 Myr PARSEC isochrone: 90 and 87 Msun for the two on VLA e20 and e22 (0.04 pc apart, the e20-e22 group); 10.9, 12.9 and 18.3 Msun for three with ALMA counterparts; 3.5 / 4.3 / 7.8 (degenerate) for W51IRS2-59.  (b) Q_LyC from the isochrone vs. Q from ALMA 3 mm / VLA 2 cm, all flux taken as optically thin free-free (so a lower limit).  The draft also finds 7 spectroscopic O stars in the lower branch (cross-match to Figueredo+ 2008, Bik+ 2019, Barbosa+ 2022); 2047 lower-branch, 1232 upper-branch (IR excess) and 658 very red W51 sources.  Still to do: ask Taehwa for a better CMD for counting the massive stars.
-    (4) Fig 16-style 3 arcsec cutouts on the four with the largest deficit, read off Fig 15b by eye [check with Taehwa]: e20 + e22 (~90 Msun each; Q_ff / Q_iso ~1e-5, ~1e45 vs ~6e49 s^-1), W51IRS2-64 (18 Msun; ~1e-3), W51IRS2-30 (13 Msun, tentative; ~1e-2), W51IRS2-29 (11 Msun; ~1e-1 from 3 mm, but its 2 cm Q matches the isochrone).  W51IRS2-59 left out (its Q_ff is above the curve).  Names are Yoo+ 2025 PPO catalog ids (2025ApJ...994..233Y, Zenodo 16235156; W51E-76 is 0.05 arcsec from e20).  The ticks are on the ALMA / VLA positions; NIRCam stars sit on them.  Contours are 1 arcsec high-passed, so they show compact emission only.
+    (3) JWST O-star count (2026-11-30, from Taehwa Yoo's CMD slide, sent by Adam) [unpublished: check with Taehwa before showing or sharing].  Panel (b) of his slide, the v5 catalog with forced photometry, with the file names, counts and 'CT06' masked.  Lower-branch NIRCam stars (no IR excess) with isochrone mass &gt; 10 Msun in F162M vs F162M - F210M; each band holds the stars that deredden along the CT06 vector onto the 1 Myr PARSEC isochrone: purple = earlier than O9.5 V (log L &gt;= 4.68, M &gt;= 15.55 Msun, Martins+ 2005), green = 10 Msun to O9.5 V.  His counts: O 67 = 59 catalog + 8 with forced photometry in at least one band; B (&gt;= 10 Msun) 127 = 107 + 20.  His older catalog (panel a) gives the same 67 O stars (59 + 8) and 108 B (95 + 13).  On the slide: ~60-70 O, ~110-130 B.
+    Field: the whole NIRCam mosaic over W51-E and W51-IRS2, larger than the 6 x 6 pc panel the right-hand numbers refer to.  The draft gives 4.65 x 6.47 arcmin and '38 pc^2'; at 5.4 kpc that box is 7.3 x 10.2 pc = 74 pc^2 [check with Taehwa].
+    Against the right-hand W51 number: the cut here is O9.5 V (15.6 Msun), the right-hand numbers use &gt; 20 Msun.  For a Salpeter / Kroupa slope to 120 Msun, ~70% of stars above 15.6 Msun are above 20 Msun, so 67 -&gt; ~45 at &gt; 20 Msun, vs ~20 formed from L_IR (Ginsburg+ 2016; 2 pc, a lower limit) [check].
+    Caveats: isochrone masses assume 1 Myr and single stars (an unresolved binary sits too high); the band a star falls in depends on the extinction law; reddened background giants could land in the bands unless removed (the draft separates background sources with the gas density map) [check whether that cut is applied here].
+    JWST builds (4)-(6) (were (3)-(5)), added 2026-11-29 from Taehwa Yoo's UNPUBLISHED JWST paper II draft (/Users/adam/work/w51/Yoo2026JWST2/) [unpublished: check with Taehwa before showing or sharing].
+    (4) His Fig 15.  Lower-branch NIRCam stars (no 4.8 um excess, i.e. bare photospheres) that have ALMA or VLA counterparts, dereddened (CT06 law) onto the 1 Myr PARSEC isochrone: 90 and 87 Msun for the two on VLA e20 and e22 (0.04 pc apart, the e20-e22 group); 10.9, 12.9 and 18.3 Msun for three with ALMA counterparts; 3.5 / 4.3 / 7.8 (degenerate) for W51IRS2-59.  (b) Q_LyC from the isochrone vs. Q from ALMA 3 mm / VLA 2 cm, all flux taken as optically thin free-free (so a lower limit).  The draft also finds 7 spectroscopic O stars in the lower branch (cross-match to Figueredo+ 2008, Bik+ 2019, Barbosa+ 2022); 2047 lower-branch, 1232 upper-branch (IR excess) and 658 very red W51 sources.  (2026-11-30) The better CMD for counting the massive stars is now build (3).
+    (5) Fig 16-style 3 arcsec cutouts on the four with the largest deficit, read off Fig 15b by eye [check with Taehwa]: e20 + e22 (~90 Msun each; Q_ff / Q_iso ~1e-5, ~1e45 vs ~6e49 s^-1), W51IRS2-64 (18 Msun; ~1e-3), W51IRS2-30 (13 Msun, tentative; ~1e-2), W51IRS2-29 (11 Msun; ~1e-1 from 3 mm, but its 2 cm Q matches the isochrone).  W51IRS2-59 left out (its Q_ff is above the curve).  Names are Yoo+ 2025 PPO catalog ids (2025ApJ...994..233Y, Zenodo 16235156; W51E-76 is 0.05 arcsec from e20).  The ticks are on the ALMA / VLA positions; NIRCam stars sit on them.  Contours are 1 arcsec high-passed, so they show compact emission only.
     What the cutouts show: e20 and e22 are bright, saturated NIRCam stars with at most weak compact 2 cm / 3 mm emission, but they sit on extended free-free (unfiltered 2 cm ~0.5 mJy/beam across the field, ~0.7 at e20); IRS2-30 and IRS2-29 sit inside the IRS2 HII region (~2.5 and ~0.7 mJy/beam).  So the point-source Q_ff misses most of the free-free, and these stars are more likely driving larger, diffuse HII regions than lacking them; the draft says the same for e20 / e22, after Ginsburg+ 2016 [check].  For the O-star count: the compact-HII-region count (15) misses O stars like these.
-    (5) Back to the ALMA view, so the step to slide 4 is unchanged.  Drop (5) if the cutouts should hand straight to slide 4.
+    (6) Back to the ALMA view, so the step to slide 4 is unchanged.  Drop (6) if the cutouts should hand straight to slide 4.
     Figure: hfs_2026_scripts/local_only/make_yoo_massive_cutouts.py (local only).</aside>
 </section>
 <!-- (2026-11-28) the filamentary systems over the slide 3 ALMA frame, spatially matched.  Frames: hfs_2026_scripts/make_ridge_column.py hfs1|hfs2; registration in hfs_2026_scripts/ridge_hfs_overlays.py -->

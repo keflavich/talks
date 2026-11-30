@@ -2,7 +2,9 @@
 
 Public data: ObsIDs 2524 (53 ks, 2002-06-17) and 3711 (19 ks, 2002-06-18), the same ACIS-I pointing on W51A, plus 3840
 (12 ks, 2002-12-08, a W51C pointing; IRS2E is far off-axis there).  Uses the archive evt2 files as they are (no reprocessing,
-no ARF / RMF), so this is a first look only.  The spectral fit (specextract + sherpa) is a separate step.
+no ARF / RMF), so this is a first look only.  The spectral fit is irs2e_chandra_spectrum.py.
+(2026-11-30 fix: the first version passed the 1-based event x, y to astropy as 0-based pixels, which put the 0.8" circle
+0.69" SE of the source; its counts were too low.  Checked: the events in CIAO's 0.8" circle now centroid 0.05" from MOXC.)
 
 For each ObsID: events within R_SRC of IRS2E (MOXC p1_367, Townsley+ 2014, = Tang+ 2022 CA1 to 0.13"), a background annulus,
 the off-axis angle, net counts in 0.5-8 keV and in 5.5-7.5 keV, the median energy, and the event energies in the Fe K band
@@ -31,7 +33,8 @@ def load(f):
     w.wcs.crval = [hd[f'TCRVL{ix["x"]}'], hd[f'TCRVL{ix["y"]}']]
     w.wcs.crpix = [hd[f'TCRPX{ix["x"]}'], hd[f'TCRPX{ix["y"]}']]
     w.wcs.cdelt = [hd[f'TCDLT{ix["x"]}'], hd[f'TCDLT{ix["y"]}']]
-    c = w.pixel_to_world(e['x'], e['y'])
+    ra, de = w.wcs_pix2world(e['x'], e['y'], 1)          # event x, y are FITS (1-based) sky pixels
+    c = SkyCoord(ra, de, unit='deg')
     pnt = SkyCoord(hd['RA_PNT'], hd['DEC_PNT'], unit='deg')
     return e, c, hd, pnt
 

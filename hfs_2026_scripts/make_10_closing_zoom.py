@@ -12,6 +12,9 @@ slide-10 pose to slide 12's framing: a spiral similarity about its fixed point, 
 the same eased parameter.  Panel and mosaic copy get the same camera, so the mosaic appears around the panel as one image.
 Writes hfs_2026_scripts/local_only/closing_zoom_keyframes.css (to paste into the deck) and a registration check PNG in the
 scratch directory given as argv[1] (default: none).
+(2026-11-30) 2:1 deck (1536 x 768, PR #1's layout): slide 10's panels now sit in a .w2 figure column, the Sgr B2 M panel at
+(492, 59.344) (measured in the browser), and slide 12's map layers are x1.4 and shifted (+107, -178): mosaic 1058.05 x 465.85
+at (238.12, 149.16).  The 1024-px numbers were P_XY (519, 59.344), M_LT (93.654, 233.683), M_WH (755.75, 332.75).
 """
 import warnings; warnings.filterwarnings('ignore')
 import os, sys
@@ -23,8 +26,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 PANEL = os.path.join(ROOT, 'assets/hfs_builds/sgrb2m_2pc_miri.jpg')
 MOS = os.path.join(ROOT, 'assets/sgrb2/SGR-B2_MIRI_Mosaic.png')
-P_XY, P_WH = (519.0, 59.344), (460.0, 419.0)              # slide 10 right-hand .stack (measured in the deck)
-M_LT, M_WH, M_ROT = (93.654, 233.683), (755.75, 332.75), -3.333   # slide 12 <img> (copied from the deck)
+P_XY, P_WH = (492.0, 59.344), (460.0, 419.0)              # slide 10 right-hand .stack (measured in the deck, 2:1 layout)
+M_LT, M_WH, M_ROT = (238.12, 149.16), (1058.05, 465.85), -3.333   # slide 12 <img> (copied from the deck, 2:1 layout)
 DUR, MOVE_END, NK = 3.2, 0.78, 40                           # s; motion ends at this fraction, then the panel fades
 
 

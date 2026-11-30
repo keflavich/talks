@@ -7,6 +7,16 @@ Stretch: builds 1-2 asinh per panel (each panel normalised to its own 1st-99.9th
 log scale.  Canvas 1792 x 1344 (4:3) so it fills a 1024 x 768 slide.
 Saturated cores (NaN holes whose rim is brighter than the panel's 95th percentile: W51, W49A, W33 Main, G328)
 are filled with the panel maximum and smoothed at the edge; other NaNs are missing coverage and are left gray.
+(2026-11-30) Adam: "2-iaus412-gallery has crappy contrast in the center of W51 and W49 ... infill the saturated region
+using, e.g., the ATLASGAL or SCUBA data - just some rough scaling to extrapolate inward so the structure isn't lost."
+For the panels in INFILL (W51, W49A, W33, G328; all inside ATLASGAL) the holes are now filled with ATLASGAL 870 um
+(CDS/P/ATLASGAL HiPS, same hips2fits grid; 19.2" beam vs SPIRE's 18.1", so no smoothing; the HiPS agrees with the
+ATLASGAL 49.5 tile to 0.1% in the median, peak 3% lower) times a 250/870 ratio: log(S250/S870) measured on the
+hole's 2-px rim and solved harmonically (Laplace) inward, so the fill meets the 250 um map continuously; 3-px feather.
+Rim ratios 2500-6300 MJy/sr per Jy/beam.  This is an extrapolation, not a measurement: the cores are warmer than the
+rim, so their real 250/870 ratio is higher and the filled peaks (~0.6-1.9e5 MJy/sr) are underestimates [check].
+The per-panel asinh (builds 1-2) of an infilled panel keeps its old linear-to-log knee (a = 12 x the new / old data
+range), so the filaments look as before and the core uses the headroom above; other panels are unchanged.
 
 Usage:  python make_iaus412_gallery.py CACHE_DIR OUT.png [authors|regions|common|w49res]
   authors - per-panel stretch; region name + distance, and the IAUS 412 speakers on each (build 1)
@@ -74,6 +84,8 @@ TALKS = [
 ]
 
 HIPS = 'ESAVO/P/HERSCHEL/SPIRE-250'
+HIPS_870 = 'CDS/P/ATLASGAL'               # (2026-11-30) ATLASGAL 870 um, Jy/beam; for the saturated-core infill
+INFILL = {'W51', 'W49A', 'W33', 'G328.307+0.423'}   # saturated in the SPIRE HiPS and covered by ATLASGAL
 LOCAL = {'Mon R2': 'POKHREL_MONR2_250'}   # panel -> environment variable with the input map (reprojected, not from the HiPS)
 WIDE_ONLY = {'Mon R2'}                    # the 5 x 4 grid has no free slot
 
@@ -82,13 +94,15 @@ def fname(cache, name):
     return os.path.join(cache, name.replace(' ', '_').replace('/', '-').replace('(', '').replace(')', '') + '.fits')
 
 
-def fetch(cache, name, pos, d):
+def fetch(cache, name, pos, d, hips=HIPS):
     fn = fname(cache, name)
+    if hips != HIPS:
+        fn = fn[:-5] + '_' + hips.split('/')[-1].lower() + '870.fits'
     if os.path.exists(fn):
         return fn
     c = SkyCoord(pos, frame='icrs')
     fov = np.degrees(FOV_PC / (d * 1e3))
-    if name in LOCAL:   # same grid as a hips2fits cut-out (CRPIX = NPIX/2, CDELT = fov/NPIX), bilinear reprojection
+    if name in LOCAL and hips == HIPS:   # same grid as a hips2fits cut-out (CRPIX = NPIX/2, CDELT = fov/NPIX), bilinear reprojection
         from astropy.wcs import WCS
         from reproject import reproject_interp
         src = os.environ.get(LOCAL[name])
@@ -102,7 +116,7 @@ def fetch(cache, name, pos, d):
         os.makedirs(cache, exist_ok=True)
         fits.writeto(fn, im, h)
         return fn
-    q = urllib.parse.urlencode(dict(hips=HIPS, width=NPIX, height=NPIX, fov=fov, projection='TAN', coordsys='icrs',
+    q = urllib.parse.urlencode(dict(hips=hips, width=NPIX, height=NPIX, fov=fov, projection='TAN', coordsys='icrs',
                                     rotation_angle=0, ra=c.ra.deg, dec=c.dec.deg, format='fits'))
     r = urllib.request.Request('https://alasky.cds.unistra.fr/hips-image-services/hips2fits?' + q,
                                headers={'User-Agent': 'Mozilla/5.0 (research script)'})
@@ -134,10 +148,42 @@ def prep(im):
     return im, sat
 
 
-def stretch(im, a=12.0):
-    """Per-panel asinh stretch between the panel's own 1st and 99.9th percentiles (builds 1-2)."""
+def infill(im, s870, edge=2, feather=3, niter=6000):
+    """(2026-11-30) prep(), but the saturated holes are filled with ATLASGAL 870 um x a smoothly varying 250/870 ratio:
+    log10(S250/S870) on the hole's rim (<= `edge` px outside) is extended inward as a harmonic function (Jacobi
+    relaxation, Neumann at the panel edge), then a `feather`-px blend into the 250 um map outside the hole.
+    Returns (image, hole mask, rim ratio 16/50/84 percentiles)."""
+    im = im.astype(float).copy()
+    bad = ~np.isfinite(im)
+    _, sat = prep(im)
+    dist = ndi.distance_transform_edt(~sat)
+    rim = (dist > 0) & (dist <= edge) & np.isfinite(im) & np.isfinite(s870) & (s870 > 0)
+    lr = np.zeros_like(im); lr[rim] = np.log10(im[rim] / s870[rim])
+    w = rim.astype(float)
+    f = ndi.gaussian_filter(lr, 15) / np.maximum(ndi.gaussian_filter(w, 15), 1e-9)   # starting guess
+    f[rim] = lr[rim]
+    k = np.array([[0, .25, 0], [.25, 0, .25], [0, .25, 0]])
+    for _ in range(niter):
+        f = np.where(sat, ndi.convolve(f, k, mode='nearest'), f)
+    with np.errstate(invalid='ignore'):
+        fill = s870 * 10 ** f
+    ok = np.isfinite(fill) & (fill > 0)
+    fill = np.where(ok, fill, np.nanmax(im))          # no 870 um: the old lower-limit fill
+    wgt = np.clip(1 - dist / feather, 0, 1)
+    out = np.where(sat, fill, np.where((wgt > 0) & ~bad, wgt * fill + (1 - wgt) * im, im))
+    out[bad & ~sat] = np.nan
+    return out, sat, 10 ** np.percentile(lr[rim], [16, 50, 84])
+
+
+def stretch(im, a=12.0, knee_of=None):
+    """Per-panel asinh stretch between the panel's own 1st and 99.9th percentiles (builds 1-2).
+    knee_of: the max-filled version of an infilled panel; a is then scaled by the ratio of the data ranges, so the
+    linear-to-log knee stays at the same MJy/sr as in the max-filled stretch (2026-11-30)."""
     v = im[np.isfinite(im)]
     lo, hi = np.percentile(v, [1, 99.9])
+    if knee_of is not None:
+        lo0, hi0 = np.percentile(knee_of[np.isfinite(knee_of)], [1, 99.9])
+        a = a * (hi - lo) / (hi0 - lo0)
     x = np.clip((im - lo) / (hi - lo), 0, 1)
     return np.arcsinh(a * x) / np.arcsinh(a)
 
@@ -200,11 +246,18 @@ def main(cache, out, mode='names', layout='grid'):
     for i, (name, pos, d, pres, nums, dref) in enumerate(T):
         r, c = cells[i]
         ax = fig.add_axes([(X0 + c * (NPIX + gap)) / W, 1 - ((r + 1) * NPIX + r * gap) / H, NPIX / W, NPIX / H])
-        im, sat = prep(fits.getdata(fetch(cache, name, pos, d)))
+        raw = fits.getdata(fetch(cache, name, pos, d))
+        im, sat = prep(raw)
+        old = None
+        if name in INFILL:       # (2026-11-30) ATLASGAL-scaled infill of the saturated core
+            old = im
+            im, sat, rr = infill(raw, fits.getdata(fetch(cache, name, pos, d, hips=HIPS_870)).astype(float))
+            print(f'  {name}: infilled {sat.sum()} px from ATLASGAL; rim 250/870 = {rr[1]:.0f} ({rr[0]:.0f}-{rr[2]:.0f}) '
+                  f'MJy/sr per Jy/beam; peak {np.nanmax(im[sat]):.3g} MJy/sr (was {np.nanmax(old):.3g})')
         if smooth:
             im = smooth_to_common(im, d, pcpx)
         if scale == 'panel':
-            disp = stretch(im)
+            disp = stretch(im, knee_of=old)
         else:
             disp = common(im)        # saturated cores keep their filled (lower-limit) value
         ax.imshow(disp, origin='lower', cmap=cmap, vmin=0, vmax=1, interpolation='lanczos')

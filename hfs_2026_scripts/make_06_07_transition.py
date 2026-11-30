@@ -2,8 +2,9 @@
 
 Adam (TODO before slide 7): "animated transition from previous slide to this slide".
 
-Slide 6 ends zoomed in on Sgr B2 N (its .b2n-stack x1.9: the Budaiev+ 2026 MIRI panel, assets/hfs_builds/
-sgrb2n_miri_sio_budaiev2026.png, plus the SiO 5-4 / maser overlay).  Slide 7 starts on its 2.0 x 1.82 pc Sgr B2 N panel
+Slide 6 ends on Sgr B2 N (its .b2n-stack, unzoomed since 2026-11-30: Adam, "6-outflow-escape-valve/1 should be kept at the same
+zoom level as 6-outflow-escape-valve/0"; it was x1.9 before: the Budaiev+ 2026 MIRI panel, assets/hfs_builds/
+sgrb2n_miri_sio_budaiev2026.png, plus the SiO 5-4 / maser overlay, assets/hfs_builds/sgrb2n_outflow_overlay_x1.png).  Slide 7 starts on its 2.0 x 1.82 pc Sgr B2 N panel
 (assets/hfs_builds/sgrb2n_2pc_*.{jpg,png}, 920 x 837 px, 0.002174 pc/px at 8.2 kpc, north up on 17:47:19.87 -28:22:18.4,
 shown 604 x 550.17 at slide (636, 59.344)).  The entry (CSS .wz-in6 on slide 7, JS adds .wz-from6) plays both in one "world"
 frame, slide 6's stack box (64.7511 CSS px per arcsec, north up, the N core 17:47:19.87 -28:22:18.43 at (686.278, 580.702)):
@@ -25,7 +26,8 @@ ROOT = os.path.abspath(os.path.join(HERE, '..'))
 PXAS = 64.7511                                     # world (slide-6 stack) CSS px per arcsec
 CORE_A = (686.278, 580.702)                        # 17:47:19.87 -28:22:18.43 in the world
 STACK = (1323.07, 1264.85)
-O0, S0 = (-450.92 + 256 - 708.84, -130.94 - 601.69), 1.9    # slide 6 end pose: slide = O0 + S0 * world
+O0, S0 = (-450.92 + 256, -130.94), 1.0             # slide 6 end pose: slide = O0 + S0 * world (unzoomed, 2026-11-30)
+# the former x1.9 end pose: O0, S0 = (-450.92 + 256 - 708.84, -130.94 - 601.69), 1.9
 NX, NY, PCPX, D = 920, 837, 2.0 / 920, 8200.       # slide-7 panel grid (make_05b.py)
 P_XY, P_WH = (636.0, 59.344), (604.0, 550.17)      # slide-7 Sgr B2 N stack (measured in the browser)
 DEC_OFF = -28 - 22 / 60 - 18.4 / 3600 - (-28 - 22 / 60 - 18.43 / 3600)   # panel centre minus the slide-6 core, deg (+0.03")

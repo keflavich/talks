@@ -19,7 +19,10 @@ px/arcsec, north up, the core 17:47:19.87 -28:22:18.43 at stack px (686.278, 580
 3 mm image, whose contours fall on the panel's own white 3 mm contours.  Figure: north up, square pixels; scale and centre
 fit to the catalog masers, red ones (> 90 km/s) on red cross pixels and blue ones (< 40 km/s) on blue ones.
 Outputs (assets/hfs_builds/, untracked):
-  sgrb2n_outflow_zoom_overlay.png  RGBA, stack x OX0-OX1, y OY0-OY1 at R px per CSS px
+  sgrb2n_outflow_overlay_x1.png    RGBA, stack x OX0-OX1, y OY0-OY1 at R px per CSS px; line widths and markers for the
+                                   unzoomed stack (the default since 2026-11-30, Adam: "6-outflow-escape-valve/1 should be kept
+                                   at the same zoom level as 6-outflow-escape-valve/0")
+  sgrb2n_outflow_zoom_overlay.png  the same for the former x1.9 zoom build, with HFS06_ZOOM=1.9 in the environment
   sgrb2n_outflow_maser_cbar.png    the maser velocity color bar
 and, with a scratch directory as argv[1], check images there.
 """
@@ -51,7 +54,7 @@ CORE = SkyCoord('17h47m19.87s -28d22m18.43s')
 CX, CY, PXAS = 686.278, 580.702, 64.7511          # core in stack CSS px; CSS px per arcsec
 STACK = (1323.07, 1264.85)                         # stack box, CSS px
 OX0, OX1, OY0, OY1, R = 440, 1300, 370, 800, 4     # overlay footprint (stack CSS px) and its resolution
-ZOOM = 1.9                                         # the slide's zoom (line widths and marker sizes are set for it)
+ZOOM = float(os.environ.get('HFS06_ZOOM', '1'))    # the slide's zoom (line widths and marker sizes are set for it); was 1.9
 AX = (1, 1028)                                     # the figure's axes frame lines, x and y (figure px)
 VMIN, VMAX, VSYS = -25., 155., 64.                 # maser colors: the Budaiev+ 2025 color bar range; systemic, km/s
 W, H = (OX1 - OX0) * R, (OY1 - OY0) * R
@@ -110,7 +113,7 @@ for a_ in (cy_, mg_):
 print(f'  SiO pixels lifted: cyan {(cy_ > 0.5).sum()}, magenta {(mg_ > 0.5).sum()}')
 jj, ii = np.mgrid[0:H, 0:W].astype(float)
 fx = FX0 + (OX0 + (ii + 0.5) / R - CX) / k; fy = FY0 + (OY0 + (jj + 0.5) / R - CY) / k
-LINE = 1.0                                            # widen the published lines by this many figure px (each side)
+LINE = 1.0 if ZOOM >= 1.9 else 2.0                    # widen the published lines by this many figure px (each side)
 cyan = map_coordinates(maximum_filter(cy_, 2 * int(LINE) + 1), [fy, fx], order=1, cval=0)
 mag = map_coordinates(maximum_filter(mg_, 2 * int(LINE) + 1), [fy, fx], order=1, cval=0)
 lines = np.clip(cyan + mag, 0, 1)
@@ -133,7 +136,8 @@ ax.imshow(ov, interpolation='nearest', extent=(-0.5, W - 0.5, H - 0.5, -0.5))
 order = np.argsort(np.abs(vel[use] - VSYS))           # the most shifted masers on top
 ax.scatter(mx[use][order], my[use][order], c=vel[use][order], cmap=cmap, norm=norm, s=(8 * R / ZOOM) ** 2, marker='o',
            edgecolors='#000', linewidths=1.2 * R / ZOOM * 0.72, zorder=5)
-p = os.path.join(OUT, 'sgrb2n_outflow_zoom_overlay.png')
+F_OV = 'sgrb2n_outflow_zoom_overlay.png' if ZOOM == 1.9 else f'sgrb2n_outflow_overlay_x{ZOOM:g}.png'
+p = os.path.join(OUT, F_OV)
 fig.savefig(p, dpi=100, transparent=True); plt.close(fig)
 print(f'masers: {use.sum()} of {len(t)} on the overlay ({on_axes(FX0 - FS * dE, FY0 - FS * dN).sum()} inside the figure field)')
 print(f'wrote {os.path.relpath(p, ROOT)} {W} x {H} ({os.path.getsize(p) / 1e3:.0f} kB): stack x {OX0}-{OX1}, y {OY0}-{OY1} at {R} px per CSS px')
@@ -150,7 +154,7 @@ if len(sys.argv) > 1:
     b3r = 1.4826 * np.nanmedian(np.abs(b3 - np.nanmedian(b3)))
     km = STACK[0] / 1000
     mi = Image.open(F_MIRI).convert('RGBA').crop((OX0 / km, OY0 / km, OX1 / km, OY1 / km)).resize((W, H), Image.BICUBIC)
-    mi.alpha_composite(Image.open(p.replace('maser_cbar', 'zoom_overlay')))
+    mi.alpha_composite(Image.open(os.path.join(OUT, F_OV)))
     f2 = plt.figure(figsize=(W / 100, H / 100), dpi=100); a2 = f2.add_axes([0, 0, 1, 1]); a2.imshow(np.asarray(mi)); a2.axis('off')
     a2.contour(b3, levels=b3r * np.array([10, 40, 160]), colors='lime', linewidths=1.0)
     a2.add_patch(plt.Rectangle(((bl - OX0) * R, (bt - OY0) * R), (br - bl) * R, (bb - bt) * R, fill=False, ec='w', ls='--', lw=1))

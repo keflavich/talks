@@ -25,6 +25,11 @@ alma also carries a 1 pc scale bar in each panel (2026-11-28).
   hfs2      : hfs1 + Schworer+ 2019 Fig. 1 on Sgr B2 N, spatially matched; registration in ridge_hfs_overlays.py.
              The overlays sit above the N(H2) contours and below the labels.
 
+HFS_NOLAB=1 (2026-12-01) drops the object labels and their leaders (W51-E, W51-IRS2, N, M, S, DS); everything else is the same,
+so the frames still register.  Adam: "on 4-ridge-hfs-overlays/0, fade out the W51-IRS2/W51-E/N/M/S labels - they obscure the
+important image".  Outputs ridge_column_W51_SgrB2_dk_hfs1_nolab.png, ..._hfs2_nolab.png; slide 4's base (..._dk_alma.png) keeps
+its labels, so they fade out with the first build.
+
 Usage: python make_ridge_column.py column|columnbox|alma|hfs1|hfs2 OUT.png
 """
 import os, sys, warnings
@@ -48,6 +53,7 @@ ALMA = mode in ('alma', 'hfs1', 'hfs2')      # the hfs modes are the alma frame 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 mH, mu = 1.6735e-24, 2.8
 BGC = os.environ.get('HFS_BG', 'black')       # figure canvas; see the docstring
+NOLAB = os.environ.get('HFS_NOLAB', '0') == '1'   # (2026-12-01) no object labels; see the docstring
 assert BGC in ('black', 'white'), BGC
 INK, INK2 = ('#222222', '#555555') if BGC == 'white' else ('#eeeeee', '#bbbbbb')
 LEVELS = [1e23, 3e23, 1e24]
@@ -178,7 +184,7 @@ for ax, I, N, w, name, sub in [(axs[0], imgs[0], NW, wW, 'W51', subs[0]), (axs[1
         cz = cW if name == 'W51' else cBz
         x, y = w.wcs_world2pix(cz.ra.deg, cz.dec.deg, 0)
         bx, by = HALF - (float(x) + 0.5) * PIX, -HALF + (float(y) + 0.5) * PIX
-    for s, t in labs[name]:
+    for s, t in ([] if NOLAB else labs[name]):
         x, y = w.wcs_world2pix(t.ra.deg, t.dec.deg, 0)
         px, py = HALF - (float(x) + 0.5) * PIX, -HALF + (float(y) + 0.5) * PIX
         if mode == 'columnbox' and max(abs(px - bx), abs(py - by)) < ZHALF:

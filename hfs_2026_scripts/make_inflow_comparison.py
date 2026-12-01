@@ -16,11 +16,12 @@ Every value is copied from a public source (checked 2026-11-28):
              lower: Shi+ 2010, ApJ 710, 843 (abstract): > 1.3e-3 Msun/yr for e2-E, from SMA HCN 4-3 absorption.
              Adam asked for Wyrowski+ 2012 (A&A 542, L15) as the second case, but its sample is W43-MM1, G31.41 and
              G34.26 only, and Wyrowski+ 2016 (A&A 585, A149) has no W51 either; Shi+ 2010 stands in [check with Adam].
+             Scale < 0.1 pc (Adam, 2026-12-01).
   SDC335     Peretto+ 2013, A&A 555, A112 (abstract): total infall 2.5(+-1.0)e-3 Msun/yr onto the central ~1 pc,
              from the infall velocity (Mopra + ALMA).  Peretto gives the opening review (talk T1).
   W33 Main   IAUS 412 talk T25 (Böhm; L. M. Böhm, K. Immer, A. T. Barnes): 7e-4 Msun/yr, the number quoted in the
              talk (not in the abstract); added 2026-12-01 at Adam's request.  Plotted as a hub total [check: total
-             into the hub, or along one filament? and the tracer / scale].
+             into the hub, or along one filament? and the tracer].  Scale ~1 pc (Adam, 2026-12-01).
   Cep A      Sandhyarani+ 2026, Sci. Adv. 12 (arXiv:2501.10280; IAUS 412 talks T29, T49): JCMT HARP C18O;
              envelope infall M/t_ff = 2.1(+-0.4)e-4 Msun/yr for a 120 Msun structure in the ~0.6 pc clump.
   G305 GMFs  IAUS 412 poster P10 (Shehu) abstract: 13CO, mean ~121 Msun/Myr along the giant filaments, 45 deg.
@@ -54,9 +55,9 @@ ROWS = [
     ('G318.049', 'Gupta (T3) · ALMA · 0.07–0.13 pc',
      [(v, v - e, v + e) for v, e in g318.values()], (g318_tot, g318_tot - g318_tot_err, g318_tot + g318_tot_err), False),
     ('G328.307', 'Maity (T10) · SEDIGISM 13CO', [], (7e-3, 7e-3, 7e-3), False),
-    ('W51-e2', 'Shi+ 2010 – van der Tak+ 2019', [], (None, 1.3e-3, 1.42e-2), False),   # limits only
+    ('W51-e2', 'Shi+ 2010 – van der Tak+ 2019 · <0.1 pc', [], (None, 1.3e-3, 1.42e-2), False),   # limits only
     ('SDC335', 'Peretto+ 2013 (T1) · central ~1 pc', [], (2.5e-3, 1.5e-3, 3.5e-3), False),
-    ('W33 Main', 'Böhm (T25) · talk', [], (7e-4, 7e-4, 7e-4), False),
+    ('W33 Main', 'Böhm (T25) · talk · ~1 pc', [], (7e-4, 7e-4, 7e-4), False),
     ('Cep A', 'Sandhyarani+ 2026 (T29, T49) · 0.6 pc', [], (2.1e-4, 1.7e-4, 2.5e-4), False),
     ('G305 giant filaments', 'Shehu (P10) · 13CO · ~10 pc', [(1.21e-4, 1.21e-4, 1.21e-4)], None, False),
     ('Serpens South', 'Moharana (T6) · JCMT · median', [(2e-5, 2e-5, 2e-5)], None, False),

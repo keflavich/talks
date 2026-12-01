@@ -17,7 +17,11 @@ Slide assets (--assets): assets/hfs_builds/n2hp3_<field>_dk.jpg, 1476 px wide (3
 lose matplotlib's white figure margin and the 1 px grey edge of the axes; W51-IRS2's opaque grey (71,71,71) outside the
 mosaic (from a later re-export) becomes black.  The originals in colloquium_assets/ are unchanged.
 
-Usage:  python -I n2hp_three_hubs_scale.py [--refit] [--assets]   (without --refit it uses the fitted scales above)
+Slide 4 overlay (--alpha): assets/hfs_builds/n2hp_G012.80_alpha.png, W33 Main for slide 4 (4-ridge-hfs-overlays, Böhm's
+talk build) on that slide's 6 x 6 pc panels: same crop, but the black outside the mosaic is transparent, 620 px wide; the
+slide shows it at FRAME_PX_PER_PC x its field in pc (printed).
+
+Usage:  python -I n2hp_three_hubs_scale.py [--refit] [--assets] [--alpha]   (without --refit it uses the fitted scales above)
 """
 import sys, warnings
 import numpy as np
@@ -34,6 +38,8 @@ PANEL = 492.0          # slide px: panel width (1536 px slide: 12 + 3 x 492 + 2 
 OUTW = 1476            # px width of the slide JPEGs
 OUT = '/Users/adam/Dropbox (Personal)/talks/talks/assets/hfs_builds/n2hp3_{}_dk.jpg'
 AU_PER_PC = 206264.806
+FRAME_PX_PER_PC = 396.09 / 6 * 1.25   # slide 4: a 6 pc panel axis is 396.09 figstack px, and the figstack is scaled 1.25
+ALPHA_OUT = '/Users/adam/Dropbox (Personal)/talks/talks/assets/hfs_builds/n2hp_{}_alpha.png'
 
 
 def _load(png, fitsf, DS):
@@ -128,6 +134,24 @@ def make_asset(name):
     return x1 - x0, y1 - y0
 
 
+def make_alpha(name, width=620):
+    """Cropped RGB with the (pure black) outside of the mosaic transparent, for overlaying on a black-canvas figure."""
+    from PIL import Image
+    from scipy import ndimage
+    Image.MAX_IMAGE_PIXELS = None
+    a = np.asarray(Image.open(PNG.format(name)).convert('RGBA')).copy()
+    x0, y0, x1, y1 = crop_box(a)
+    a = a[y0:y1, x0:x1]
+    blk = a[..., :3].max(-1) == 0
+    lab, n = ndimage.label(blk)
+    edge = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])); edge = edge[edge > 0]
+    out = np.isin(lab, edge)
+    a[..., 3] = np.where(out, 0, 255)
+    im = Image.fromarray(a, 'RGBA')
+    im.resize((width, round(im.size[1] * width / im.size[0])), Image.LANCZOS).save(ALPHA_OUT.format(name), optimize=True)
+    print(f'  {name}: {out.mean():.3f} of the crop transparent -> {ALPHA_OUT.format(name).split("/")[-1]}')
+
+
 if __name__ == '__main__':
     from PIL import Image
     Image.MAX_IMAGE_PIXELS = None
@@ -150,4 +174,6 @@ if __name__ == '__main__':
     for name, dkpc, asp, W, H, pcpx, wpc in rows:
         print(f'{name:9s} {dkpc:4.2f} kpc  {asp:.5f}"/px  cropped {W}x{H} px = {W*asp:.1f}" x {H*asp:.1f}" = {wpc:.3f} x {H*pcpx:.3f} pc;'
               f'  panel img {PANEL:.0f} x {PANEL*H/W:.2f} px;  1 pc = {PANEL/wpc:.2f} px (own scale), scale() {wpc/ref:.5f}'
-              f' -> 1 pc = {PANEL/ref:.2f} px (common)')
+              f' -> 1 pc = {PANEL/ref:.2f} px (common);  on slide 4: {wpc * FRAME_PX_PER_PC:.2f} x {H*pcpx * FRAME_PX_PER_PC:.2f} px')
+    if '--alpha' in sys.argv:
+        make_alpha('G012.80')

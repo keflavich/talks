@@ -1,0 +1,42 @@
+<!-- Slide 9-w51irs2-end-state, DR21 comparison build (Jens Kauffmann's N2H+ map at the W51 frame's scale), REMOVED from the deck 2026-12-01.
+     Adam: "let's skip the n2h+ comparison here until/unless I get access to higher-res data".
+     To restore: CSS into the deck <style>; the two HTML blocks into slide 9 (the first inside .wz-view after the 0.2 pc bar, the second
+     after .wz-view closes); make the N2H+ layer and its labels stay on through index 5 (nested: outer "fragment" at 4, inner
+     "fragment fade-out" at 6); move the final build (n2hp_cont layer, its tag, the "shielded tip" bullet) from 5 to 6.
+     Images: python make_irs2_dr21_n2hp.py (local copies of the outputs in dropbox_only/hfs_extreme_assets/; not for the public repo
+     until Jens agrees). -->
+
+<!-- CSS -->
+<style>
+    /* (2026-12-01) slide 9 build 5: W51-IRS2 (.ie-cmp, inside the image viewport) beside DR21 (.ie-dr21, over the title and text column), same spatial scale */
+    .reveal .wzs .ie-cmp > img, .reveal .wzs .ie-dr21 > img { position:absolute; left:0; top:0; width:768px; height:768px; margin:0; max-width:none; max-height:none; border:0; box-shadow:none; background:none; }
+    .wzs .ie-dr21 { position:absolute; left:768px; top:0; width:768px; height:768px; background:#000; z-index:4; }
+    .wzs .ie-dr21 > * { position:absolute; }
+    .reveal .wzs .ie-dr21 > img { left:4px; width:764px; }
+    .wzs .ie-ring { width:44px; height:44px; border:2px solid #fff; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 3px #000, inset 0 0 3px #000; }
+    .wzs .ie-name { left:14px; top:10px; font-size:26px; line-height:1.2; color:#fff; text-shadow:0 0 4px #000, 0 0 2px #000; white-space:nowrap; }
+    .wzs .ie-name > span { font-size:18px; color:#ddd; }
+    .wzs .ie-dr21 .wz-cbar > span { transform:translateX(-50%); }
+</style>
+
+<!-- HTML, inside .wz-view -->
+    <!-- (2026-12-01) Adam: "add a cutout of DR 21 (top left of the figure attached) from Jens Kauffman as a build on 9-w51irs2-end-state/3 to show the regions on the same spatial scale, emphasizing (visually, not with text) that there is strong N2H+ emission in DR21 but none toward IRS2".
+         Then: "in 9-w51irs2-end-state/4, I wanted the W51 data to stay the same, just add DR21 rescaled to W51.  It'll be super blurry and maybe fill the whole screen; that's OK."
+         Build 5 (URL /4; the old 5 is now 6): the W51 N2H+ build stays as it is (its layer and labels fade out at 6, not 5); DR21 fills the right half at the same 640 px/pc,
+         its HII region placed where W51d sits on the left.  Script hfs_2026_scripts/w51_zoom/make_irs2_dr21_n2hp.py.  CSS: .ie-dr21, .ie-name -->
+    <div class="wz-o fragment fade-in-then-out" data-fragment-index=5>
+      <span class=ie-name>W51-IRS2 <span>(5.4&nbsp;kpc)</span></span>
+    </div>
+
+<!-- HTML, after .wz-view -->
+  <div class="ie-dr21 fragment fade-in-then-out" data-fragment-index=5>
+    <img src="assets/hfs_builds/w51irs2_dr21cmp_dr21_frame.jpg">
+    <span class=ie-name>DR21 <span>(1.5&nbsp;kpc)</span></span>
+    <span class=wz-cbar style="background:linear-gradient(to right, #440154, #482878 11%, #3e4989 22%, #31688e 33%, #26828e 44%, #1f9e89 56%, #35b779 67%, #6ece58 78%, #b5de2b 89%, #fde725);"><span style="left:7.4%;">0</span><span style="left:84.1%;">4&nbsp;K</span></span>
+    <span class=wz-tag>N<sub>2</sub>H<sup>+</sup> 1&ndash;0 peak: J.&nbsp;Kauffmann</span>
+    <span class=wz-sbar style="width:128px;">0.2&nbsp;pc</span>
+  </div>
+
+<!-- speaker notes -->
+    (2026-12-01) Build 5 (URL /4; the old build 5, NIRCam with both contour sets, is now 6), Adam's request: DR21 beside W51-IRS2 on the same spatial scale, the W51 half unchanged.  Left: this slide's N2H+ build as it is.  Right: Jens Kauffmann's DR21 N2H+ 1-0 peak-intensity map (-44 to 36 km/s), values read back from the colours of his figure, at the W51 frame's 640 px/pc: 1.2 pc is 165" at 1.50 kpc (Rygl+ 2012), so his map is magnified ~7x.  Its ~35" resolution [check telescope and beam] is 0.25 pc, 163 px here, against ~0.01 pc for the W51 half, hence the blur.  DR21's HII region sits where W51d sits on the left.  The halves are not on one intensity scale: W51 is moment 0 (K km/s, asinh stretch), DR21 is peak intensity (K, linear, his scale; 4.0 K at the HII region, 4.3 K at the peak ~0.2 pc south of it [check]).
+    At matched 0.25 pc resolution over 4.2 pc (the first version of this build, make_irs2_dr21_n2hp.py --smoothed): toward IRS2 1.3 K; toward DR21 4.0-4.2 K; DR21(OH) &gt;= 4.8 K (clipped).  But the W51 filament ~1 pc west of IRS2 peaks at 14 K (three clean hyperfine groups), brighter than anything in the DR21 cut-out: the deficit is local to IRS2, not W51 against DR21 as a whole.  [check] Jens' intensity scale (if T_A*, DR21 in T_mb is 1.2-2x brighter).  The W51 cube has no total power: negative bowls / absorption of -2 to -4 K at 0.25 pc, and toward IRS2 part of the deficit may be N2H+ absorption against the HII region (the smoothed spectrum dips at ~52 km/s) [check].  [check] Jens is happy for the map to be shown and posted.

@@ -3,6 +3,9 @@ Adam: "add a cutout of DR 21 (top left of the figure attached) from Jens Kauffma
 regions on the same spatial scale, emphasizing (visually, not with text) that there is strong N2H+ emission in DR21 but none toward IRS2"
 Then: "in 9-w51irs2-end-state/4, I wanted the W51 data to stay the same, just add DR21 rescaled to W51.  It'll be super blurry and
 maybe fill the whole screen; that's OK."
+REMOVED from the deck the same day, Adam: "let's skip the n2h+ comparison here until/unless I get access to higher-res data".
+The slide markup, CSS and notes are in irs2_dr21_build_snippet.html.  The DR21 outputs derive from Jens' unpublished map: keep them
+out of the public repo (local copies in dropbox_only/hfs_extreme_assets/) until he agrees.
 
 Usage:  python make_irs2_dr21_n2hp.py [--smoothed] [DR21_PNG]      (default PNG ~/Downloads/JensKauffmann_DR21.png)
   default     the slide build: writes assets/hfs_builds/w51irs2_dr21cmp_dr21_frame.jpg (764 x 768), DR21 at the scale of slide 9's

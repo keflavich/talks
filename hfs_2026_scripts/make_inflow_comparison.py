@@ -1,4 +1,4 @@
-"""Slide 4 of hfs_extreme_2026.html: inflow rates along / into hubs, Sgr B2 N vs. other IAUS 412 measurements.
+"""Slide 5 (5-inflow-rates-sgrb2n-vs-meeting) of hfs_extreme_2026.html: inflow rates along / into hubs, Sgr B2 N vs. other IAUS 412 measurements.
 
 Usage:  python make_inflow_comparison.py OUT.png
 
@@ -11,6 +11,9 @@ Every value is copied from a public source (checked 2026-11-28):
   G328.307   IAUS 412 talk T10 (Maity) abstract: SEDIGISM 13CO/C18O hub-filament system, ~7e-3 Msun/yr into the hub.
   SDC335     Peretto+ 2013, A&A 555, A112 (abstract): total infall 2.5(+-1.0)e-3 Msun/yr onto the central ~1 pc,
              from the infall velocity (Mopra + ALMA).  Peretto gives the opening review (talk T1).
+  W33 Main   IAUS 412 talk T25 (Böhm; L. M. Böhm, K. Immer, A. T. Barnes): 7e-4 Msun/yr, the number quoted in the
+             talk (not in the abstract); added 2026-12-01 at Adam's request.  Plotted as a hub total [check: total
+             into the hub, or along one filament? and the tracer / scale].
   Cep A      Sandhyarani+ 2026, Sci. Adv. 12 (arXiv:2501.10280; IAUS 412 talks T29, T49): JCMT HARP C18O;
              envelope infall M/t_ff = 2.1(+-0.4)e-4 Msun/yr for a 120 Msun structure in the ~0.6 pc clump.
   G305 GMFs  IAUS 412 poster P10 (Shehu) abstract: 13CO, mean ~121 Msun/Myr along the giant filaments, 45 deg.
@@ -44,6 +47,7 @@ ROWS = [
      [(v, v - e, v + e) for v, e in g318.values()], (g318_tot, g318_tot - g318_tot_err, g318_tot + g318_tot_err), False),
     ('G328.307', 'Maity (T10) · SEDIGISM 13CO', [], (7e-3, 7e-3, 7e-3), False),
     ('SDC335', 'Peretto+ 2013 (T1) · central ~1 pc', [], (2.5e-3, 1.5e-3, 3.5e-3), False),
+    ('W33 Main', 'Böhm (T25) · talk', [], (7e-4, 7e-4, 7e-4), False),
     ('Cep A', 'Sandhyarani+ 2026 (T29, T49) · 0.6 pc', [], (2.1e-4, 1.7e-4, 2.5e-4), False),
     ('G305 giant filaments', 'Shehu (P10) · 13CO · ~10 pc', [(1.21e-4, 1.21e-4, 1.21e-4)], None, False),
     ('Serpens South', 'Moharana (T6) · JCMT · median', [(2e-5, 2e-5, 2e-5)], None, False),
@@ -97,5 +101,5 @@ print('saved', out)
 print(f'Sgr B2 N per filament: median {mid:.4f}, range {min(a for a, b in SGRB2N.values())}-{max(b for a, b in SGRB2N.values())}')
 print(f'G318 per filament: median {np.median([v[0] for v in g318.values()]):.4f}; total {g318_tot:.4f} +- {g318_tot_err:.4f}')
 print(f'per-filament median ratio Sgr B2 N / G318: {mid / np.median([v[0] for v in g318.values()]):.1f}')
-for lab, v in [('G318 total', g318_tot), ('G328', 7e-3), ('SDC335', 2.5e-3), ('Cep A', 2.1e-4)]:
+for lab, v in [('G318 total', g318_tot), ('G328', 7e-3), ('SDC335', 2.5e-3), ('W33 Main', 7e-4), ('Cep A', 2.1e-4)]:
     print(f'total ratio vs {lab}: {SGRB2N_TOT[0] / v:.0f}-{SGRB2N_TOT[1] / v:.0f}')

@@ -9,14 +9,12 @@ Every value is copied from a public source (checked 2026-11-28):
   G318.049   Gupta+ 2026, ApJ 999, 180 (arXiv:2602.01238), Table 3 (IAUS 412 talk T3): ALMA ATOMS/QUARKS H13CO+,
              filaments F1, F3, F4 of 0.07-0.13 pc; same estimator, 45 deg.  'Total' = sum of the three.
   G328.307   IAUS 412 talk T10 (Maity) abstract: SEDIGISM 13CO/C18O hub-filament system, ~7e-3 Msun/yr into the hub.
-  W51-e2     Two limiting cases (added 2026-12-01 at Adam's request), plotted as a bar with a diamond at each end:
-             upper: van der Tak+ 2019, A&A 625, A103 (arXiv:1903.11305), Table 4: 14.2e-3 Msun/yr for WISH 'W51N-e1'
-               (pointing 19:23:43.8 +14:30:26, HIFI ~20" beam containing e1, e2, e8), from the H2-18O 1_11-0_00
-               redshift vs C18O 9-8 (V_inf 1.6 km/s), Mdot = 4 pi R^2 m n V_inf at the 120 K radius; order of magnitude.
-             lower: Shi+ 2010, ApJ 710, 843 (abstract): > 1.3e-3 Msun/yr for e2-E, from SMA HCN 4-3 absorption.
-             Adam asked for Wyrowski+ 2012 (A&A 542, L15) as the second case, but its sample is W43-MM1, G31.41 and
-             G34.26 only, and Wyrowski+ 2016 (A&A 585, A149) has no W51 either; Shi+ 2010 stands in [check with Adam].
-             Scale < 0.1 pc (Adam, 2026-12-01).
+  W51-e2     van der Tak+ 2019, A&A 625, A103 (arXiv:1903.11305), Table 4 (added 2026-12-01 at Adam's request):
+             14.2e-3 Msun/yr for WISH 'W51N-e1' (pointing 19:23:43.8 +14:30:26, HIFI ~20" beam containing e1, e2, e8),
+             from the H2-18O 1_11-0_00 redshift vs C18O 9-8 (V_inf 1.6 km/s), Mdot = 4 pi R^2 m n V_inf at the 120 K
+             radius; order of magnitude.  Scale < 0.1 pc (Adam, 2026-12-01).  Not plotted (Adam, 2026-12-01: "just use
+             van der Tak"): Shi+ 2010 (ApJ 710, 843), > 1.3e-3 Msun/yr for e2-E from SMA HCN 4-3 absorption, the
+             stand-in lower limit; Wyrowski+ 2012 (A&A 542, L15) and 2016 (A&A 585, A149) have no W51 source.
   SDC335     Peretto+ 2013, A&A 555, A112 (abstract): total infall 2.5(+-1.0)e-3 Msun/yr onto the central ~1 pc,
              from the infall velocity (Mopra + ALMA).  Peretto gives the opening review (talk T1).
   W33 Main   IAUS 412 talk T25 (Böhm; L. M. Böhm, K. Immer, A. T. Barnes): 7e-4 Msun/yr, the number quoted in the
@@ -48,14 +46,13 @@ g318_tot = sum(v[0] for v in g318.values())
 g318_tot_err = np.sqrt(sum(v[1] ** 2 for v in g318.values()))
 
 # rows, top to bottom: (name, second line, per-filament values [(val, lo, hi)], total (val, lo, hi) or None, highlight)
-# total val None = two limiting cases (diamond at each end of the bar)
 ROWS = [
     ('Sgr B2 N', 'Schwörer+ 2019 · ALMA · 0.1–0.3 pc',
      [(np.sqrt(a * b), a, b) for a, b in SGRB2N.values()], (np.sqrt(SGRB2N_TOT[0] * SGRB2N_TOT[1]),) + SGRB2N_TOT, True),
     ('G318.049', 'Gupta (T3) · ALMA · 0.07–0.13 pc',
      [(v, v - e, v + e) for v, e in g318.values()], (g318_tot, g318_tot - g318_tot_err, g318_tot + g318_tot_err), False),
     ('G328.307', 'Maity (T10) · SEDIGISM 13CO', [], (7e-3, 7e-3, 7e-3), False),
-    ('W51-e2', 'Shi+ 2010 – van der Tak+ 2019 · <0.1 pc', [], (None, 1.3e-3, 1.42e-2), False),   # limits only
+    ('W51-e2', 'van der Tak+ 2019 · <0.1 pc', [], (1.42e-2, 1.42e-2, 1.42e-2), False),
     ('SDC335', 'Peretto+ 2013 (T1) · central ~1 pc', [], (2.5e-3, 1.5e-3, 3.5e-3), False),
     ('W33 Main', 'Böhm (T25) · talk · ~1 pc', [], (7e-4, 7e-4, 7e-4), False),
     ('Cep A', 'Sandhyarani+ 2026 (T29, T49) · 0.6 pc', [], (2.1e-4, 1.7e-4, 2.5e-4), False),
@@ -84,7 +81,7 @@ for i, (name, sub, fil, tot, hl) in enumerate(ROWS):
         v, a, b = tot
         if b > a:
             ax.plot([a, b], [y - 0.14] * 2, color=col, lw=3.0, solid_capstyle='butt', zorder=2)
-        ax.plot([a, b] if v is None else [v], [y - 0.14] * (2 if v is None else 1), 'D', ms=10, mfc=col, mec=col, mew=0, zorder=3)
+        ax.plot([v], [y - 0.14], 'D', ms=10, mfc=col, mec=col, mew=0, zorder=3)
     ax.text(-0.04, y + 0.12, name, transform=ax.get_yaxis_transform(), ha='right', va='center',
             fontsize=15, color=HI if hl else INK, fontweight='bold' if hl else 'normal')
     ax.text(-0.04, y - 0.24, sub, transform=ax.get_yaxis_transform(), ha='right', va='center', fontsize=10, color=INK2)
@@ -111,6 +108,5 @@ print('saved', out)
 print(f'Sgr B2 N per filament: median {mid:.4f}, range {min(a for a, b in SGRB2N.values())}-{max(b for a, b in SGRB2N.values())}')
 print(f'G318 per filament: median {np.median([v[0] for v in g318.values()]):.4f}; total {g318_tot:.4f} +- {g318_tot_err:.4f}')
 print(f'per-filament median ratio Sgr B2 N / G318: {mid / np.median([v[0] for v in g318.values()]):.1f}')
-for lab, v in [('G318 total', g318_tot), ('G328', 7e-3), ('SDC335', 2.5e-3), ('W33 Main', 7e-4), ('Cep A', 2.1e-4)]:
+for lab, v in [('G318 total', g318_tot), ('G328', 7e-3), ('W51-e2', 1.42e-2), ('SDC335', 2.5e-3), ('W33 Main', 7e-4), ('Cep A', 2.1e-4)]:
     print(f'total ratio vs {lab}: {SGRB2N_TOT[0] / v:.0f}-{SGRB2N_TOT[1] / v:.0f}')
-print(f'total ratio vs W51-e2 (limits 1.3e-3 - 1.42e-2): {SGRB2N_TOT[0] / 1.42e-2:.0f}-{SGRB2N_TOT[1] / 1.3e-3:.0f}')

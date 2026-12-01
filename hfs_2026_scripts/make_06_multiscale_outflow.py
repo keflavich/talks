@@ -24,7 +24,12 @@ Outputs (assets/hfs_builds/, untracked):
                                    at the same zoom level as 6-outflow-escape-valve/0")
   sgrb2n_outflow_zoom_overlay.png  the same for the former x1.9 zoom build, with HFS06_ZOOM=1.9 in the environment
   sgrb2n_outflow_maser_cbar.png    the maser velocity color bar
-and, with a scratch directory as argv[1], check images there.
+Maser markers (2026-12-01, Adam: "on 6-outflow-escape-valve/1, the circle points obscure the background too much.  let's replace
+them with +'s and make them monochrome (just white pluses) instead of showing the velocity"): HFS06_MASERS=plus (the default)
+draws white + marks and writes sgrb2n_outflow_overlay_x1_plus.png (or ..._zoom_overlay_plus.png); HFS06_MASERS=velocity gives
+the earlier velocity-colored circles under the earlier names, plus the color bar.  HFS06_PLUS_EDGE (CSS px, default 0.35) is a
+thin dark rim on the pluses so they stay visible on the white 3 mm contours and bright MIRI emission; 0 for none.
+And, with a scratch directory as argv[1], check images there.
 """
 import warnings; warnings.filterwarnings('ignore')
 import os, sys
@@ -55,6 +60,9 @@ CX, CY, PXAS = 686.278, 580.702, 64.7511          # core in stack CSS px; CSS px
 STACK = (1323.07, 1264.85)                         # stack box, CSS px
 OX0, OX1, OY0, OY1, R = 440, 1300, 370, 800, 4     # overlay footprint (stack CSS px) and its resolution
 ZOOM = float(os.environ.get('HFS06_ZOOM', '1'))    # the slide's zoom (line widths and marker sizes are set for it); was 1.9
+MASERS = os.environ.get('HFS06_MASERS', 'plus')    # 'plus' (white +, the default since 2026-12-01) or 'velocity' (colored circles)
+PLUS_SIZE, PLUS_LW = 10., 1.3                      # + arm-to-arm and line width, CSS px on the slide
+PLUS_EDGE = float(os.environ.get('HFS06_PLUS_EDGE', '0.35'))   # dark rim, CSS px each side
 AX = (1, 1028)                                     # the figure's axes frame lines, x and y (figure px)
 VMIN, VMAX, VSYS = -25., 155., 64.                 # maser colors: the Budaiev+ 2025 color bar range; systemic, km/s
 W, H = (OX1 - OX0) * R, (OY1 - OY0) * R
@@ -134,17 +142,26 @@ fig = plt.figure(figsize=(W / 100, H / 100), dpi=100)
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(-0.5, W - 0.5); ax.set_ylim(H - 0.5, -0.5); ax.axis('off'); fig.patch.set_alpha(0)
 ax.imshow(ov, interpolation='nearest', extent=(-0.5, W - 0.5, H - 0.5, -0.5))
 order = np.argsort(np.abs(vel[use] - VSYS))           # the most shifted masers on top
-ax.scatter(mx[use][order], my[use][order], c=vel[use][order], cmap=cmap, norm=norm, s=(8 * R / ZOOM) ** 2, marker='o',
-           edgecolors='#000', linewidths=1.2 * R / ZOOM * 0.72, zorder=5)
+PT = 72 / 100 * R / ZOOM                              # points per CSS px on the overlay (dpi 100)
+if MASERS == 'velocity':
+    ax.scatter(mx[use][order], my[use][order], c=vel[use][order], cmap=cmap, norm=norm, s=(8 * R / ZOOM) ** 2, marker='o',
+               edgecolors='#000', linewidths=1.2 * R / ZOOM * 0.72, zorder=5)
+else:
+    import matplotlib.patheffects as pe
+    fx_ = [pe.Stroke(linewidth=(PLUS_LW + 2 * PLUS_EDGE) * PT, foreground='#000', alpha=0.75), pe.Normal()] if PLUS_EDGE > 0 else []
+    ax.plot(mx[use], my[use], ls='none', marker='+', ms=PLUS_SIZE * PT, mew=PLUS_LW * PT, color='#fff', zorder=5, path_effects=fx_)
 F_OV = 'sgrb2n_outflow_zoom_overlay.png' if ZOOM == 1.9 else f'sgrb2n_outflow_overlay_x{ZOOM:g}.png'
+if MASERS != 'velocity':
+    F_OV = F_OV.replace('.png', '_plus.png')
 p = os.path.join(OUT, F_OV)
 fig.savefig(p, dpi=100, transparent=True); plt.close(fig)
 print(f'masers: {use.sum()} of {len(t)} on the overlay ({on_axes(FX0 - FS * dE, FY0 - FS * dN).sum()} inside the figure field)')
 print(f'wrote {os.path.relpath(p, ROOT)} {W} x {H} ({os.path.getsize(p) / 1e3:.0f} kB): stack x {OX0}-{OX1}, y {OY0}-{OY1} at {R} px per CSS px')
 
-g = np.linspace(VMIN, VMAX, 880)[None, :].repeat(64, 0)
-p = os.path.join(OUT, 'sgrb2n_outflow_maser_cbar.png'); Image.fromarray((cmap(norm(g))[..., :3] * 255).round().astype(np.uint8)).save(p)
-print(f'wrote {os.path.relpath(p, ROOT)}; {VMIN:.0f} to {VMAX:.0f} km/s, systemic {VSYS:.0f} at {100 * norm(VSYS):.1f}%')
+if MASERS == 'velocity':
+    g = np.linspace(VMIN, VMAX, 880)[None, :].repeat(64, 0)
+    p = os.path.join(OUT, 'sgrb2n_outflow_maser_cbar.png'); Image.fromarray((cmap(norm(g))[..., :3] * 255).round().astype(np.uint8)).save(p)
+    print(f'wrote {os.path.relpath(p, ROOT)}; {VMIN:.0f} to {VMAX:.0f} km/s, systemic {VSYS:.0f} at {100 * norm(VSYS):.1f}%')
 
 # ------------------------------------------------------------------ checks
 if len(sys.argv) > 1:

@@ -54,45 +54,50 @@ def nuf(lam, s):                                                     # erg s^-1 
     return C_UM / lam * s * 1e-23
 
 
-for mode, (bg, ink, ink2, cols) in PAL.items():
-    fig, ax = plt.subplots(figsize=(8, 5.4), facecolor=bg)
-    ax.set_facecolor(bg)
-    for (name, pts), c in zip(GROUPS, cols):
-        first = True
+def main():
+    for mode, (bg, ink, ink2, cols) in PAL.items():
+        fig, ax = plt.subplots(figsize=(8, 5.4), facecolor=bg)
+        ax.set_facecolor(bg)
+        for (name, pts), c in zip(GROUPS, cols):
+            first = True
+            for lab, lam, s, k in pts:
+                y = nuf(lam, s)
+                face = bg if k in ('int', 'tent') else c
+                ax.plot(lam, y, MK[k], ms=9 if MK[k] == 'D' else 10, mfc=face, mec=c, mew=2, ls='none', zorder=3)
+                if first:
+                    ax.plot([], [], 'o', ms=10, mfc=c, mec=c, ls='none', label=name)
+                if k == 'ul':
+                    ax.annotate('', xy=(lam, y / 3), xytext=(lam, y), arrowprops=dict(arrowstyle='-|>', color=c, lw=1.6), zorder=2)
+                first = False
+        lab = dict(color=ink2, fontsize=11)
+        ax.text(1.97, nuf(1.65, mag(16.7, 1024.)), 'H, F162M', ha='left', va='center', **lab)
+        ax.text(1.52, nuf(1.40, 5.55e-6) / 1.6, 'F140M, J', ha='left', va='top', **lab)
+        ax.text(2.65, nuf(2.16, mag(10.8, 666.7)), 'Ks, F210M', ha='left', va='center', **lab)
+        ax.text(12.5, nuf(9.69, 0.33), '9.7 µm silicate', ha='left', va='center', **lab)
+        ax.text(2.0, nuf(4.8, 28.5) * 2.6, 'JWST: fits to\nthe PSF wings', ha='left', va='bottom', **lab)
+        ax.text(44, nuf(37., 4220.), 'SOFIA (incl.\nW51 North)', ha='left', va='center', **lab)
+        ax.text(2400, nuf(1325., 13.1e-3) * 40, 'ALMA CA1\nfilled: beam fit\nopen: integrated', ha='center', va='bottom', **lab)
+        ax.text(22400, nuf(22400., 5e-3) * 2, '2 cm', ha='center', va='bottom', **lab)
+        ax.set_xscale('log'); ax.set_yscale('log')
+        ax.set_xlim(0.9, 6e4); ax.set_ylim(1e-16, 3e-6)
+        ax.set_xlabel('wavelength (µm)', color=ink, fontsize=13); ax.set_ylabel(r'$\nu S_\nu$ (erg s$^{-1}$ cm$^{-2}$)', color=ink, fontsize=13)
+        ax.tick_params(colors=ink2, which='both', labelsize=11)
+        for sp in ax.spines.values():
+            sp.set_color(ink2)
+        ax.grid(True, which='major', color=ink2, alpha=0.15, lw=0.6)
+        ax.plot([], [], 'v', ms=10, mfc=ink2, mec=ink2, ls='none', label='upper limit')
+        ax.plot([], [], 'o', ms=10, mfc=bg, mec=ink2, mew=2, ls='none', label='integrated (larger area)')
+        ax.plot([], [], 'D', ms=9, mfc=ink2, mec=ink2, mew=2, ls='none', label='PSF-wing fit (open: tentative)')
+        leg = ax.legend(loc='lower left', bbox_to_anchor=(0.16, 0.0), frameon=False, fontsize=10.5)
+        for t in leg.get_texts():
+            t.set_color(ink)
+        fig.tight_layout()
+        p = OUT.format(mode); fig.savefig(p, dpi=150, facecolor=bg); plt.close(fig)
+        print(f'wrote {os.path.relpath(p, ROOT)} ({os.path.getsize(p) / 1e3:.0f} kB)')
+    for name, pts in GROUPS:
         for lab, lam, s, k in pts:
-            y = nuf(lam, s)
-            face = bg if k in ('int', 'tent') else c
-            ax.plot(lam, y, MK[k], ms=9 if MK[k] == 'D' else 10, mfc=face, mec=c, mew=2, ls='none', zorder=3)
-            if first:
-                ax.plot([], [], 'o', ms=10, mfc=c, mec=c, ls='none', label=name)
-            if k == 'ul':
-                ax.annotate('', xy=(lam, y / 3), xytext=(lam, y), arrowprops=dict(arrowstyle='-|>', color=c, lw=1.6), zorder=2)
-            first = False
-    lab = dict(color=ink2, fontsize=11)
-    ax.text(1.97, nuf(1.65, mag(16.7, 1024.)), 'H, F162M', ha='left', va='center', **lab)
-    ax.text(1.52, nuf(1.40, 5.55e-6) / 1.6, 'F140M, J', ha='left', va='top', **lab)
-    ax.text(2.65, nuf(2.16, mag(10.8, 666.7)), 'Ks, F210M', ha='left', va='center', **lab)
-    ax.text(12.5, nuf(9.69, 0.33), '9.7 µm silicate', ha='left', va='center', **lab)
-    ax.text(2.0, nuf(4.8, 28.5) * 2.6, 'JWST: fits to\nthe PSF wings', ha='left', va='bottom', **lab)
-    ax.text(44, nuf(37., 4220.), 'SOFIA (incl.\nW51 North)', ha='left', va='center', **lab)
-    ax.text(2400, nuf(1325., 13.1e-3) * 40, 'ALMA CA1\nfilled: beam fit\nopen: integrated', ha='center', va='bottom', **lab)
-    ax.text(22400, nuf(22400., 5e-3) * 2, '2 cm', ha='center', va='bottom', **lab)
-    ax.set_xscale('log'); ax.set_yscale('log')
-    ax.set_xlim(0.9, 6e4); ax.set_ylim(1e-16, 3e-6)
-    ax.set_xlabel('wavelength (µm)', color=ink, fontsize=13); ax.set_ylabel(r'$\nu S_\nu$ (erg s$^{-1}$ cm$^{-2}$)', color=ink, fontsize=13)
-    ax.tick_params(colors=ink2, which='both', labelsize=11)
-    for sp in ax.spines.values():
-        sp.set_color(ink2)
-    ax.grid(True, which='major', color=ink2, alpha=0.15, lw=0.6)
-    ax.plot([], [], 'v', ms=10, mfc=ink2, mec=ink2, ls='none', label='upper limit')
-    ax.plot([], [], 'o', ms=10, mfc=bg, mec=ink2, mew=2, ls='none', label='integrated (larger area)')
-    ax.plot([], [], 'D', ms=9, mfc=ink2, mec=ink2, mew=2, ls='none', label='PSF-wing fit (open: tentative)')
-    leg = ax.legend(loc='lower left', bbox_to_anchor=(0.16, 0.0), frameon=False, fontsize=10.5)
-    for t in leg.get_texts():
-        t.set_color(ink)
-    fig.tight_layout()
-    p = OUT.format(mode); fig.savefig(p, dpi=150, facecolor=bg); plt.close(fig)
-    print(f'wrote {os.path.relpath(p, ROOT)} ({os.path.getsize(p) / 1e3:.0f} kB)')
-for name, pts in GROUPS:
-    for lab, lam, s, k in pts:
-        print(f'  {lab:12s} {lam:9.2f} um  S_nu {s:.3g} Jy  nuSnu {nuf(lam, s):.2e}  {k}')
+            print(f'  {lab:12s} {lam:9.2f} um  S_nu {s:.3g} Jy  nuSnu {nuf(lam, s):.2e}  {k}')
+
+
+if __name__ == '__main__':      # (irs2e_luminosity.py imports the points)
+    main()

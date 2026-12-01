@@ -1632,15 +1632,6 @@
     .wz:has(.wz-t9.visible) .wz-o6 { opacity:0; transition:opacity .2s ease; }
     .wz:has(.wz-t9.visible) .wz-o7 { opacity:1; transition:opacity .4s ease 3s; }
     .reveal section.ie.present .ie-in { animation:ie-in .8s ease .1s backwards; }
-    /* (2026-12-01) slide 9 build 5: W51-IRS2 (.ie-cmp, inside the image viewport) beside DR21 (.ie-dr21, over the title and text column), same spatial scale */
-    .reveal .wzs .ie-cmp > img, .reveal .wzs .ie-dr21 > img { position:absolute; left:0; top:0; width:768px; height:768px; margin:0; max-width:none; max-height:none; border:0; box-shadow:none; background:none; }
-    .wzs .ie-dr21 { position:absolute; left:768px; top:0; width:768px; height:768px; background:#000; z-index:4; }
-    .wzs .ie-dr21 > * { position:absolute; }
-    .reveal .wzs .ie-dr21 > img { left:4px; width:764px; }
-    .wzs .ie-ring { width:44px; height:44px; border:2px solid #fff; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 3px #000, inset 0 0 3px #000; }
-    .wzs .ie-name { left:14px; top:10px; font-size:26px; line-height:1.2; color:#fff; text-shadow:0 0 4px #000, 0 0 2px #000; white-space:nowrap; }
-    .wzs .ie-name > span { font-size:18px; color:#ddd; }
-    .wzs .ie-dr21 .wz-cbar > span { transform:translateX(-50%); }
     @keyframes ie-in { from { opacity:0; } to { opacity:1; } }
     /* (2026-11-28) W49N stage-duration timeline (slide 25), drawn from Nony+ 2024 Fig. 5 numbers; 0-3.4e5 yr over x = 200-940 px (217.6 px per 1e5 yr) */
     .disc .w49tl { position:relative; width:960px; height:160px; margin:10px auto 0 auto; font-size:16px; line-height:1; color:#222; }
@@ -2206,7 +2197,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     <div class="wz-L fragment fade-in-then-out" data-fragment-index=3><img src="assets/hfs_builds/w51irs2_end_alma3mm.jpg"></div>
     <div class="wz-L fragment fade-in-then-out" data-fragment-index=4><img src="assets/hfs_builds/w51irs2_end_n2hp.jpg"></div>
     <div class="wz-L fragment" data-fragment-index=4><img src="assets/hfs_builds/w51irs2_end_alma3mm_cont.png"></div>
-    <div class="wz-L fragment" data-fragment-index=6><img src="assets/hfs_builds/w51irs2_end_n2hp_cont.png"></div>
+    <div class="wz-L fragment" data-fragment-index=5><img src="assets/hfs_builds/w51irs2_end_n2hp_cont.png"></div>
     <div class="wz-o fragment fade-out ie-in" data-fragment-index=2>
       <span class=wz-lab style="left:96px; top:262px;">IRS2 cluster</span>
       <span class=wz-tag>JWST NIRCam 1.8 / 1.6 / 1.4&nbsp;&micro;m (R/G/B)</span>
@@ -2230,29 +2221,10 @@ we don't know what assembles these most massive filaments, but it doesn't look l
       <span class=wz-lab style="left:560px; top:300px;">N<sub>2</sub>H<sup>+</sup> filament</span>
       <span class=wz-tag>ALMA-IMF N<sub>2</sub>H<sup>+</sup> 1&ndash;0, 46&ndash;72&nbsp;km/s (7m+12m). White: 3&nbsp;mm</span>
     </div>
-    <div class="wz-o fragment" data-fragment-index=6>
+    <div class="wz-o fragment" data-fragment-index=5>
       <span class=wz-tag>NIRCam. White: 3&nbsp;mm. Green: N<sub>2</sub>H<sup>+</sup></span>
     </div>
     <div class=wz-o><span class=wz-sbar style="width:128px;">0.2&nbsp;pc</span></div>
-    <!-- (2026-12-01) Adam: "add a cutout of DR 21 (top left of the figure attached) from Jens Kauffman as a build on 9-w51irs2-end-state/3 to show the regions on the same spatial scale, emphasizing (visually, not with text) that there is strong N2H+ emission in DR21 but none toward IRS2".
-         New build 5 (the old 5 is now 6): both fields 4.2 pc across, both at 0.25 pc resolution, both on the colour scale of Jens' figure (N2H+ 1-0 peak, K).
-         Script hfs_2026_scripts/w51_zoom/make_irs2_dr21_n2hp.py.  Dashed box: this slide's 1.2 pc frame.  Rings (one 0.25 pc beam): IRS2 (W51d / IRS2W) and the DR21 HII region.  CSS: .ie-cmp, .ie-dr21 -->
-    <div class="wz-o ie-cmp fragment fade-in-then-out" data-fragment-index=5>
-      <img src="assets/hfs_builds/w51irs2_dr21cmp_w51.jpg">
-      <span class=wz-box style="left:274.3px; top:274.3px; width:219.4px; height:219.4px;"></span>
-      <span class=ie-ring style="left:353.9px; top:373.9px;"></span>
-      <span class=ie-name>W51-IRS2 <span>(5.4&nbsp;kpc)</span></span>
-      <span class=wz-tag>ALMA-IMF N<sub>2</sub>H<sup>+</sup> 1&ndash;0 peak (7m+12m), smoothed to 0.25&nbsp;pc</span>
-      <span class=wz-sbar style="width:182.9px;">1&nbsp;pc</span>
-    </div>
-  </div>
-  <div class="ie-dr21 fragment fade-in-then-out" data-fragment-index=5>
-    <img src="assets/hfs_builds/w51irs2_dr21cmp_dr21.jpg">
-    <span class=ie-ring style="left:369.8px; top:606.1px;"></span>
-    <span class=ie-name>DR21 <span>(1.5&nbsp;kpc)</span></span>
-    <span class=wz-cbar style="background:linear-gradient(to right, #440154, #482878 11%, #3e4989 22%, #31688e 33%, #26828e 44%, #1f9e89 56%, #35b779 67%, #6ece58 78%, #b5de2b 89%, #fde725);"><span style="left:7.4%;">0</span><span style="left:84.1%;">4&nbsp;K</span></span>
-    <span class=wz-tag>N<sub>2</sub>H<sup>+</sup> 1&ndash;0 peak: J.&nbsp;Kauffmann</span>
-    <span class=wz-sbar style="width:182.9px;">1&nbsp;pc</span>
   </div>
   <div class=wz-col>
     <ul>
@@ -2261,8 +2233,8 @@ we don't know what assembles these most massive filaments, but it doesn't look l
       <!-- (2026-11-29) DONE (step 2; hfs_2026_scripts/make_irs2_ku.py).  Original TODO: add a VLA-only (Ku-band) build here to show the HII region alone -->
       <li class=fragment data-fragment-index=2>2&nbsp;cm: the HII region alone (free-free)</li>
       <li class=fragment data-fragment-index=3>3&nbsp;mm: HII top, MYSOs / hot cores bottom </li>
-      <li class=fragment data-fragment-index=4>N<sub>2</sub>H<sup>+</sup>: one last filament?  Contrast to Jens' DR21 ridge!</li>
-      <li class=fragment data-fragment-index=6>The ridge may be the filament's shielded tip: the last gas left to form stars</li>
+      <li class=fragment data-fragment-index=4>N<sub>2</sub>H<sup>+</sup>: one last filament?</li>
+      <li class=fragment data-fragment-index=5>The ridge may be the filament's shielded tip: the last gas left to form stars</li>
       <!-- TODO: See if we can add a figure showing that there really is an absence of even low-density molecular gas toward the top; I think I've made CO images that show this, but maybe I never had the dynamic range and resolution to do this -->
       <!-- (2026-11-29) checked, NOT added: the local CO cannot show it.  ALMA 7m and ALMA-IMF 12m 12CO 2-1 show CO only on the HII region / ridge
            (plus absorption at 62-72 km/s against the continuum), but the 7m spectra go negative (-2 to -6 K) south of the ridge and on the N2H+
@@ -2287,8 +2259,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     The HII region is labeled generically; [check] whether it is W51d (the UC HII region around IRS2W, Barbosa+ 2008) or a separate shell.
     Interpretation: the ridge as the filament's shielded tip is a reading of the images [check].  It fits Ginsburg+ 2016: the protoclusters evolve toward gas exhaustion, not expulsion (slide 19).
     Overlap: slide 19 (the filaments disappear) and slide 10 (the next slide: W51-IRS2 in NIRCam, MIRI and 3 mm) cover nearby ground.
-    (2026-12-01) Build 5 (new; the old build 5, NIRCam with both contour sets, is now 6), Adam's request: DR21 beside W51-IRS2 on the same spatial scale.  Left: the ALMA-IMF N2H+ cube smoothed to 0.25 pc (9.7"), 3-channel boxcar (kills the single-channel artifacts), peak over 46-72 km/s, 4.2 pc field centred on this slide's frame (dashed box).  Right: Jens Kauffmann's DR21 N2H+ 1-0 peak-intensity map (-44 to 36 km/s), values read back from the colours of his figure, 4.2 pc at 1.50 kpc (Rygl+ 2012); its effective resolution is ~35" = 0.25 pc, judged from the smallest features [check telescope and beam].  One colour scale for both, his (-0.4 to 4.8 K, linear); the DR21 ridge is clipped at 4.8 K.  Rings, one 0.25 pc beam across: IRS2 (W51d / IRS2W) and the DR21 HII region, the like-for-like pair.
-    Values at 0.25 pc: toward IRS2 1.3 K; toward DR21 4.0-4.2 K; DR21(OH) &gt;= 4.8 K (clipped).  But the W51 filament ~1 pc west of IRS2 peaks at 14 K (three clean hyperfine groups), brighter than anything in the DR21 cut-out: the deficit is local to IRS2, not W51 against DR21 as a whole.  [check] Jens' intensity scale (T_A* or T_mb; T_mb would make DR21 1.2-2x brighter).  The W51 cube has no total power: negative bowls / absorption of -2 to -4 K at 0.25 pc, and toward IRS2 part of the deficit may be N2H+ absorption against the HII region (the smoothed spectrum dips at ~52 km/s) [check].  [check] Jens is happy for the map to be shown and posted.
+    (2026-12-01) A DR21 comparison build (Jens Kauffmann's N2H+ 1-0 map at this frame's scale) was tried and removed until higher-resolution DR21 data are in hand; markup and notes in hfs_2026_scripts/w51_zoom/irs2_dr21_build_snippet.html.  Caution for the spoken contrast: at a matched 0.25 pc resolution the W51 filament ~1 pc west of IRS2 (14 K peak) is brighter than anything in Jens' DR21 map (4-5 K, clipped), so the N2H+ deficit is local to IRS2, not W51 against DR21 [check Jens' intensity scale].
     Library: IRS2 38, 50, 54-55, 67, 78, 83.</aside>
 </section>
 

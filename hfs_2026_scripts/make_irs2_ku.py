@@ -2,7 +2,7 @@
 
 Adam (TODO on slide 9): "add a VLA-only (Ku-band) build here to show the HII region alone".
 
-Same north-up 1.2 pc frame as hfs_2026_scripts/local_only/w51_zoom/make_irs2_end.py (frame centre and FOV copied from there;
+Same north-up 1.2 pc frame as hfs_2026_scripts/w51_zoom/make_irs2_end.py (frame centre and FOV copied from there;
 NPIX^2 px shown at 768 CSS px).  Data: the Ginsburg+ 2016 (A&A 595, A27) VLA B+D-array Ku-band continuum, 13.4 GHz,
 0.34 x 0.33" beam (the image published at CDS; public).  Free-free only at 2 cm, so the dust ridge and the hot cores that
 dominate the 3 mm build drop out, and the HII region shows on its own.

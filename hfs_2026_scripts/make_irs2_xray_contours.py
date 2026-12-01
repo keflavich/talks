@@ -11,7 +11,7 @@ same levels, 181-634 sources per arcmin^2, on slide 7's frame, so it registers w
 Usage:  python make_irs2_xray_contours.py
   writes assets/hfs_builds/w51irs2_end_xray_cont.png (transparent, 1536 px shown at 768 CSS px)
 Frame: north-up TAN, 1.2 pc (45.84") on 19h23m39.95s +14d31m06.5s offset 6" west, 1536 px; the same as the other slide 7
-layers (hfs_2026_scripts/local_only/w51_zoom/make_irs2_end.py).  Positions: MOXC RAJ2000/DEJ2000 (ePos ~0.1-0.3").
+layers (hfs_2026_scripts/w51_zoom/make_irs2_end.py).  Positions: MOXC RAJ2000/DEJ2000 (ePos ~0.1-0.3").
 """
 import warnings; warnings.filterwarnings('ignore')
 import os

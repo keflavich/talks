@@ -10,7 +10,7 @@ left 93.654 / top 233.683, rotate -3.333 deg about its top-left).  Neither PNG h
 image to image: SIFT + RANSAC similarity (both are MIRI; no flips needed, checked).  A camera then pulls back from the panel's
 slide-10 pose to slide 12's framing: a spiral similarity about its fixed point, cosine ease in log scale, angle linear in
 the same eased parameter.  Panel and mosaic copy get the same camera, so the mosaic appears around the panel as one image.
-Writes hfs_2026_scripts/local_only/closing_zoom_keyframes.css (to paste into the deck) and a registration check PNG in the
+Writes hfs_2026_scripts/closing_zoom_keyframes.css (to paste into the deck) and a registration check PNG in the
 scratch directory given as argv[1] (default: none).
 (2026-11-30) 2:1 deck (1536 x 768, PR #1's layout): slide 10's panels now sit in a .w2 figure column, the Sgr B2 M panel at
 (492, 59.344) (measured in the browser), and slide 12's map layers are x1.4 and shifted (+107, -178): mosaic 1058.05 x 465.85
@@ -116,7 +116,7 @@ for name, rows in (('zo10P', rowsP), ('zo10M', rowsM)):
     css.append(f'    @keyframes {name} {{')
     css += [f'      {100 * t:.4g}% {{ transform:{m}; opacity:{o:.3g}; }}' for t, m, o in rows]
     css.append('    }')
-out = os.path.join(HERE, 'local_only', 'closing_zoom_keyframes.css')
+out = os.path.join(HERE, 'closing_zoom_keyframes.css')
 open(out, 'w').write('\n'.join(css) + '\n')
 print(f'wrote {os.path.relpath(out, ROOT)}; duration {DUR} s, motion ends at {MOVE_END:.0%}')
 print('  t=0 panel', rowsP[0][1], '; t=1 mosaic', rowsM[-1][1])

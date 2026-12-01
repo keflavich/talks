@@ -2,7 +2,7 @@
 Adam: "add a build betwen 5.1-w51e-sgrb2n-layers/1 and 5.1-w51e-sgrb2n-layers/2 that shows 5.1-w51e-sgrb2n-layers/2 as a contour"
 i.e. the 3 mm layer drawn as contours over the MIRI layer, before the 3 mm image itself.
 
-Same frames and the same T_B conversion as local_only/build07/make_05b.py (target() and alma_tb() copied verbatim, minus the display flip:
+Same frames and the same T_B conversion as build07/make_05b.py (target() and alma_tb() copied verbatim, minus the display flip:
 arrays stay FITS-convention, row 0 at the bottom, and the contour axes use ylim(-0.5, NY - 0.5), as make_07_dust1mm.py).
 Levels: T_B = 3, 10, 30, 100 K (log-spaced, on the log 0.3-300 K scale of the 3 mm layer), the same in both panels; a level below
 4 sigma of a panel's map would be dropped (none is: 4 sigma = 1.5 K for W51-E, 0.9 K for Sgr B2 N; sigma = robust rms of the

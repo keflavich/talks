@@ -14,7 +14,7 @@ overlay that the slide zooms into:
   * the H2O masers, drawn from the Budaiev+ 2025 catalog (499 masers; ~/work/sgrb2/rgb_2025/
     cat_final_unitless_pb_with_matched_columns.fits, 'velocity' in km/s), colored by velocity.
 Registration.  Slide frame (the slide-6 .b2n-stack box, CSS px): the Budaiev+ 2026 panels sit on the long-baseline AVM frame
-(hfs_2026_scripts/local_only/sgrb2n_frame_registration.py: 48.94 panel px/arcsec shown at 1323.07 / 1000 = 64.7511 CSS
+(hfs_2026_scripts/sgrb2n_frame_registration.py: 48.94 panel px/arcsec shown at 1323.07 / 1000 = 64.7511 CSS
 px/arcsec, north up, the core 17:47:19.87 -28:22:18.43 at stack px (686.278, 580.702)); checked here with the long-baseline
 3 mm image, whose contours fall on the panel's own white 3 mm contours.  Figure: north up, square pixels; scale and centre
 fit to the catalog masers, red ones (> 90 km/s) on red cross pixels and blue ones (< 40 km/s) on blue ones.

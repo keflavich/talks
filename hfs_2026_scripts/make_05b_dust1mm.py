@@ -2,7 +2,7 @@
 1.3 mm minus a free-free estimate from 3 mm, as contours over the 3 mm image.  2026-11-29.
 Adam: "add a build to 5.1-w51e-sgrb2n-layers/3 that shows the dust column density (freefree subbed) as an overlay contour"
 
-Same subtraction as slide 7.1 (local_only/build07/make_07_dust1mm.py; load/to_beam/frame/jy2k/offset copied from there):
+Same subtraction as slide 7.1 (build07/make_07_dust1mm.py; load/to_beam/frame/jy2k/offset copied from there):
   1. both bands to one common beam, onto the 5.1 frames (920 x 837 px, 2.0 x 1.82 pc, north up; centres as make_05b.py);
   2. all of the 3 mm treated as optically thin free-free:  S_ff(1.3 mm) = S(3 mm) (nu_1 / nu_3)^-0.1;
   3. dust = S(1.3 mm) - S_ff, as Rayleigh-Jeans T_B at nu_1 in the common beam.

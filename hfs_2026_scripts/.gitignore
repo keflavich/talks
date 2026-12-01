@@ -1,3 +1,8 @@
-# Scripts that read local-only / proprietary data (JWST GO 6151 W51 images, etc.).
-# Kept here so they are backed up by Dropbox, but never committed: gh-pages is published.
+# Scripts that read local-only data: local_only/gallery_helpers/ parses the IAUS 412 abstract booklet (presenter names,
+# abstract numbers).  Kept here so they are backed up by Dropbox, but never committed: gh-pages is published.
+# (Until 2026-11-30 local_only/ also held the GO 6151 / GO 5365 / Yoo+ in prep / Sgr B2 figure scripts; Adam cleared those
+#  and they moved up to hfs_2026_scripts/.)
 local_only/
+# 30 MB diagnostic written by build07/make_07_dust1mm.py
+build07/dust1mm_diag.npz
+__pycache__/

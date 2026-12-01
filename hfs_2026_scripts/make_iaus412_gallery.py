@@ -40,6 +40,14 @@ from Level 1, Planck-calibrated zero point); give its path in the environment va
 The ESA HiPS covers Mon R2 too: on this grid, Pokhrel = 0.998 x HiPS + 23 MJy/sr, i.e. the same map with a higher zero
 point, which lifts only the faint end on the common-scale builds (median 87 -> 110 MJy/sr).
 
+(2026-12-01) Adam: "remove 'streamer' from the IC 5146 name and 'hub' from g148.  Recenter s284 and remove (NW rim)".
+Panel names are now 'IC 5146', 'G148.24+0.41' and 'Sh 2-284' (the names are also the cut-out cache keys: copy
+IC_5146_Streamer.fits -> IC_5146.fits etc. to avoid a refetch).  Sh 2-284 moved from 06h45m16s +00d20m00s, which showed
+mostly the H II region's cavity with the bright rim clump at the top edge, to 06h45m16s +00d23m50s: the brightness-weighted
+centroid of the brightest 10% of 250 um emission within 6' (SPIRE HiPS), so the 2.9e3 MJy/sr clump at 06h45m16.2s +00d22m26s
+and the one at 06h45m14.7s +00d25m17s are both in the field.  SIMBAD: Sh 2-284 06h45m28s +00d17.8m, its exciting cluster
+Dolidze 25 06h45m06s +00d18.0m (both south of the field centre).
+
 Regions (2026-11-27), from the IAUS 412 "Talk Abstracts Booklet" and "Posters Booklet"
 (https://aries.res.in/iaus412-hfs2026/programme.html).  Distances: from the abstract when it gives one,
 otherwise the paper the abstract builds on (last column of TALKS).
@@ -67,7 +75,7 @@ TALKS = [
     ('Musca', '12h28m00s -71d30m00s', 0.14, 'Khanna', 'T51', 'Gould Belt standard'),
     ('Orion A ISF', '05h35m20s -05d15m00s', 0.40, 'Mallick; Puravankara', 'T20, T47', 'Kounkel+ 2017 (~390-410 pc)'),
     ('Serpens South', '18h30m03s -02d02m00s', 0.436, 'Moharana; Caza; Karam', 'T6, T7, T38', 'Ortiz-Leon+ 2017'),
-    ('IC 5146 Streamer', '21h46m30s +47d34m00s', 0.60, 'Kauffmann', 'T32', 'Wang+ 2020; Dewangan+ 2023'),
+    ('IC 5146', '21h46m30s +47d34m00s', 0.60, 'Kauffmann', 'T32', 'Wang+ 2020; Dewangan+ 2023'),
     ('Cepheus A', '22h56m18s +62d01m49s', 0.70, 'Panigrahy; Chakali', 'T29, T49', 'Moscadelli+ 2009'),
     ('Mon R2', '06h07m46.6s -06d23m09s', 0.86, '', '', 'Pokhrel+ 2020 (Gaia DR2, 860 +- 31 pc)'),   # (2026-11-30) not an IAUS 412 region; wide layout only
     ('NGC 2316', '06h59m41.7s -07d46m07s', 1.3, 'Sharma', 'T39', 'Sharma+ 2024'),
@@ -77,8 +85,8 @@ TALKS = [
     ('S309 / Bochum 6', '07h31m52s -19d26m00s', 2.5, 'Aardra S', 'T46', 'Yadav & Sagar 2003 [check]'),
     ('G328.307+0.423', '15h55m48.84s -52d43m06.2s', 2.65, 'Maity', 'T10', 'ATOMS, Liu+ 2020 (I15520-5234)'),
     ('G318.049+0.086', '14h53m42.81s -59d08m56.5s', 3.16, 'Gupta', 'T3', 'ATOMS, Liu+ 2020 (I14498-5856)'),
-    ('G148.24+0.41 hub', '03h56m15.7s +53d52m11s', 3.4, 'Rawat', 'T37', 'Rawat+ 2024'),
-    ('Sh 2-284 (NW rim)', '06h45m16s +00d20m00s', 3.8, 'Kaur', 'T34', 'Kaur abstract (3.8 kpc)'),
+    ('G148.24+0.41', '03h56m15.7s +53d52m11s', 3.4, 'Rawat', 'T37', 'Rawat+ 2024'),
+    ('Sh 2-284', '06h45m16s +00d23m50s', 3.8, 'Kaur', 'T34', 'Kaur abstract (3.8 kpc)'),   # (2026-12-01) recentred, see the docstring
     ('W51', '19h23m42s +14d30m50s', 5.4, 'this talk', 'T58', 'Sato+ 2010'),
     ('W43-MM1', '18h47m47.0s -01d54m26s', 5.5, 'Motte', 'T19', 'Zhang+ 2014'),
     ('Sgr B2', '17h47m20.4s -28d23m07s', 8.2, 'this talk', 'T58', 'GRAVITY 2019'),

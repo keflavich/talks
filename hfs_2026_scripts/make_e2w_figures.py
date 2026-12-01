@@ -32,6 +32,8 @@ E2E = SkyCoord('19:23:43.963 +14:30:34.56', unit=(u.hourangle, u.deg))
 E2NW = SkyCoord('19:23:43.874 +14:30:35.99', unit=(u.hourangle, u.deg))
 HALO = [pe.withStroke(linewidth=3.5, foreground='white')]
 HALO_K = [pe.withStroke(linewidth=3, foreground='black')]
+BGC = os.environ.get('HFS_BG', 'black')   # (2026-12-01) canvas of figure 2: black deck (Adam: "uniformly have black background"); HFS_BG=white = the earlier version
+assert BGC in ('black', 'white'), BGC
 
 
 def offsets(c):
@@ -70,7 +72,7 @@ print('saved', out1)
 
 # ---------- 2. e2w at 45 and 95 GHz ----------
 HW = 0.40                                                  # half-width of the panels [arcsec]
-fig, axs = plt.subplots(1, 2, figsize=(8.0, 4.2), dpi=200, facecolor='white')
+fig, axs = plt.subplots(1, 2, figsize=(8.0, 4.2), dpi=200, facecolor=BGC)
 fig.subplots_adjust(left=0.01, right=0.99, bottom=0.02, top=0.98, wspace=0.03)
 for ax, fn, lab in zip(axs, (vla, alma), ('VLA 45 GHz', 'ALMA 95 GHz')):
     hd = fits.open(fn)[0]
@@ -111,5 +113,5 @@ for ax in axs:
     ax.text(HW - 0.025, un * (tip - 0.065) + 0.03, f'to e2e\n{round(r * D_AU_PER_ARCSEC, -2):.0f} au', color='#7fd4ff',
             fontsize=13.5, ha='left', va='bottom', path_effects=HALO_K)   # ha='left' = display left (x is inverted)
 out2 = os.path.join(outdir, 'e2w_vla45_alma95.png')
-fig.savefig(out2, dpi=200, facecolor='white')
+fig.savefig(out2, dpi=200, facecolor=BGC)
 print('saved', out2)

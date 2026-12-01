@@ -13,7 +13,9 @@
              in the header) [check]. Circular geometric-mean beams assumed for the smoothing kernel.
              Not converted to N(H2): 3 mm includes free-free from the HII regions.
 Contours: N(H2) = 1e23, 3e23, 1e24 cm^-2 (cyan, light blue, white); the key is color-coded on a dark chip.
-White figure background (2026-11-28 "white-background plan").
+White figure background (2026-11-28 "white-background plan"); black again from 2026-12-01 (Adam: "let's revise the deck to
+uniformly have black background instead of jumping between black and white backgrounds").  HFS_BG=white|black (default black);
+the white outputs are ridge_column_W51_SgrB2_wb_<mode>.png, the black ones ridge_column_W51_SgrB2_dk_<mode>.png.
 
 Rebuilt 2026-11-28 from the session transcript (the original scratchpad ridgefig.py of 2026-11-20 was lost);
 step 1 reproduces assets/hfs_ridges/ridge_column_W51_SgrB2_matchedscale.png minus the DR21 box.
@@ -45,7 +47,9 @@ assert mode in ('column', 'columnbox', 'alma', 'hfs1', 'hfs2')
 ALMA = mode in ('alma', 'hfs1', 'hfs2')      # the hfs modes are the alma frame plus overlays
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 mH, mu = 1.6735e-24, 2.8
-INK, INK2 = '#222222', '#555555'
+BGC = os.environ.get('HFS_BG', 'black')       # figure canvas; see the docstring
+assert BGC in ('black', 'white'), BGC
+INK, INK2 = ('#222222', '#555555') if BGC == 'white' else ('#eeeeee', '#bbbbbb')
 LEVELS = [1e23, 3e23, 1e24]
 CCOL = ['#7fdcff', '#4c9bff', 'white']
 CLW = [1.2, 1.2, 1.6]
@@ -145,7 +149,7 @@ else:
             'W51': [('W51-E', SkyCoord('19h23m43.9s +14d30m30s')), ('W51-IRS2', SkyCoord('19h23m40.0s +14d31m06s'))]}
 
 # ---- figure: fixed axes positions so the two steps register exactly ----
-fig = plt.figure(figsize=(12.8, 6.4), dpi=150, facecolor='white')
+fig = plt.figure(figsize=(12.8, 6.4), dpi=150, facecolor=BGC)
 axs = [fig.add_axes([0.065, 0.11, 0.38, 0.76]), fig.add_axes([0.495, 0.11, 0.38, 0.76])]
 cax = fig.add_axes([0.89, 0.11, 0.016, 0.76])
 cmap = plt.get_cmap('inferno').copy()
@@ -220,5 +224,5 @@ if not ALMA:
     cb.add_lines(cs)          # mark the contour levels on the colour bar
 from matplotlib.transforms import Bbox
 # one fixed crop (inches) for every mode, so the build steps register exactly on the slide
-fig.savefig(out, dpi=150, facecolor='white', bbox_inches=Bbox([[0.22, 0.08], [12.50, 6.06]]))
+fig.savefig(out, dpi=150, facecolor=BGC, bbox_inches=Bbox([[0.22, 0.08], [12.50, 6.06]]))
 print('saved', out, fig.get_size_inches() * 150)

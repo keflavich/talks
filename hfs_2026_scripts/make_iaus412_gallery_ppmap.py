@@ -41,6 +41,9 @@ from astropy.coordinates import SkyCoord
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+BGC = os.environ.get('HFS_BG', 'black')   # (2026-12-01) figure canvas: black deck (Adam: "uniformly have black background"); HFS_BG=white = the 11-28 version
+assert BGC in ('black', 'white'), BGC
+CBINK = '#333333' if BGC == 'white' else '#dddddd'   # colour-bar ticks and labels
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location('gal250', os.path.join(HERE, 'make_iaus412_gallery.py'))
@@ -131,7 +134,7 @@ def main(ppdir, cache, out, mode='authors'):
     cells = [(nrow - 1 - i // ncol, i % ncol) for i in range(len(T))]
     GW, GH = ncol * NPIX + (ncol - 1) * gap, nrow * NPIX + (nrow - 1) * gap
     dpi = 100
-    fig = plt.figure(figsize=(W / dpi, H / dpi), dpi=dpi, facecolor='white')
+    fig = plt.figure(figsize=(W / dpi, H / dpi), dpi=dpi, facecolor=BGC)
     cmap = plt.get_cmap('inferno').copy()
     cmap.set_bad('#555555')
     pcpx = FOV_PC / NPIX
@@ -201,11 +204,11 @@ def main(ppdir, cache, out, mode='authors'):
                           extendfrac=0.03)
         cb.set_ticks([1e21, 1e22, 1e23, 1e24])
         cb.set_ticklabels(['10$^{21}$', '10$^{22}$', '10$^{23}$', '10$^{24}$'])
-        cb.ax.tick_params(labelsize=15, length=5, colors='#333333')
+        cb.ax.tick_params(labelsize=15, length=5, colors=CBINK)
         cb.outline.set_visible(False)
-        fig.text((X0 + GW + 8) / W, 1 - 0.945 * GH / H, 'cm$^{-2}$', fontsize=14, color='#333333', ha='left', va='top')
-        fig.text((X0 + GW + 8) / W, 1 - 0.095 * GH / H, 'N(H$_2$)', fontsize=14, color='#333333', ha='left', va='bottom')
-    fig.savefig(out, dpi=dpi, facecolor='white')
+        fig.text((X0 + GW + 8) / W, 1 - 0.945 * GH / H, 'cm$^{-2}$', fontsize=14, color=CBINK, ha='left', va='top')
+        fig.text((X0 + GW + 8) / W, 1 - 0.095 * GH / H, 'N(H$_2$)', fontsize=14, color=CBINK, ha='left', va='bottom')
+    fig.savefig(out, dpi=dpi, facecolor=BGC)
     print('wrote', out, W, H, mode)
 
 

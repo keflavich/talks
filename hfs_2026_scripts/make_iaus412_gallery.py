@@ -53,6 +53,9 @@ import astropy.units as u
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+BGC = os.environ.get('HFS_BG', 'black')   # (2026-12-01) figure canvas: black deck (Adam: "uniformly have black background"); HFS_BG=white = the 11-28 version
+assert BGC in ('black', 'white'), BGC
+CBINK = '#333333' if BGC == 'white' else '#dddddd'   # colour-bar ticks and labels
 
 FOV_PC = 10.0
 NPIX = 330           # per panel in the output PNG (shown at ~165 px on the slide)
@@ -239,7 +242,7 @@ def main(cache, out, mode='names', layout='grid'):
     if layout != 'wide':
         W, H = GW + 110, GH      # canvas is exactly 4:3
     dpi = 100
-    fig = plt.figure(figsize=(W / dpi, H / dpi), dpi=dpi, facecolor='white')
+    fig = plt.figure(figsize=(W / dpi, H / dpi), dpi=dpi, facecolor=BGC)
     cmap = plt.get_cmap('inferno').copy()
     cmap.set_bad('#555555')
     pcpx = FOV_PC / NPIX
@@ -299,11 +302,11 @@ def main(cache, out, mode='names', layout='grid'):
                           extendfrac=0.03)
         cb.set_ticks([10, 100, 1e3, 1e4, 1e5])
         cb.set_ticklabels(['10', '100', '10$^3$', '10$^4$', '10$^5$'])
-        cb.ax.tick_params(labelsize=15, length=5, colors='#333333')
+        cb.ax.tick_params(labelsize=15, length=5, colors=CBINK)
         cb.outline.set_visible(False)
-        fig.text((X0 + GW + 8) / W, 1 - 0.945 * GH / H, 'MJy sr$^{-1}$', fontsize=14, color='#333333', ha='left', va='top')
-        fig.text((X0 + GW + 8) / W, 1 - 0.095 * GH / H, '250 µm', fontsize=14, color='#333333', ha='left', va='bottom')
-    fig.savefig(out, dpi=dpi, facecolor='white')
+        fig.text((X0 + GW + 8) / W, 1 - 0.945 * GH / H, 'MJy sr$^{-1}$', fontsize=14, color=CBINK, ha='left', va='top')
+        fig.text((X0 + GW + 8) / W, 1 - 0.095 * GH / H, '250 µm', fontsize=14, color=CBINK, ha='left', va='bottom')
+    fig.savefig(out, dpi=dpi, facecolor=BGC)
     print('wrote', out, W, H, mode, layout)
     if layout == 'wide':         # panel boxes on the 1536 x 768 slide, for the deck's CSS
         k = 1536 / W

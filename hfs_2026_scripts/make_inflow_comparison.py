@@ -15,6 +15,10 @@ Every value is copied from a public source (checked 2026-11-28):
   G318.049   Gupta+ 2026, ApJ 999, 180 (arXiv:2602.01238), Table 3 (IAUS 412 talk T3): ALMA ATOMS/QUARKS H13CO+,
              filaments F1, F3, F4 of 0.07-0.13 pc; same estimator, 45 deg.  'Total' = sum of the three.
   G328.307   IAUS 412 talk T10 (Maity) abstract: SEDIGISM 13CO/C18O hub-filament system, ~7e-3 Msun/yr into the hub.
+             Scale (added 2026-12-01, Adam: "put scales on G328 and Serpens South too"): not published.  The abstract's
+             only size is the ~0.1 pc ALMA ring in the hub; no paper on ADS or arXiv as of 2026-12-01.  The label gives the
+             SEDIGISM beam instead (28-30" = 0.36-0.39 pc at the gallery's 2.65 kpc, ATOMS / Liu+ 2020), a lower limit on
+             the scale of the measurement [check: the filament lengths in the talk].
   SDC335     Peretto+ 2013, A&A 555, A112 (abstract): total infall 2.5(+-1.0)e-3 Msun/yr onto the central ~1 pc,
              from the infall velocity (Mopra + ALMA).  Peretto gives the opening review (talk T1).
   W33 Main   IAUS 412 talk T25 (Böhm; L. M. Böhm, K. Immer, A. T. Barnes): 7e-4 Msun/yr, the number quoted in the
@@ -24,6 +28,10 @@ Every value is copied from a public source (checked 2026-11-28):
              envelope infall M/t_ff = 2.1(+-0.4)e-4 Msun/yr for a 120 Msun structure in the ~0.6 pc clump.
   G305 GMFs  IAUS 412 poster P10 (Shehu) abstract: 13CO, mean ~121 Msun/Myr along the giant filaments, 45 deg.
   Serpens S  IAUS 412 talk T6 (Moharana) abstract: JCMT C18O, median longitudinal rate ~20 Msun/Myr per filament.
+             Scale (added 2026-12-01): ~0.3 pc, from the published TRAO-FUNS IV analysis of the same region by the same
+             group (Moharana+ 2026, ApJ 997, 117, arXiv:2511.16978, Table A.1): gradients fit along L_fil = 0.11-1.13 pc of
+             filament next to each core, median 0.33 pc (W40 + Serpens South), Mdot = grad(v) M(L_fil) / tan(45 deg).  The
+             JCMT (14") analysis is assumed to use similar lengths [check].
 Abstract numbers refer to the IAUS 412 Talk Abstracts / Posters booklets (https://aries.res.in/iaus412-hfs2026/).
 """
 import sys
@@ -52,12 +60,12 @@ ROWS = [
     ('W51-e2', 'van der Tak+ 2019 · <0.1 pc', [], (1.42e-2, 1.42e-2, 1.42e-2), False),
     ('G318.049', 'Gupta (T3) · ALMA · 0.07–0.13 pc',
      [(v, v - e, v + e) for v, e in g318.values()], (g318_tot, g318_tot - g318_tot_err, g318_tot + g318_tot_err), False),
-    ('G328.307', 'Maity (T10) · SEDIGISM 13CO', [], (7e-3, 7e-3, 7e-3), False),
+    ('G328.307', 'Maity (T10) · SEDIGISM · 0.4 pc beam', [], (7e-3, 7e-3, 7e-3), False),
     ('SDC335', 'Peretto+ 2013 (T1) · central ~1 pc', [], (2.5e-3, 1.5e-3, 3.5e-3), False),
     ('W33 Main', 'Böhm (T25) · talk · ~1 pc', [], (7e-4, 7e-4, 7e-4), False),
     ('Cep A', 'Sandhyarani+ 2026 (T29, T49) · 0.6 pc', [], (2.1e-4, 1.7e-4, 2.5e-4), False),
     ('G305 giant filaments', 'Shehu (P10) · 13CO · ~10 pc', [(1.21e-4, 1.21e-4, 1.21e-4)], None, False),
-    ('Serpens South', 'Moharana (T6) · JCMT · median', [(2e-5, 2e-5, 2e-5)], None, False),
+    ('Serpens South', 'Moharana (T6) · JCMT median · ~0.3 pc', [(2e-5, 2e-5, 2e-5)], None, False),
 ]
 
 HI, LO = '#c0392b', '#3d4b5c'          # Sgr B2 N vs. everyone else

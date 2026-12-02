@@ -24,11 +24,14 @@ Same construction as Taehwa's figure (his: F162M vs F162M - F210M; here H vs H -
     inclusion criterion.  Do downselect the GTC only to the JWST FOV");
   * field: the JWST FOV of his CMD, i.e. where both of his bands have data: GO 6151 F150W2/F162M and F210M i2d coverage,
     saturated holes filled (15.45 arcmin^2 = 38.1 pc^2 at 5.4 kpc, the draft's '38 pc^2'), so the two cards count the same area;
-  * Dawson+'s foreground flag (Notes 'A') removed.
-Counts printed at the end (2026-12-02, in the JWST FOV): O band 114 (27 of them with J; Dawson+'s own masses give 29 >= 20 Msun
-there), B band 139 (28 with J); 18 O-band and 23 B-band stars with J show an excess and are excluded.  Taehwa's JWST count in the
+  * Dawson+'s foreground flag (Notes 'A') removed;
+  * S/N >= 5 in both H and Ks (sigma <= 0.217 mag).  Added 2026-12-02 after Adam asked: "On 3-ridge-column-matchedscale/1, how
+    is there a star at H=25 mag?  That can't be."  It was GTC J192340.77+143058.21, H = 25.62 +- 16.49 (a Ks-only detection
+    whose H flux is consistent with zero), dereddened into the O band.  Without the cut the FOV gave O 114, B 139.
+Counts printed at the end (2026-12-02, in the JWST FOV, with the S/N cut): O band 109 (27 of them with J; Dawson+'s own masses give 29 >= 20 Msun
+there), B band 135 (28 with J); 18 O-band and 23 B-band stars with J show an excess and are excluded.  Taehwa's JWST count in the
 same field: O 67, B 127.  The count depends on the law: with Nishiyama+ 2009 (A_J, A_H, A_Ks = 3.02, 1.73, 1;
-R = 2.37) the same FOV gives O 45, B 91.  Not on the figure (as for his card);
+R = 2.37) the same FOV gives O 44, B 87 (45, 91 before the S/N cut).  Not on the figure (as for his card);
 the numbers go in the slide notes.
 
 HFS_BG=black (default, the black deck) -> assets/hfs_builds/gtc_dawson2025_cmd_ob_dk.png;
@@ -88,7 +91,8 @@ i20 = np.argmin(abs(m - 20))
 HK0, JH0 = Hi[i20] - Ki[i20], Ji[i20] - Hi[i20]
 
 # ---- selection
-ok = np.isfinite(H) & np.isfinite(K) & ~fg
+E5 = 2.5 / np.log(10) / 5                     # S/N >= 5 in both bands
+ok = np.isfinite(H) & np.isfinite(K) & ~fg & (eH <= E5) & (eK <= E5)
 Q = H - R * (H - K)
 hasJ = np.isfinite(J)
 exc = (H - K) - HK0 - ((J - H) - JH0) / SJH

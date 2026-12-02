@@ -27,7 +27,23 @@ Same construction as Taehwa's figure (his: F162M vs F162M - F210M; here H vs H -
   * Dawson+'s foreground flag (Notes 'A') removed;
   * S/N >= 5 in both H and Ks (sigma <= 0.217 mag).  Added 2026-12-02 after Adam asked: "On 3-ridge-column-matchedscale/1, how
     is there a star at H=25 mag?  That can't be."  It was GTC J192340.77+143058.21, H = 25.62 +- 16.49 (a Ks-only detection
-    whose H flux is consistent with zero), dereddened into the O band.  Without the cut the FOV gave O 114, B 139.
+    whose H flux is consistent with zero), dereddened into the O band.  Without the cut the FOV gave O 114, B 139;
+  * Taehwa's foreground cut, A_V >= 12.  Added 2026-12-02 after Adam asked: "let's remove the stars from the GTC sample that fail
+    the JWST-derived extinction cut; these are foreground sources and can be excluded now that we know better where to put the
+    cut."  His cut is AV_FG = 12 (paper_figures.ipynb cell 3: "A_V from the F162M vs F162M-F210M CMD below this: foreground"),
+    with A_V from his get_av (av_spatial_map_branches.ipynb cell 2): CT06 MWLoc, each star slid along the reddening vector
+    onto the straight line through the 1 Myr PARSEC isochrone at 0.1 and 20 Msun.  Here the same construction runs on H vs
+    H - Ks (CT06 at the UKIDSS H, K effective wavelengths 1.6313, 2.2010 um, Hewett+ 2006: A_H, A_Ks = 0.177, 0.108 A_V, so
+    A_V = 12 is H - Ks = 0.71 at the 20 Msun end).  It removes no band star.  Dawson+'s foreground flag already removed every
+    band star below A_V = 12 (11 O, 26 B); it also removes 5 O-band stars at A_V = 12-15 that this cut alone would keep.
+    The lowest A_V left in the bands is 17.5 (O) and 14.7 (B), H - Ks >= 0.96.
+    Per-star check against his catalog (gtc_band_coords.py lists the 285 GTC band stars, excess ones included;
+    export_yoo_v5_av_at_gtc.py runs his own code on HiPerGator -> data/yoo_v5_av_at_gtc_cands.csv; not used by this script):
+    281 have a v5 source within 0.6".  Taking the brightest one in F210M as the counterpart, no O-band star and 2 B-band
+    stars (rows 4576, 6043) have a counterpart with A_V < 12.  Both counterparts are 2.4-2.7 mag fainter in F210M than the GTC
+    Ks (median Ks - F210M over the bands: -0.3, MAD 0.2) and far bluer (F162M - F210M 0.5, 0.4 vs H - Ks 2.9, 2.1).  So they are
+    other stars, not the GTC source, and these two are kept.  The same holds for the 13 excess stars (3 O, 10 B) with an
+    A_V < 12 counterpart, all 1-3 mag fainter in F210M than in Ks.
 Counts printed at the end (2026-12-02, in the JWST FOV, with the S/N cut): O band 109 (27 of them with J; Dawson+'s own masses give 29 >= 20 Msun
 there), B band 135 (28 with J); 18 O-band and 23 B-band stars with J show an excess and are excluded.  Taehwa's JWST count in the
 same field: O 67, B 127.  The count depends on the law: with Nishiyama+ 2009 (A_J, A_H, A_Ks = 3.02, 1.73, 1;
@@ -90,6 +106,22 @@ QTOP = Qi.min()
 i20 = np.argmin(abs(m - 20))
 HK0, JH0 = Hi[i20] - Ki[i20], Ji[i20] - Hi[i20]
 
+# ---- A_V as Taehwa's get_av computes it for his foreground cut (see the docstring), on H vs H - Ks
+from dust_extinction.averages import CT06_MWLoc
+_ct06 = CT06_MWLoc()
+CH, CK = (float(_ct06(1 / (w * u.um))) for w in (1.6313, 2.2010))      # A_H / A_V, A_Ks / A_V (UKIDSS lambda_eff)
+_ms = c['Mass']                                                         # his line uses the current mass (parsec col6)
+_a, _b = np.argmin(abs(_ms - 0.1)), np.argmin(abs(_ms - 20))
+ISO_SLOPE = (Hi[_b] - Hi[_a]) / ((Hi[_b] - Ki[_b]) - (Hi[_a] - Ki[_a]))
+ISO_ICPT = Hi[_a] - ISO_SLOPE * (Hi[_a] - Ki[_a])
+AV_FG = 12
+
+
+def get_av(color, mag):
+    m_ext = CH / (CH - CK)
+    x = (mag - m_ext * color - ISO_ICPT) / (ISO_SLOPE - m_ext)          # where the reddening vector meets the line
+    return np.maximum((mag - (ISO_SLOPE * x + ISO_ICPT)) / CH, 0)       # NaN stays NaN
+
 # ---- selection
 E5 = 2.5 / np.log(10) / 5                     # S/N >= 5 in both bands
 ok = np.isfinite(H) & np.isfinite(K) & ~fg & (eH <= E5) & (eK <= E5)
@@ -107,7 +139,10 @@ for fn in I2DS:                     # inside both mosaics; saturated cores (NaN 
     f1 = np.zeros(len(t), bool)
     f1[inside] = cov[y[inside], x[inside]]
     foot &= f1
-base = ok & foot & ~excess
+AV = get_av(H - K, H)
+fgav = AV < AV_FG                   # his foreground; NaN (no H or Ks) is False, and those are not in ok anyway
+nfg_av = [(ok & foot & ~excess & fgav & b).sum() for b in ((Q <= Q95) & (Q >= QTOP), (Q > Q95) & (Q <= Q10))]
+base = ok & foot & ~excess & ~fgav
 inO = base & (Q <= Q95) & (Q >= QTOP)
 inB = base & (Q > Q95) & (Q <= Q10)
 
@@ -121,6 +156,9 @@ FILL_O, FILL_B = ('#4b3f9e', '#17705a') if dark else ('#e6e5f1', '#d5ede6')
 RED = '#ff5a5a' if dark else '#ff0000'
 PT = '#4aa8ff' if dark else '#1e90ff'
 PTEDGE, PTLW = (BGC, 0.8) if dark else ('black', 0.5)
+# 2026-12-02 (Adam: "make the point sizes the same in the GTC and JWST images"): s = 25 pt^2 draws 7 px markers on this
+# 947 x 936 canvas, the size of Taehwa's markers on yoo_inprep_cmd_v5_masked2.png beside it (was 42, 9 px)
+PTS = 25
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 20, 'axes.linewidth': 3,
                      'xtick.major.width': 2.5, 'ytick.major.width': 2.5, 'xtick.major.size': 9, 'ytick.major.size': 9})
 fig = plt.figure(figsize=(9.47, 9.36), dpi=100, facecolor=BGC)
@@ -141,7 +179,7 @@ for lab, L in MARTINS + [('10 M$_\\odot$', None)]:
     ax.text(hh - kk - 0.1, hh, lab, color=RED, fontsize=15, ha='right', va='center', zorder=4)
 hk = H - K
 sb = inO | inB
-ax.scatter(hk[sb], H[sb], s=42, c=PT, edgecolors=PTEDGE, linewidths=PTLW, zorder=5)
+ax.scatter(hk[sb], H[sb], s=PTS, c=PT, edgecolors=PTEDGE, linewidths=PTLW, zorder=5)
 # reddening vector, A_V = 20
 ax.annotate('', xy=(0.4 + 20 * (AH - AK), 17.4 + 20 * AH), xytext=(0.4, 17.4),        # below the B band, clear of the data
             arrowprops=dict(arrowstyle='-|>', color=FG, lw=2.5, mutation_scale=22), zorder=6)
@@ -164,7 +202,7 @@ qo = Q95 - 0.45 * (Q95 - QTOP) * 0.6
 ax.text(0.72, qo + R * 0.72, 'O stars', color=PURPLE, fontsize=25, fontweight='bold', rotation=ANG,
         rotation_mode='anchor', ha='center', va='center', zorder=6)
 leg = ax.legend(handles=[Line2D([], [], color=RED, lw=3, label='PARSEC 1 Myr'),
-                         Line2D([], [], ls='', marker='o', ms=7, mfc=PT, mec=PTEDGE, mew=PTLW, label='catalog')],
+                         Line2D([], [], ls='', marker='o', ms=PTS ** 0.5, mfc=PT, mec=PTEDGE, mew=PTLW, label='catalog')],
                 loc='lower left', fontsize=15, frameon=False, handlelength=1.6, borderaxespad=0.6)
 for tx in leg.get_texts():
     tx.set_color(FG)
@@ -177,3 +215,5 @@ print('JWST FOV (%d GTC sources): O band %d (%d with J), B band %d (%d with J); 
     (ok & foot & excess & (Q <= Q95) & (Q >= QTOP)).sum(), (ok & foot & excess & (Q > Q95) & (Q <= Q10)).sum()))
 off = (inO | inB) & ((hk > X1) | (H > Y0))
 print('band stars outside the axes: %d' % off.sum())
+print('A_V < %g (his foreground cut, CT06 on H, Ks) removed from the bands: O %d, B %d; lowest A_V left: O %.1f, B %.1f' % (
+    AV_FG, nfg_av[0], nfg_av[1], AV[inO].min(), AV[inB].min()))

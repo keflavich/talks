@@ -51,7 +51,7 @@ _src = open(os.path.join(HERE, 'make_gtc_cmd_count.py')).read()
 G = {'__file__': os.path.join(HERE, 'make_gtc_cmd_count.py'), '__name__': 'gtc_cmd'}
 exec(compile(_src[:_src.index('# ---- figure')], 'make_gtc_cmd_count.py', 'exec'), G)
 sc, ok, foot, Q, hasJ, excess = (G[k] for k in ('sc', 'ok', 'foot', 'Q', 'hasJ', 'excess'))
-oband = ok & foot & (Q <= G['Q95']) & (Q >= G['QTOP'])
+oband = ok & foot & ~G['fgav'] & (Q <= G['Q95']) & (Q >= G['QTOP'])        # fgav: Taehwa's A_V < 12 foreground cut (removes none)
 gtc_noexc, gtc_untested, gtc_exc = oband & hasJ & ~excess, oband & ~hasJ, oband & excess
 assert (gtc_noexc | gtc_untested).sum() == G['inO'].sum()
 

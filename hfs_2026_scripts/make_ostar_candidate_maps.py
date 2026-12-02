@@ -14,12 +14,18 @@ selection code, run from that file), split by the IR-excess test, which needs J:
   * no IR excess: J, H, Ks, within 0.1 mag + 2 sigma of the hot-star reddening line in J-H vs H-Ks (on the CMD card);
   * excess untested: no J (on the CMD card);
   * IR excess: J, H, Ks, more than 0.1 mag + 2 sigma redward of that line (NOT on the CMD card).
-JWST (Taehwa): needs his NIRCam catalog, which is not on this laptop (2026-12-02); TAEHWA_CAT=<file> adds that slide.
+JWST (Taehwa Yoo; Yoo+ in prep.): data/yoo_v5_ob_classes.csv, exported on HPG by export_yoo_v5_ob_classes.py with his own
+selection code (lower_branch_ob_cmd.ipynb, the notebook behind the slide-3 CMD card: v5 catalog, O 67).  Its O-band sources split by
+his branch test, which needs F360M and F480M:
+  * no IR excess: lower branch, F360M-F480M <= 0.15 + 0.25 (F162M-F210M) (on the CMD card);
+  * excess untested: no F360M or no F480M (NOT on the CMD card: his lower branch requires the test);
+  * IR excess: upper branch, redder than that line (NOT on the CMD card).
+Adam (2026-12-02): "I wanted to see both Taehwa's and Aden's.  So there should be two separate slides I can blink, one with
+Taehwa's JWST and one with Aden's GTC sample."
 
 Outputs (black deck): assets/hfs_builds/ostar_cands_gtc_on_gtcks_dk.png (and ostar_cands_jwst_on_gtcks_dk.png).
 """
 import os
-import sys
 import warnings
 import numpy as np
 from astropy.io import fits
@@ -31,6 +37,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from astropy.coordinates import SkyCoord
+from astropy.table import Table
 
 warnings.filterwarnings('ignore')
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -82,14 +90,14 @@ MK = {'noexc': 'o', 'untested': 's', 'exc': 'D'}
 
 
 def draw(groups, title, note, out):
-    """groups: list of (key, mask-or-coords, legend text); same frame and stretch for every slide."""
+    """groups: list of (key, SkyCoord, legend text); same frame and stretch for every slide."""
     fig = plt.figure(figsize=(14.8, 7.22), dpi=200, facecolor='black')
     ax = fig.add_axes([0.005, 0.165, 0.99, 0.83], facecolor='black')
     ax.imshow(img, origin='lower', cmap='gray', vmin=0, vmax=1, interpolation='nearest')
     ax.contour(covt.astype(float), [0.5], colors='white', linewidths=0.8, linestyles='--', alpha=0.6)
     hand = []
     for key, sel, lab in groups:
-        x, y = wt.world_to_pixel(sc[sel])
+        x, y = wt.world_to_pixel(sel)
         ax.scatter(x, y, s=105 if key != 'exc' else 80, marker=MK[key], facecolors='none', edgecolors=COL[key],
                    linewidths=1.4, zorder=5)
         hand.append(Line2D([], [], ls='', marker=MK[key], ms=11, mfc='none', mec=COL[key], mew=1.8, label=lab))
@@ -119,9 +127,9 @@ def draw(groups, title, note, out):
     print('wrote', os.path.relpath(out, ROOT))
 
 
-draw([('noexc', gtc_noexc, 'no IR excess (J, H, K$_s$): %d' % gtc_noexc.sum()),
-      ('untested', gtc_untested, 'excess untested (no J): %d' % gtc_untested.sum()),
-      ('exc', gtc_exc, 'IR excess (J, H, K$_s$): %d, not on the CMD card' % gtc_exc.sum())],
+draw([('noexc', sc[gtc_noexc], 'no IR excess (J, H, K$_s$): %d' % gtc_noexc.sum()),
+      ('untested', sc[gtc_untested], 'excess untested (no J): %d' % gtc_untested.sum()),
+      ('exc', sc[gtc_exc], 'IR excess (J, H, K$_s$): %d, not on the CMD card' % gtc_exc.sum())],
      'GTC EMIR (Dawson+ 2025): O-star candidates from H vs H $-$ K$_s$',
      'Candidates: GTC stars in the JWST field that deredden (Rieke & Lebofsky 1985) onto the 1 Myr PARSEC isochrone above O9.5 V at 5.4 kpc.\n'
      'IR excess: more than 0.1 mag + 2$\\sigma$ redward of the hot-star reddening line in J $-$ H vs H $-$ K$_s$, so the test needs J.\n'
@@ -131,5 +139,21 @@ mf = np.asarray(np.ma.filled(np.ma.asarray(G['t']['mass1']).astype(float), np.na
 print('GTC O band in the JWST FOV: %d no excess, %d untested, %d excess; Dawson+ 1 Myr mass >= 20 in the FOV: %d (%d of them no-excess O band)' % (
     gtc_noexc.sum(), gtc_untested.sum(), gtc_exc.sum(), (ok & foot & (mf >= 20)).sum(), (gtc_noexc & (mf >= 20)).sum()))
 print('frame %d x %d px, %.3f"/px, turned 180: %s' % (nx, ny, PIX, flip))
-if os.environ.get('TAEHWA_CAT'):
-    sys.exit('TAEHWA_CAT: the JWST slide is not written yet (needs his catalog columns)')
+
+# ---- JWST (Taehwa), same frame
+y5 = Table.read(os.path.join(HERE, 'data', 'yoo_v5_ob_classes.csv'), format='ascii.csv', comment='#')
+yO = y5[y5['band'] == 'O']
+ysc = SkyCoord(yO['ra'], yO['dec'], unit='deg')
+yk = {k: np.asarray(yO['branch'] == b) for k, b in [('noexc', 'lower'), ('untested', 'untested'), ('exc', 'upper')]}
+assert yk['noexc'].sum() == 67, yk['noexc'].sum()          # the O count on Taehwa's CMD card (slide 3)
+x, y = wt.world_to_pixel(ysc)
+assert ((x > -0.5) & (x < nx - 0.5) & (y > -0.5) & (y < ny - 0.5)).all()
+draw([('noexc', ysc[yk['noexc']], 'no IR excess: %d' % yk['noexc'].sum()),
+      ('untested', ysc[yk['untested']], 'excess untested (no F360M or F480M): %d, not on the CMD card' % yk['untested'].sum()),
+      ('exc', ysc[yk['exc']], 'IR excess: %d, not on the CMD card' % yk['exc'].sum())],
+     'JWST NIRCam (Yoo+ in prep.): O-star candidates from F162M vs F162M $-$ F210M',
+     'Candidates: NIRCam stars (A$_V$ > 12) that deredden (Chiar & Tielens 2006) onto the 1 Myr PARSEC isochrone above O9.5 V at 5.4 kpc.\n'
+     'IR excess: F360M $-$ F480M redder than 0.15 + 0.25 (F162M $-$ F210M), the upper branch of Yoo+, so the test needs F360M and F480M.\n'
+     'A 2 $\\mu$m excess, if present, mimics a more luminous, more reddened star.  Background: GTC K$_s$, asinh stretch; dashed line: JWST coverage.',
+     os.path.join(ROOT, 'assets', 'hfs_builds', 'ostar_cands_jwst_on_gtcks_dk.png'))
+print('JWST O band: %d no excess, %d untested, %d excess' % tuple(yk[k].sum() for k in ('noexc', 'untested', 'exc')))

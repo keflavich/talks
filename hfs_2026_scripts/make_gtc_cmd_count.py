@@ -28,7 +28,8 @@ The O count depends on the law: Nishiyama+ 2009 (A_H/A_K = 1.73) roughly halves 
 the numbers go in the slide notes.
 
 HFS_BG=black (default, the black deck) -> assets/hfs_builds/gtc_dawson2025_cmd_ob_dk.png;
-HFS_BG=white -> gtc_dawson2025_cmd_ob_wb.png.  947 x 936 px, the size of yoo_inprep_cmd_v5_masked2.png, on the same axes (H - Ks -0.8 to 6.5, H 7.5 to 28).
+HFS_BG=white -> gtc_dawson2025_cmd_ob_wb.png, in Taehwa's colours (2026-12-02, Adam: "GTC first, then JWST.  They should
+also be the same color (let's keep the white background)"): this is the one on the slide.  947 x 936 px, the size of yoo_inprep_cmd_v5_masked2.png, on the same axes (H - Ks -0.8 to 6.5, H 7.5 to 28).
 """
 import os
 import warnings
@@ -102,10 +103,12 @@ inB = base & (Q > Q95) & (Q <= Q10)
 dark = BG == 'black'
 FG = 'white' if dark else 'black'
 BGC = 'black' if dark else 'white'
-PURPLE, GREEN = ('#9d8cff', '#3fd3a2') if dark else ('#6c63b5', '#1b9e77')
-FILL_O, FILL_B = ('#4b3f9e', '#17705a') if dark else ('#e6e3f4', '#d4ede5')
-RED = '#ff5a5a' if dark else '#e00000'
-PT = '#4aa8ff' if dark else '#1f8fff'
+# white: Taehwa's colours, sampled from yoo_inprep_cmd_v5_source.png (band labels, band fills, isochrone, points with a thin black edge)
+PURPLE, GREEN = ('#9d8cff', '#3fd3a2') if dark else ('#7570b3', '#1b9e77')
+FILL_O, FILL_B = ('#4b3f9e', '#17705a') if dark else ('#e6e5f1', '#d5ede6')
+RED = '#ff5a5a' if dark else '#ff0000'
+PT = '#4aa8ff' if dark else '#1e90ff'
+PTEDGE, PTLW = (BGC, 0.8) if dark else ('black', 0.5)
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 20, 'axes.linewidth': 3,
                      'xtick.major.width': 2.5, 'ytick.major.width': 2.5, 'xtick.major.size': 9, 'ytick.major.size': 9})
 fig = plt.figure(figsize=(9.47, 9.36), dpi=100, facecolor=BGC)
@@ -127,7 +130,7 @@ for lab, L in MARTINS + [('10 M$_\\odot$', None)]:
 hk = H - K
 s1 = (inO | inB) & hasJ
 s2 = (inO | inB) & ~hasJ
-ax.scatter(hk[s1], H[s1], s=42, c=PT, edgecolors=BGC, linewidths=0.8, zorder=5)
+ax.scatter(hk[s1], H[s1], s=42, c=PT, edgecolors=PTEDGE, linewidths=PTLW, zorder=5)
 ax.scatter(hk[s2], H[s2], s=42, facecolors='none', edgecolors=PT, linewidths=1.6, zorder=5)
 # reddening vector, A_V = 20
 ax.annotate('', xy=(0.4 + 20 * (AH - AK), 17.4 + 20 * AH), xytext=(0.4, 17.4),        # below the B band, clear of the data
@@ -151,7 +154,7 @@ qo = Q95 - 0.45 * (Q95 - QTOP) * 0.6
 ax.text(0.72, qo + R * 0.72, 'O stars', color=PURPLE, fontsize=25, fontweight='bold', rotation=ANG,
         rotation_mode='anchor', ha='center', va='center', zorder=6)
 leg = ax.legend(handles=[Line2D([], [], color=RED, lw=3, label='PARSEC 1 Myr'),
-                         Line2D([], [], ls='', marker='o', ms=7, mfc=PT, mec=BGC, label='GTC JHK$_s$, no IR excess'),
+                         Line2D([], [], ls='', marker='o', ms=7, mfc=PT, mec=PTEDGE, mew=PTLW, label='GTC JHK$_s$, no IR excess'),
                          Line2D([], [], ls='', marker='o', ms=7, mfc='none', mec=PT, mew=1.6, label='GTC H, K$_s$ only')],
                 loc='lower left', fontsize=15, frameon=False, handlelength=1.6, borderaxespad=0.6)
 for tx in leg.get_texts():

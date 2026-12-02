@@ -9,7 +9,13 @@ Adam's TODO wants "the alma zooms identifying it with ca2".  The positions say C
     (Xu+ 2009; the star may not share it).  The centroids of the saturated (NaN) cores, shifted onto Gaia with
     check_gaia_astrometry.py's offset, agree to ~30 mas (printed below for comparison).  Drawn: the fit position moved to
     the ALMA epoch with the IRS2 maser motion (the bulk motion of the region, ~6 mas/yr, mostly Galactic rotation).
-  * Chandra: MOXC p1_367 (Townsley+ 2014; ePos 0.03" statistical, the frame tie is not included) is 0.13" from CA1, 0.41" from CA2.
+  * Chandra (2026-12-02, Adam: "yes, update slide 12"): drawn at the registered position from chandra_jwst_register.py
+    (ADOPTED: ObsIDs 2524 + 3711 merged, ML fit with MOXC p1_366 tied, 0.5-8 keV, tied to the NIRCam/Gaia DR3 frame with 41
+    X-ray-NIRCam matches), 19:23:40.1245 +14:31:05.7099 at epoch 2025.34 for a source that moves with the reference stars,
+    +-52 / 61 mas per axis (centroid, registration, source model).  Moved to the ALMA epoch like the NIRCam position:
+    0.11" from CA1 (2.2 sigma), 0.40" from CA2 (7.6 sigma); drawn as the 95% circle (0.14"; a 1-sigma circle would
+    leave CA1 just outside and read as a mismatch).  Until 2026-12-02 the
+    figure drew the published MOXC p1_367 (Townsley+ 2014; ePos 0.03" statistical, no frame tie): 0.13" from CA1, 0.41" from CA2.
   * Yoo+ 2026 (AJ 171, 208) also identify their #19 = CA1 with IRS2E.
 Left: NIRCam F210M / F182M / F140M as R / G / B (saturated cores filled white; the long-wave filters are NaN over
 >2.5" around IRS2E, so they cannot be used here), 3" north up, ALMA 1.3 mm long-baseline contours.
@@ -37,7 +43,9 @@ J = '/Users/adam/work/w51/jwst/jw06151-o001_t003_nircam_clear-{}_i2d.fits'
 B6 = '/Users/adam/work/w51/ds9.bck.dir/Frame6/W51ncax.cont.image.pbcor.fits'
 CA = {'CA1': SkyCoord('19h23m40.11825s +14d31m05.7697s'), 'CA2': SkyCoord('19h23m40.09887s +14d31m05.7533s'),
       'CA3': SkyCoord('19h23m40.09924s +14d31m05.6428s')}                  # Tang+ 2022, long-baseline ALMA source list
-XR = SkyCoord(290.917193, 14.518284, unit='deg')                          # MOXC p1_367 (ePos 0.03" statistical; MOXC ties each ObsID to 2MASS, drawn as 0.1" [check])
+XR_MOXC = SkyCoord(290.917193, 14.518284, unit='deg')                     # MOXC p1_367 as published (ePos 0.03" statistical; MOXC ties each ObsID to 2MASS); printed only
+XR_REG = SkyCoord('19h23m40.1245s +14d31m05.7099s')                       # chandra_jwst_register.py ADOPTED: Gaia DR3 frame, epoch 2025.34 (moves with the reference stars)
+XR_ERR = 0.14                                                             # arcsec, drawn radius: 95% (2.45 sigma; sigma 52 / 61 mas per axis, ~57 mean)
 JW_MINUS_GAIA = (18., 14.)                                                # mas, dRA*, dDec (check_gaia_astrometry.py, NIRCam SW)
 JW_FIT = SkyCoord('19h23m40.1153s +14d31m05.728s')                       # HiPerGator stpsf fit, Gaia DR3 frame, epoch 2025.34
 PM, DT = (-2.49, -5.51), 2025.34 - 2015.83                               # mas/yr E, N (Xu+ 2009 IRS2 masers); JWST - ALMA epochs, yr
@@ -82,7 +90,10 @@ print(f'NaN-core mean: {JW.to_string("hmsdms", precision=4)} (filter-to-filter s
 print('PSF fit, as observed: ' + ', '.join(f'{k} {JW_FIT.separation(s).arcsec:.3f}"' for k, s in CA.items()))
 JW = JW_FIT.spherical_offsets_by(-PM[0] * DT * u.mas, -PM[1] * DT * u.mas)
 print('PSF fit at the ALMA epoch (drawn): ' + ', '.join(f'{k} {JW.separation(s).arcsec:.3f}"' for k, s in CA.items()))
-print('X-ray (MOXC p1_367): ' + ', '.join(f'{k} {XR.separation(s).arcsec:.3f}"' for k, s in CA.items()))
+print('X-ray (MOXC p1_367, published): ' + ', '.join(f'{k} {XR_MOXC.separation(s).arcsec:.3f}"' for k, s in CA.items()))
+print('X-ray registered, as at 2025.34: ' + ', '.join(f'{k} {XR_REG.separation(s).arcsec:.3f}"' for k, s in CA.items()))
+XR = XR_REG.spherical_offsets_by(-PM[0] * DT * u.mas, -PM[1] * DT * u.mas)
+print('X-ray registered, at the ALMA epoch (drawn): ' + ', '.join(f'{k} {XR.separation(s).arcsec:.3f}"' for k, s in CA.items()))
 
 cen = SkyCoord((CA['CA1'].ra + CA['CA2'].ra) / 2, (CA['CA1'].dec + CA['CA2'].dec) / 2)
 fig, axs = plt.subplots(1, 2, figsize=(10, 5), facecolor='k')
@@ -125,8 +136,8 @@ x, y = wr.world_to_pixel(JW)
 ax.add_patch(Circle((x, y), JW_ERR * pp, fill=False, ec=C_JW, lw=2))
 ax.text(x + JW_ERR * pp + 8, y - JW_ERR * pp - 4, 'JWST', color=C_JW, fontsize=12, ha='left', va='top')
 x, y = wr.world_to_pixel(XR)
-ax.add_patch(Circle((x, y), 0.1 * pp, fill=False, ec=C_XR, lw=2, ls='--'))
-ax.text(x - 0.1 * pp - 4, y, 'Chandra', color=C_XR, fontsize=12, ha='right', va='center')
+ax.add_patch(Circle((x, y), XR_ERR * pp, fill=False, ec=C_XR, lw=2, ls='--'))
+ax.text(x, y - XR_ERR * pp - 6, 'Chandra', color=C_XR, fontsize=12, ha='center', va='top')   # below: at 0.14" a label to the left runs into the NIRCam panel
 bm = fits.getheader(B6)
 ax.text(NR - 12, 14, f'ALMA 1.3 mm, beam {bm["BMAJ"] * 3600 * 1e3:.0f} mas', color='w', fontsize=11, ha='right', va='bottom')
 sb = 0.1 * pp; ax.plot([30, 30 + sb], [20, 20], color='w', lw=3)

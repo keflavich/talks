@@ -30,7 +30,16 @@ so the frames still register.  Adam: "on 4-ridge-hfs-overlays/0, fade out the W5
 important image".  Outputs ridge_column_W51_SgrB2_dk_hfs1_nolab.png, ..._hfs2_nolab.png; slide 4's base (..._dk_alma.png) keeps
 its labels, so they fade out with the first build.
 
-Usage: python make_ridge_column.py column|columnbox|alma|hfs1|hfs2 OUT.png
+gtc / jwst (2026-12-02): the alma frame with the W51 panel's T_B map replaced by a near-IR color image of the same field, for the
+  CMD builds of slide 3 (the CMD cards cover the Sgr B2 panel and the color bar).  Adam (2026-12-02): "on the slides showing the color
+  magnitude diagrams, have them show the corresponding gtc and jwst color images replacing/overlaying the alma image".
+  gtc : GTC EMIR Ks / H / J (R / G / B), the Dawson+ 2025 mosaics (~/work/w51/gtc/FinalMosaics/good_wcs_?_mosaic.fits, 0.19"/px)
+  jwst: JWST NIRCam F210M / F162M / F140M (R / G / B; the bands nearest Ks / H / J), GO 6151 i2d mosaics; saturated cores
+        (NaN holes inside the coverage) filled with the channel maximum, so they come out white
+  Each channel: asinh stretch between its 0.5 and 99.7 percentiles over the covered part of the panel; no coverage = the
+  panel's no-coverage gray.  The N(H2) contours, labels and scale bar stay, so the frames register with alma.
+
+Usage: python make_ridge_column.py column|columnbox|alma|hfs1|hfs2|gtc|jwst OUT.png
 """
 import os, sys, warnings
 warnings.filterwarnings('ignore')
@@ -48,8 +57,9 @@ from astropy import constants as c
 from reproject import reproject_interp
 
 mode, out = sys.argv[1], sys.argv[2]
-assert mode in ('column', 'columnbox', 'alma', 'hfs1', 'hfs2')
-ALMA = mode in ('alma', 'hfs1', 'hfs2')      # the hfs modes are the alma frame plus overlays
+assert mode in ('column', 'columnbox', 'alma', 'hfs1', 'hfs2', 'gtc', 'jwst')
+ALMA = mode in ('alma', 'hfs1', 'hfs2', 'gtc', 'jwst')      # the hfs, gtc, jwst modes are the alma frame plus overlays / swaps
+NIR = mode in ('gtc', 'jwst')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 mH, mu = 1.6735e-24, 2.8
 BGC = os.environ.get('HFS_BG', 'black')       # figure canvas; see the docstring
@@ -124,6 +134,46 @@ def alma_tb(f, wt, sh, nu_default=96.0, dkpc=None):
 
 
 VMIN_ALMA = 0.3
+
+
+def nir_rgb(center, dkpc, pix=0.004):
+    """(2026-12-02) gtc / jwst: R, G, B on a north-up grid of the W51 panel at `pix` pc/px; returns rgb (uint8, rows south->north; no coverage = gray)."""
+    from scipy.ndimage import binary_fill_holes
+    npx = int(round(2 * HALF / pix))
+    w = WCS(naxis=2); w.wcs.ctype = ['RA---TAN', 'DEC--TAN']; w.wcs.crval = [center.ra.deg, center.dec.deg]
+    d = pix / (dkpc * 1e3) * 180 / np.pi; w.wcs.cdelt = [-d, d]; w.wcs.crpix = [npx / 2 + 0.5, npx / 2 + 0.5]
+    if mode == 'gtc':
+        G = '/Users/adam/work/w51/gtc/FinalMosaics/good_wcs_%s_mosaic.fits'
+        files, blk = [(G % 'k', 0), (G % 'h', 0), (G % 'j', 0)], 1
+    else:
+        J = '/Users/adam/work/w51/jwst/jw06151-o001_t003_nircam_%s_i2d.fits'
+        files, blk = [(J % 'clear-f210m', 'SCI'), (J % 'f150w2-f162m', 'SCI'), (J % 'clear-f140m', 'SCI')], 4
+    chans, covs = [], []
+    for f, ext_ in files:
+        h = fits.open(f, memmap=True)[ext_]
+        a = np.array(h.data, dtype=np.float32); wf = WCS(h.header).celestial
+        fin = np.isfinite(a) & (a != 0)
+        cov = binary_fill_holes(fin)                     # holes inside the coverage = saturated cores
+        a[cov & ~fin] = np.nanmax(np.where(fin, a, np.nan))
+        a[~cov] = 0
+        if blk > 1:                                      # block-average to ~0.125" before resampling to 0.15"
+            ny, nx = (a.shape[0] // blk) * blk, (a.shape[1] // blk) * blk
+            a = a[:ny, :nx].reshape(ny // blk, blk, nx // blk, blk).mean(axis=(1, 3))
+            cov = cov[:ny, :nx].reshape(ny // blk, blk, nx // blk, blk).mean(axis=(1, 3))
+            wf = wf[::blk, ::blk]
+        o, _ = reproject_interp((a, wf), w, shape_out=(npx, npx), order='bilinear')
+        c_, _ = reproject_interp((cov.astype(float), wf), w, shape_out=(npx, npx), order='bilinear')
+        chans.append(np.nan_to_num(o)); covs.append(np.nan_to_num(c_) > 0.99)
+        print(f'  {os.path.basename(f)[-28:]}: {100 * covs[-1].mean():.0f}% of the panel covered')
+    covered = np.logical_and.reduce(covs)
+    out = []
+    for o in chans:
+        lo, hi = np.percentile(o[covered], [0.5, 99.7])
+        x = np.clip((o - lo) / (hi - lo), 0, None)
+        out.append(np.clip(np.arcsinh(x / 0.02) / np.arcsinh(1 / 0.02), 0, 1))
+    rgb = (np.stack(out, -1) * 255).round().astype(np.uint8)
+    rgb[~covered] = (0x55, 0x55, 0x55)                   # the panel's no-coverage gray (cmap 'bad')
+    return rgb
 # Sgr B2 N (K2 hot core), M, S: 3 mm peaks in the ALMA mosaic (the old figure's N and S were 6-8" off)
 B2N, B2M, B2S = SkyCoord('17h47m19.9s -28d22m18.5s'), SkyCoord('17h47m20.2s -28d23m04.8s'), SkyCoord('17h47m20.5s -28d23m45.3s')
 if ALMA:
@@ -140,6 +190,9 @@ if ALMA:
     IB, _ = alma_tb('/Users/adam/work/sgrb2/alma/FITS/SgrB2_selfcal_TCTE7m_continuum_best.fits', wB, shB)
     imgs, norm = (IW, IB), LogNorm(VMIN_ALMA, 1000)
     subs = ('ALMA-IMF 3 mm, 5.4 kpc', 'ALMA 3 mm (12 m + 7 m), 8.2 kpc')   # (2026-11-28) beam text moved to the slide notes
+    if NIR:
+        RGBW = nir_rgb(cW, 5.4)
+        subs = ({'gtc': 'GTC EMIR Ks / H / J', 'jwst': 'JWST NIRCam F210M / F162M / F140M'}[mode], subs[1])
     cblabel = 'ALMA 3 mm  T$_B$ [K]'
     OFF = {'W51-E': (0.9, -1.0), 'W51-IRS2': (-0.3, 1.0), 'N': (-0.9, 0.25), 'M': (-0.9, 0.25), 'S': (-0.9, -0.3)}
     labs = {'Sgr B2': [('N', B2N), ('M', B2M),
@@ -163,7 +216,10 @@ cmap.set_bad('#555555')                       # no coverage
 ext = [HALF, -HALF, -HALF, HALF]
 for ax, I, N, w, name, sub in [(axs[0], imgs[0], NW, wW, 'W51', subs[0]), (axs[1], imgs[1], NB, wB, 'Sgr B2', subs[1])]:
     I = np.where(np.isfinite(I), np.maximum(I, norm.vmin * 1.001), np.nan)   # <= vmin draws as the lowest colour, not 'bad'
-    im = ax.imshow(I, origin='lower', extent=ext, norm=norm, cmap=cmap, interpolation='nearest')
+    if NIR and name == 'W51':
+        ax.imshow(RGBW, origin='lower', extent=ext, interpolation='antialiased')
+    else:
+        im = ax.imshow(I, origin='lower', extent=ext, norm=norm, cmap=cmap, interpolation='nearest')
     yy, xx = np.mgrid[0:N.shape[0], 0:N.shape[1]]
     X = HALF - (xx + 0.5) * PIX
     Y = -HALF + (yy + 0.5) * PIX

@@ -1,0 +1,167 @@
+"""Slide 3 of hfs_extreme_2026.html: the GTC EMIR equivalent of Taehwa Yoo's NIRCam CMD (the build at
+3-ridge-column-matchedscale/1, made by make_yoo_cmd_count.py).  2026-12-02.
+
+Adam (2026-12-02): "make the equivalent of 3-ridge-column-matchedscale/1 from Aden's GTC data".
+
+Data: Dawson, Ginsburg & Roman-Zuniga 2025, AJ 170, 144 (2025AJ....170..144D), Table 3 (the full GTC catalog,
+machine-readable: https://content.cld.iop.org/journals/1538-3881/170/3/144/revision1/ajadec8at3_mrt.txt), copied to
+data/dawson2025_ajadec8at3_mrt.txt.  JHKs from GTC EMIR, calibrated to UKIDSS GPS; saturated stars replaced by UKIDSS/2MASS.
+Isochrone: PARSEC v1.2S, 1 Myr, Z = 0.0152, UKIDSS ZYJHK Vega (CMD 3.9 web form, 2026-12-02, Av = 0), data/parsec_v12S_1Myr_Z0152_ukidss.dat.
+
+Same construction as Taehwa's figure (his: F162M vs F162M - F210M; here H vs H - Ks):
+  * distance 5.4 kpc (his; Dawson+ used 5.1 kpc);
+  * the bands hold stars that deredden onto the 1 Myr isochrone above 10 Msun.  Q = H - R (H - Ks) is reddening-free, so
+    each band is a range of Q: B = 10 Msun to O9.5 V, O = O9.5 V to the top of the isochrone;
+  * O9.5 V = log L 4.68 (Martins+ 2005, observational scale), as in his figure, where the O9.5 marker sits on the band edge.
+    On this isochrone that is 20.3 Msun (his notes quote 15.55 Msun, Martins' spectroscopic mass).  O3 / O5 / O7 markers at
+    log L 5.84 / 5.49 / 5.14 (Martins+ 2005);
+  * extinction law: Rieke & Lebofsky 1985 (A_J, A_H, A_K = 0.282, 0.175, 0.112 A_V), the law Dawson+ adopted, so
+    R = A_H / E(H - Ks) = 2.78 and E(J - H) / E(H - Ks) = 1.70.  (His figure used CT06 for the NIRCam bands.);
+  * only stars without an IR excess (his "lower branch"): with J, the excess is (H - Ks) - (H - Ks)_0 - [(J - H) - (J - H)_0] / 1.70,
+    hot-star intrinsic colours from the isochrone at 20 Msun; rejected if > 0.1 + 2 sigma.  Without J (most of the red
+    sources), the excess cannot be tested: these are plotted as open circles;
+  * field: Taehwa's NIRCam mosaic (GO 6151 F150W2/F162M i2d footprint), so the two cards count the same area;
+  * Dawson+'s foreground flag (Notes 'A') removed.
+Counts printed at the end (2026-12-02, in the NIRCam footprint): O band 27 with JHKs and no excess (Dawson+'s own masses give
+29 >= 20 Msun there) + 87 with H and Ks only; B band 28 + 111.  Taehwa's JWST count in the same field: O 67, B 127.
+The O count depends on the law: Nishiyama+ 2009 (A_H/A_K = 1.73) roughly halves it.  Not on the figure (as for his card);
+the numbers go in the slide notes.
+
+HFS_BG=black (default, the black deck) -> assets/hfs_builds/gtc_dawson2025_cmd_ob_dk.png;
+HFS_BG=white -> gtc_dawson2025_cmd_ob_wb.png.  947 x 936 px, the size of yoo_inprep_cmd_v5_masked2.png, on the same axes (H - Ks -0.8 to 6.5, H 7.5 to 28).
+"""
+import os
+import warnings
+import numpy as np
+from astropy.io import ascii, fits
+from astropy.wcs import WCS
+from astropy.coordinates import SkyCoord
+import astropy.units as u
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+
+warnings.filterwarnings('ignore')
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..'))
+CAT = os.path.join(HERE, 'data', 'dawson2025_ajadec8at3_mrt.txt')
+ISO = os.path.join(HERE, 'data', 'parsec_v12S_1Myr_Z0152_ukidss.dat')
+I2D = '/Users/adam/work/w51/jwst/jw06151-o001_t003_nircam_f150w2-f162m_i2d.fits'
+BG = os.environ.get('HFS_BG', 'black')
+OUT = os.path.join(ROOT, 'assets', 'hfs_builds', 'gtc_dawson2025_cmd_ob_%s.png' % ('dk' if BG == 'black' else 'wb'))
+
+DM = 5 * np.log10(5400 / 10)
+AJ, AH, AK = 0.282, 0.175, 0.112                       # Rieke & Lebofsky 1985, A_lambda / A_V
+R = AH / (AH - AK)
+SJH = (AJ - AH) / (AH - AK)
+MARTINS = [('O3', 5.84), ('O5', 5.49), ('O7', 5.14), ('O9.5', 4.68)]
+
+# ---- catalog
+t = ascii.read(CAT, format='mrt')
+f = lambda c: np.asarray(np.ma.filled(np.ma.asarray(t[c]).astype(float), np.nan), float)
+J, H, K, eJ, eH, eK = (f(c) for c in ('Jmag', 'Hmag', 'Ksmag', 'e_Jmag', 'e_Hmag', 'e_Ksmag'))
+fg = np.array(['A' in str(x) for x in t['Notes']])
+sgn = np.where(np.array([str(x) for x in t['DE-']]) == '-', -1, 1)
+sc = SkyCoord(15 * (f('RAh') + f('RAm') / 60 + f('RAs') / 3600) * u.deg,
+              sgn * (f('DEd') + f('DEm') / 60 + f('DEs') / 3600) * u.deg)
+
+# ---- isochrone
+hdr = [l for l in open(ISO) if l.startswith('# Zini')][0][1:].split()
+d = np.genfromtxt(ISO, comments='#')
+c = {n: d[:, i] for i, n in enumerate(hdr)}
+m, lL = c['Mini'], c['logL']
+Hi, Ki, Ji = c['Hmag'] + DM, c['Kmag'] + DM, c['Jmag'] + DM
+Qi = Hi - R * (Hi - Ki)
+up = m >= 8
+Q10 = np.interp(10.0, m, Qi)
+Q95 = np.interp(4.68, lL[up], Qi[up])
+QTOP = Qi.min()
+i20 = np.argmin(abs(m - 20))
+HK0, JH0 = Hi[i20] - Ki[i20], Ji[i20] - Hi[i20]
+
+# ---- selection
+ok = np.isfinite(H) & np.isfinite(K) & ~fg
+Q = H - R * (H - K)
+hasJ = np.isfinite(J)
+exc = (H - K) - HK0 - ((J - H) - JH0) / SJH
+sig = np.sqrt(((1 + 1 / SJH) * eH) ** 2 + eK ** 2 + (eJ / SJH) ** 2)
+excess = hasJ & (exc > 0.1 + 2 * sig)
+hdu = fits.open(I2D)['SCI']
+w = WCS(hdu.header)
+x, y = (np.round(v).astype(int) for v in w.world_to_pixel(sc))
+inside = (x >= 0) & (y >= 0) & (x < hdu.data.shape[1]) & (y < hdu.data.shape[0])
+foot = np.zeros(len(t), bool)
+pix = hdu.data[y[inside], x[inside]]
+foot[inside] = np.isfinite(pix) & (pix != 0)
+base = ok & foot & ~excess
+inO = base & (Q <= Q95) & (Q >= QTOP)
+inB = base & (Q > Q95) & (Q <= Q10)
+
+# ---- figure
+dark = BG == 'black'
+FG = 'white' if dark else 'black'
+BGC = 'black' if dark else 'white'
+PURPLE, GREEN = ('#9d8cff', '#3fd3a2') if dark else ('#6c63b5', '#1b9e77')
+FILL_O, FILL_B = ('#4b3f9e', '#17705a') if dark else ('#e6e3f4', '#d4ede5')
+RED = '#ff5a5a' if dark else '#e00000'
+PT = '#4aa8ff' if dark else '#1f8fff'
+plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 20, 'axes.linewidth': 3,
+                     'xtick.major.width': 2.5, 'ytick.major.width': 2.5, 'xtick.major.size': 9, 'ytick.major.size': 9})
+fig = plt.figure(figsize=(9.47, 9.36), dpi=100, facecolor=BGC)
+ax = fig.add_axes([0.125, 0.09, 0.865, 0.895], facecolor=BGC)
+X0, X1, Y0, Y1 = -0.8, 6.5, 28.0, 7.5          # Taehwa's axes, so a star sits in the same place on both cards
+cc = np.array([X0 - 1, X1 + 1])
+ax.fill_between(cc, Q95 + R * cc, Q10 + R * cc, color=FILL_B, alpha=0.55 if dark else 1, lw=0, zorder=1)
+ax.fill_between(cc, QTOP + R * cc, Q95 + R * cc, color=FILL_O, alpha=0.45 if dark else 1, lw=0, zorder=1)
+for q, col in [(Q10, GREEN), (Q95, '#8a8aa0'), (QTOP, PURPLE)]:
+    ax.plot(cc, q + R * cc, color=col, lw=1, alpha=0.5, zorder=1)
+ax.plot(Hi - Ki, Hi, color=RED, lw=3, zorder=3)
+for lab, L in MARTINS + [('10 M$_\\odot$', None)]:
+    if L is None:
+        hh, kk = np.interp(10.0, m, Hi), np.interp(10.0, m, Ki)
+    else:
+        hh, kk = np.interp(L, lL[up], Hi[up]), np.interp(L, lL[up], Ki[up])
+    ax.plot(hh - kk, hh, 'o', ms=11, mfc=BGC, mec=RED, mew=2.5, zorder=4)
+    ax.text(hh - kk - 0.1, hh, lab, color=RED, fontsize=15, ha='right', va='center', zorder=4)
+hk = H - K
+s1 = (inO | inB) & hasJ
+s2 = (inO | inB) & ~hasJ
+ax.scatter(hk[s1], H[s1], s=42, c=PT, edgecolors=BGC, linewidths=0.8, zorder=5)
+ax.scatter(hk[s2], H[s2], s=42, facecolors='none', edgecolors=PT, linewidths=1.6, zorder=5)
+# reddening vector, A_V = 20
+ax.annotate('', xy=(0.4 + 20 * (AH - AK), 17.4 + 20 * AH), xytext=(0.4, 17.4),        # below the B band, clear of the data
+            arrowprops=dict(arrowstyle='-|>', color=FG, lw=2.5, mutation_scale=22), zorder=6)
+ax.text(0.8, 16.95, '$A_V$ = 20', color=FG, fontsize=16, ha='center', va='center', zorder=6)
+ax.set_xlim(X0, X1)
+ax.set_ylim(Y0, Y1)
+ax.set_xlabel('H $-$ K$_s$', color=FG, fontsize=22, labelpad=4)
+ax.set_ylabel('H', color=FG, fontsize=22, labelpad=6)
+for s in ax.spines.values():
+    s.set_color(FG)
+ax.tick_params(colors=FG, labelsize=20)
+ax.set_yticks(np.arange(7.5, 28, 2.5))
+ax.set_xticks(np.arange(0, 7))
+# band names along the bands (angle from the display slope)
+p0, p1 = ax.transData.transform([(0, 10), (1, 10 + R)])
+ANG = np.degrees(np.arctan2(p1[1] - p0[1], p1[0] - p0[0]))
+ax.text(0.72, 0.5 * (Q95 + Q10) + R * 0.72, 'B stars', color=GREEN, fontsize=25, fontweight='bold', rotation=ANG,
+        rotation_mode='anchor', ha='center', va='center', zorder=6)
+qo = Q95 - 0.45 * (Q95 - QTOP) * 0.6
+ax.text(0.72, qo + R * 0.72, 'O stars', color=PURPLE, fontsize=25, fontweight='bold', rotation=ANG,
+        rotation_mode='anchor', ha='center', va='center', zorder=6)
+leg = ax.legend(handles=[Line2D([], [], color=RED, lw=3, label='PARSEC 1 Myr'),
+                         Line2D([], [], ls='', marker='o', ms=7, mfc=PT, mec=BGC, label='GTC JHK$_s$, no IR excess'),
+                         Line2D([], [], ls='', marker='o', ms=7, mfc='none', mec=PT, mew=1.6, label='GTC H, K$_s$ only')],
+                loc='lower left', fontsize=15, frameon=False, handlelength=1.6, borderaxespad=0.6)
+for tx in leg.get_texts():
+    tx.set_color(FG)
+fig.savefig(OUT, facecolor=BGC)
+print('wrote %s  (%s)' % (os.path.relpath(OUT, ROOT), BG))
+print('Q bands: 10 Msun %.2f, O9.5 V %.2f (%.1f Msun), top %.2f; R = %.3f, E(J-H)/E(H-K) = %.3f' % (
+    Q10, Q95, np.interp(4.68, lL[up], m[up]), QTOP, R, SJH))
+print('NIRCam footprint: O band %d JHKs (no excess) + %d H,Ks only; B band %d + %d; rejected for excess: O %d, B %d' % (
+    (inO & hasJ).sum(), (inO & ~hasJ).sum(), (inB & hasJ).sum(), (inB & ~hasJ).sum(),
+    (ok & foot & excess & (Q <= Q95) & (Q >= QTOP)).sum(), (ok & foot & excess & (Q > Q95) & (Q <= Q10)).sum()))
+off = (inO | inB) & ((hk > X1) | (H > Y0))
+print('band stars outside the axes: %d' % off.sum())

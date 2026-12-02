@@ -7,8 +7,9 @@ make Wd1/2 and Arches/quintuplet bigger ... Probably we can zoom in to 2 pc boxe
 and cut off.  For wd2, we can probably put the JWST on an HST background or a Spitzer background to make it contiguous".
 
 Cluster panels: square, all the same physical field (--pc, default 2 pc on a side) at each object's distance, north up, east left:
-    Westerlund 2 NIRCam HiPS (avm_images wd2_*), 4.2 kpc [check], over the HST outreach image (CDS/P/HST/EPO, the 2015
-                 anniversary mosaic) where NIRCam has no coverage; the JWST edge is feathered
+    Westerlund 2 NIRCam F162M / F150W / F115W HiPS (avm_images wd2_RGB_162-150-115; its black sky matches HST's best), 4.2 kpc
+                 [check], over the HST outreach image (CDS/P/HST/EPO, the 2015 anniversary mosaic) where NIRCam has no coverage
+                 (the cluster core sits on the NIRCam edge); the JWST edge is feathered
     Westerlund 1 assets/Wd1_lw_composite_onsky.png (EWOCS NIRCam LW composite), registered to Gaia DR3 by
                  register_wd1_png.py (wd1_onsky_wcs.hdr, 0.21" rms), 4.0 kpc [check]
     Arches       programs 2045 + 10678 HiPS, F480M / F323N / F212N, 8.2 kpc
@@ -19,7 +20,7 @@ Output: assets/hfs_builds/protocluster_<name>[_<pc>pc].jpg, N_OUT px square (no 
 
 Gallery overlays (mode 'gallery'): the W51 and Sgr B2 NIRCam HiPS on the exact 10 x 10 pc grid of their slide-2 gallery panels
 (make_iaus412_gallery.py: hips2fits TAN, ICRS, 330 px, CRPIX 165, CDELT = fov / 330), upsampled x3, transparent where JWST has
-no data -> assets/hfs_builds/iaus412_gallery_jwst_<name>.png.
+no data and under the gallery's own name / distance label boxes -> assets/hfs_builds/iaus412_gallery_jwst_<name>.png.
 
 HiPS tile layout: mapping 'F' (dy, dx) holds for both the avm_images HiPS (Galactic frame) and CDS's HST outreach HiPS
 (equatorial frame); checked against Gaia DR3 star positions at Wd2 (mean local excess 119 vs <= 8.5 for the other seven).
@@ -94,7 +95,7 @@ PANELS = {   # name: (centre, distance pc, [layers, top first]); a layer is (bas
     'w51':        (SkyCoord('19h23m42.0s +14d30m50s'), 5400., [avm('w51_RGB_480-405-187_hips')]),
     # (2026-12-02) Wd2 centre = Gaia DR3 (G < 19) density peak, 10" smoothing, which is also the core of the HST image;
     # the first centre (156.0089, -57.7637) came from the JWST HiPS, whose coverage ends just NE of the cluster, and sat 19" S
-    'wd2':        (SkyCoord(156.00708, -57.75864, unit='deg'), 4200., [avm('wd2_RGB_466-410-405_hips', 13), HST_EPO]),
+    'wd2':        (SkyCoord(156.00708, -57.75864, unit='deg'), 4200., [avm('wd2_RGB_162-150-115_hips', 13), HST_EPO]),
     'wd1':        (SkyCoord('16h47m04.0s -45d51m05s'), 4000., ['png']),
     'sgrb2':      (SkyCoord(266.8345, -28.3830, unit='deg'), 8200., [avm('SgrB2_NIRCam_pressrelease_hips')]),
     'arches':     (SkyCoord(266.46041667, -28.82444444, unit='deg'), 8200., [avm('arches_2045_10678_RGB_480-323-212_hips')]),
@@ -104,6 +105,27 @@ GALLERY = {   # make_iaus412_gallery.py TALKS: centre, distance (kpc), and the N
     'w51':   ('19h23m42s +14d30m50s', 5.4, avm('w51_RGB_480-405-187_hips')),
     'sgrb2': ('17h47m20.4s -28d23m07s', 8.2, avm('SgrB2_NIRCam_pressrelease_hips')),
 }
+
+
+def gallery_label_mask(name, dkpc, NP, K, pad=2):
+    """True under make_iaus412_gallery.py's 'regions' label boxes (name 20 pt bold at (9, NP-9), distance 18 pt at (9, NP-50),
+    black 0.55 boxes, pad 2.5) on the K-upsampled panel, rows top = north; same fonts / dpi as that script"""
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    fig = plt.figure(figsize=(NP / 100, NP / 100), dpi=100); ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-0.5, NP - 0.5); ax.set_ylim(-0.5, NP - 0.5)
+    box = dict(fc='black', ec='none', alpha=0.55, pad=2.5)
+    dtxt = f'{dkpc * 1e3:.0f} pc' if dkpc < 1 else f'{dkpc:g} kpc'
+    ts = [ax.text(9, NP - 9, {'w51': 'W51', 'sgrb2': 'Sgr B2'}[name], color='white', fontsize=20, fontweight='bold', ha='left', va='top', bbox=box),
+          ax.text(9, NP - 50, dtxt, color='white', fontsize=18, ha='left', va='top', bbox=box)]
+    fig.canvas.draw()
+    m = np.zeros((NP * K, NP * K), bool)
+    for t in ts:
+        e = t.get_bbox_patch().get_window_extent()     # display px = panel px (axes fills the 330 px figure), origin lower left
+        x0, x1 = int(np.floor((e.x0 - pad) * K)), int(np.ceil((e.x1 + pad) * K))
+        r0, r1 = int(np.floor((NP - e.y1 - pad) * K)), int(np.ceil((NP - e.y0 + pad) * K))
+        m[max(r0, 0):r1, max(x0, 0):x1] = True
+    plt.close(fig)
+    return m
 
 
 def tan(c, pix_deg, n, crpix=None):
@@ -158,6 +180,7 @@ def main(argv):
             img, note = layer(src, w, n)
             a = (img[..., 3] > 127)
             a = ndi.binary_opening(a, iterations=2)       # drop single-pixel tile-edge slivers
+            a &= ~gallery_label_mask(name, dkpc, NP, K)    # keep the gallery's own labels readable
             out = np.concatenate([img[..., :3], (a * 255.)[..., None]], -1)
             fn = os.path.join(ROOT, 'assets', 'hfs_builds', f'iaus412_gallery_jwst_{name}.png')
             Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), 'RGBA').save(fn, optimize=True)
@@ -176,7 +199,7 @@ def main(argv):
         n = N_OUT * OVERSAMPLE
         pix = pc / dpc * 180 / np.pi / n
         w = tan(c, pix, n)
-        rgb, note = composite([layer(s, w, n) for s in srcs], n, feather=0.04 * n)
+        rgb, note = composite([layer(s, w, n) for s in srcs], n, feather=0.06 * n)
         out = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).resize((N_OUT, N_OUT), Image.LANCZOS)
         fn = os.path.join(ROOT, 'assets', 'hfs_builds', f'protocluster_{name}{sfx}.jpg')
         out.save(fn, quality=92)

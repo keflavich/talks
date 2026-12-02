@@ -1666,6 +1666,37 @@
     .wz:has(.wz-t8.visible) .wz-o6 { opacity:1; transition:opacity .4s ease 3.4s; }
     .wz:has(.wz-t9.visible) .wz-o6 { opacity:0; transition:opacity .2s ease; }
     .wz:has(.wz-t9.visible) .wz-o7 { opacity:1; transition:opacity .4s ease 3s; }
+    /* (2026-12-02) slide 8 step 8 (URL #/8-w51e-zoom/7), Adam (2026-12-02): "add a slide after 8-w51e-zoom/6 that zooms out to w51e2_inset_labeled.png, except without the labels, and add on the right side (where we usually put text) the left half of the plot from `18-massive-cores-fragment-more` stacked above the plot from 19-massive-cores-massive-fragments".
+       Done as a step of this slide (like steps 6-7), so the zoom out and the pan to IRS2 stay one move: .wz-t8 / .wz-t9 moved from
+       fragment index 8 / 9 to 9 / 10 (class names kept).  .wz-tE: the unlabeled e2 long-baseline inset (.wz-E; north up at its own
+       scale, e2e's peak on e2e) fades in over the dimmed CO-outflow frame, and the text column swaps to .wz-colC (the two plots).
+       Both fade out as the zoom out (.wz-t8) starts.  Numbers: hfs_2026_scripts/make_e2_fragmentation_build.py.
+       (2026-12-02, later) .wz-tL (index 9; .wz-t8 / .wz-t9 now 10 / 11): .wz-El, ALMA-IMF 3 mm on the inset's grid, fades in over it
+       (step 9, URL /7 -> /8 blinks the two).  .wz-E now sits inside .wz-Lb, so at .wz-t8 it zooms out and fades with wzD-Lb instead of
+       fading at once to the CO frame; .wz-La (drawn above .wz-Lb) is faded with filter, since wzC-La's fill holds its opacity. */
+    .wzs .wz-E { position:absolute; left:0; top:0; width:768px; height:768px; opacity:0; transition:opacity .3s ease; pointer-events:none; }
+    .wzs .wz-E .wz-Ed { position:absolute; left:0; top:0; width:768px; height:768px; background:#000; }   /* .6 let the frame's own 0.1 pc bar show through; .92 until the figure moved into .wz-Lb */
+    .reveal .wzs .wz-E img { position:absolute; margin:0; max-width:none; max-height:none; border:0; box-shadow:0 0 0 1.5px #fff; background:none; }
+    .wz:has(.wz-tE.visible) .wz-E { opacity:1; transition:opacity .8s ease; }
+    .wzs .wz-E .wz-El { opacity:0; transition:opacity .4s ease; }
+    .wz:has(.wz-tL.visible) .wz-E .wz-El { opacity:1; transition:opacity .6s ease; }
+    .wz:has(.wz-tE.visible) .wz-La { filter:opacity(0); transition:filter .8s ease; }
+    .wz:has(.wz-tE.visible) .wz-oB { opacity:0; transition:opacity .2s ease; }
+    .wz:has(.wz-tE.visible) .wz-oE { opacity:1; transition:opacity .4s ease .6s; }
+    .wz:has(.wz-t8.visible) .wz-oE { opacity:0; transition:opacity .2s ease; }
+    .wz:has(.wz-tL.visible) .wz-oE { opacity:0; transition:opacity .2s ease; }
+    .wz:has(.wz-tL.visible) .wz-oL { opacity:1; transition:opacity .4s ease .2s; }
+    .wz:has(.wz-t8.visible) .wz-oL { opacity:0; transition:opacity .2s ease; }
+    .reveal .wzs.wz .wz-col.wz-colC { left:784px; top:6px; width:740px; opacity:0; }   /* (2026-12-02) Adam: "remove the title and move the references over so that we can make the vertically-stacked figures as tall as possible" */
+    .reveal section.wzs.wz:has(.wz-tE.visible) h4:not(.wz-h4B) { opacity:0; transition:opacity .4s ease; }
+    .reveal .wzs.wz:has(.wz-tE.visible) .wz-col.wz-colB { opacity:0; transition:opacity .4s ease; }
+    .reveal .wzs.wz:has(.wz-tE.visible) .wz-col.wz-colC:not(.wz-colB) { opacity:1; transition:opacity .4s ease .4s; }
+    .reveal .wzs.wz:has(.wz-t8.visible) .wz-col.wz-colC:not(.wz-colB) { opacity:0; transition:opacity .4s ease; }
+    .wzs .wz-colC .wz-fr { display:flex; align-items:center; gap:18px; margin:0 0 8px 0; }
+    .reveal .wzs .wz-colC .wz-fr img { flex:0 0 auto; height:366px; width:auto; margin:0; max-width:none; max-height:none; border:0; box-shadow:none; background:#fff; padding:4px; }
+    .wzs .wz-colC .wz-fr p { margin:0; font-size:22px; line-height:1.25; color:#eee; }
+    .wzs .wz-colC .wz-frt { align-self:stretch; position:relative; display:flex; flex-direction:column; justify-content:center; }
+    .reveal .wzs .wz-colC .wz-refs { position:absolute; left:0; bottom:2px; margin:0; }   /* beside the lower plot, at its bottom */
     .reveal section.ie.present .ie-in { animation:ie-in .8s ease .1s backwards; }
     @keyframes ie-in { from { opacity:0; } to { opacity:1; } }
     /* (2026-11-28) W49N stage-duration timeline (library slide 25), drawn from Nony+ 2024 Fig. 5 numbers; 0-3.4e5 yr over x = 200-940 px (217.6 px per 1e5 yr) */
@@ -2116,14 +2147,19 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     <div class="fragment b2n-ov" data-fragment-index=2 style="left:440px; top:370px; width:860px; height:430px;"><img src="assets/hfs_builds/sgrb2n_outflow_overlay_x1_plus.png"></div>
   </div>
   <!-- (2026-12-02) Adam: "let's next add a new build that shows arrows approximately like I've drawn in this screenshot overlaid on both the main figure and the inset.
-       Let's use red/blue colors for the arrows, but with white outlines; the ones I drew are too hard to see."  Build 3.  His drawn arrows did not survive in the
-       screenshot he sent (it matches the render pixel for pixel), so these are a first guess [check with Adam]: from Source 17 (Budaiev+ 2024; the x of the
-       Budaiev+ 2025 figure, mapped through the dashed box to slide (482.6, 447.2)) out along the two lobes, to the centers of the innermost ACES SiO 2-1 rings
-       (red (640, 372), blue (320, 509)) on the main frame, and along the SiO 5-4 lobes on the inset (the inset's arrows are in its own image px, below).
+       Let's use red/blue colors for the arrows, but with white outlines; the ones I drew are too hard to see."  Build 3.  (2026-12-02, later) Adam: "in what I drew, there were two
+       arrows in each direction: the point is to show that there's flow from the center to the H2O masers, but then the flow gets redirected by the inflow on
+       larger scales.  This arrow (pasted) is good, but the others aren't.  The red arrow on this figure should be symmetric to this one, and on the larger figure,
+       the second larger-scale red/blue arrows should _start_ at the ends of these arrows and point out toward the peak contours."  So: inset = his blue arrow
+       (Source 17 at inset px (518.2, 451.2) toward the SE maser group) and its point reflection through Source 17 (red, NW masers); main frame = the same two
+       arrows mapped through the dashed box (inset axes px 1..1028 onto the box), then from their tips to the centers of the innermost ACES SiO 2-1 rings
+       (red (640, 372), blue (320, 509) slide px).
        Each arrow is one polygon: color fill, white outline (paint-order stroke).  translate:none: this sits in slide px, not in the +256 px shifted frame. -->
   <svg class=fragment data-fragment-index=3 width=1536 height=768 viewBox="0 0 1536 768" style="position:absolute; left:0; top:0; translate:none; margin:0; z-index:1; pointer-events:none; overflow:visible;">
-    <polygon points="512.2,436.4 651.1,370.0 654.6,377.2 671.5,357.0 645.1,357.4 648.5,364.6 509.6,431.0" fill="#ff2b2b" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
-    <polygon points="452.3,455.5 308.8,510.0 306.0,502.6 287.5,521.4 313.8,523.1 311.0,515.6 454.4,461.1" fill="#2f7bff" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
+    <polygon points="530.3,386.4 618.4,377.2 619.2,384.7 640.0,372.0 617.0,363.8 617.8,371.3 529.7,380.4" fill="#ff2b2b" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
+    <polygon points="435.2,508.1 342.1,506.4 342.2,498.9 320.0,509.0 341.8,519.9 341.9,512.4 435.1,514.1" fill="#2f7bff" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
+    <polygon points="494.1,436.0 522.5,397.7 526.9,401.0 530.0,383.4 514.0,391.5 518.4,394.7 490.1,433.0" fill="#ff2b2b" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
+    <polygon points="471.1,458.5 442.7,496.7 438.3,493.4 435.2,511.1 451.2,503.0 446.7,499.7 475.1,461.5" fill="#2f7bff" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
   </svg>
   <img class=b2n-bar src="assets/hfs_builds/schworer_fig1_scalebar.png">
   <div class=b2n-zbar>0.05&nbsp;pc</div>
@@ -2149,7 +2185,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     -->
     <figure class="b2n-zoom fragment" data-fragment-index=2 style="align-self:flex-end; padding:5px; margin-right:150px; position:relative;"><img src="assets/hfs_builds/sgrb2n_sio_masers_budaiev2025.png" style="width:auto; height:550px; border:0; box-shadow:none; right:100px;">
       <svg class=fragment data-fragment-index=3 viewBox="0 0 1200 1030" preserveAspectRatio=none style="position:absolute; left:5px; top:5px; width:calc(100% - 10px); height:calc(100% - 10px); margin:0; pointer-events:none; overflow:visible;"><!-- build 3 arrows, in the figure's own px (see the comment at the main-frame arrows); sized to the image inside the 5 px padding -->
-        <polygon points="582.9,433.0 877.4,318.5 883.8,334.8 923.5,293.6 866.4,290.1 872.7,306.4 578.2,420.9" fill="#ff2b2b" stroke="#fff" stroke-width="11" stroke-linejoin="round" paint-order="stroke"/>
+        <polygon points="549.9,419.4 624.7,318.6 638.8,329.1 650.5,273.0 600.2,300.4 614.3,310.9 539.4,411.7" fill="#ff2b2b" stroke="#fff" stroke-width="11" stroke-linejoin="round" paint-order="stroke"/>
         <polygon points="486.5,483.0 411.7,583.8 397.6,573.3 385.9,629.4 436.2,602.0 422.1,591.5 497.0,490.7" fill="#2f7bff" stroke="#fff" stroke-width="11" stroke-linejoin="round" paint-order="stroke"/>
       </svg></figure>
     <div class="b2n-leg" style="display:none">
@@ -2160,7 +2196,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
       <p class=under>MIRI; SiO 2&ndash;1 (ACES) red / blue; 3&nbsp;mm white</p>
     </div>
   </div>
-  <aside class=notes>(2026-12-02, later) Build 3 (Adam: "add a new build that shows arrows ... on both the main figure and the inset ... red/blue colors for the arrows, but with white outlines"): red / blue arrows from Source 17 along the redshifted (NW) and blueshifted (SE) lobes, to the ACES SiO 2-1 lobes on the main frame and along the SiO 5-4 lobes on the inset.  Placement is my guess; his drawn arrows did not come through in the screenshot [check].
+  <aside class=notes>(2026-12-02, later) Build 3 (Adam: "add a new build that shows arrows ... on both the main figure and the inset ... red/blue colors for the arrows, but with white outlines"): two arrows per direction: from Source 17 to the H2O maser groups (SE blueshifted, NW redshifted; the same pair on the inset and, mapped, on the main frame), then on the main frame from there out to the ACES SiO 2-1 lobe peaks: the outflow leaves along one axis and is turned on larger scales, which the slide reads as the inflow redirecting it (Adam: "the flow gets redirected by the inflow on larger scales").
     (2026-12-02) Adam: "on 6-outflow-escape-valve/1, let's get rid of the caption on the right side and instead put back in the zoomed-in version of the figure": build 2 now shows the Budaiev+ 2025 SiO 5-4 / H2O maser figure (VLA 22 GHz background, its own legend and 5000 au bar; masers colored by velocity there, white + marks in the overlay) in a card on the right, in place of the legend card; the overlay on the sky frame is unchanged.
     (2026-11-30, later) Adam: "6-outflow-escape-valve/1 should be kept at the same zoom level as 6-outflow-escape-valve/0": build 2 no longer zooms; the box, SiO 5-4 contours, masers and legend come in over the unzoomed view (overlay re-drawn for 1x: sgrb2n_outflow_overlay_x1.png), the 2.5" = 0.1 pc bar stays, and the slide 6 -> 7 pull-back starts from this view.  Where the text below says "zooms x1.9", read "frames".
     (2026-11-30) Merged view (Adam's TODO): build 2 zooms x1.9 onto the dashed box and fades in the small-scale layers, so one sky frame carries all four: 3 mm continuum (white contours, Budaiev+ 2026 panel), SiO 2-1 (ACES; the red / blue lobes in that panel), SiO 5-4 (Budaiev+ 2025: cyan 5-55, magenta 65-115 km/s) and the H2O masers (Budaiev+ 2025 catalog, 145 in the box; white + marks since 2026-12-01, when Adam asked for monochrome pluses because the velocity-colored circles hid the background; the velocities span -25 to 155 km/s, systemic 64 km/s).
@@ -2258,7 +2294,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <h4>W51-E is an accreting hub </h4>
   <h4 class=wz-h4B>W51 IRS2 is the end state of HFS </h4>
   <!-- (2026-11-30) Adam's IRS2 title was inside .wz-L7, where the h4 rule (left:796px) put it outside the clipped 768-px .wz-view.  Moved here
-       (same text); CSS .wz-h4B shows it only at the last build (.wz-t9, the pan to IRS2; URL #/8-w51e-zoom/8). -->
+       (same text); CSS .wz-h4B shows it only at the last build (.wz-t9, the pan to IRS2; URL #/8-w51e-zoom/8; /9 since the 2026-12-02 step 8; /10 since step 9). -->
   <!-- (2026-11-28) request C: one zoom, N2H+ filaments -> ALMA-IMF 3 mm ridge -> e2e hot core (CH3OH T) -> long-baseline 3 mm (e2w, e2e) -> VLA 7 mm on e2w -> 1.3 mm on e2e.
        Every level is north up on its own centre from the FITS WCS; script and CSS numbers: hfs_2026_scripts/w51_zoom/make_w51e_zoom.py. CSS: .wzs / .wz -->
   <div class=wz-view>
@@ -2269,8 +2305,15 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     <div class="wz-L wz-L2"><img src="assets/hfs_builds/w51e_zoom_L2_ch3ohT.jpg"><div class=wz-box style="left:313.64px; top:248.34px; width:264.19px; height:264.19px;"></div></div>
     <div class="wz-L wz-L3"><img src="assets/hfs_builds/w51e_zoom_L3_lb3mm.jpg"><img class=fragment data-fragment-index=4 src="assets/hfs_builds/w51e_zoom_L3c_vla7mm.png"><div class=wz-box style="left:49.41px; top:242.23px; width:312.56px; height:312.56px;"></div></div>
     <div class="wz-L wz-L4"><img src="assets/hfs_builds/w51e_zoom_L4_goddi1mm.jpg"></div>
-    <div class="wz-L wz-Lb"><img src="assets/hfs_builds/w51e2e_g17_ch3oh_co_frame.png"></div>
+    <div class="wz-L wz-Lb"><img src="assets/hfs_builds/w51e2e_g17_ch3oh_co_frame.png">
+      <!-- (2026-12-02) the e2 figure of steps 8-9 (URL /7, /8) sits inside .wz-Lb, so the zoom out (.wz-t8, wzD-Lb) carries it instead of
+           revealing the CO frame; Adam (2026-12-02): "the transition from 7 to 8 should be modified to use slide 7's zoom figure rather than resetting to the previous slide's".  .wz-El = step 9, Adam (2026-12-02): "on slide 7, let's add another build that shows the low-resolution version so I can compare the fragments to the cores on the same slide".  hfs_2026_scripts/make_e2_fragmentation_build.py -->
+      <div class=wz-E aria-hidden=true><div class=wz-Ed></div><img class=wz-Ei src="assets/hfs_ridges/w51e2_inset_nolabels.png" style="left:63.15px; top:40.44px; width:673.38px; height:597.81px;"><img class=wz-El src="assets/hfs_ridges/w51e2_almaimf_b3_lowres.png" style="left:63.15px; top:40.44px; width:673.38px; height:597.81px;"></div></div>
     <div class="wz-L wz-La"><img src="assets/w51e2e.png" style="left:-125.61px; top:-130.86px; width:1006.95px; height:1022.72px;"></div>
+    <!-- (2026-12-02) step 8 (URL #/8-w51e-zoom/7), Adam (2026-12-02): "add a slide after 8-w51e-zoom/6 that zooms out to w51e2_inset_labeled.png, except without the labels, and add on the right side (where we usually put text) the left half of the plot from `18-massive-cores-fragment-more` stacked above the plot from 19-massive-cores-massive-fragments".
+         The long-baseline e2 inset of library slide 18, unlabeled, north up at its own scale with e2e's peak on e2e, over the dimmed
+         CO-outflow frame (6.4" x 5.6" vs the 7.2" frame: a crossfade at about the same scale).  hfs_2026_scripts/make_e2_fragmentation_build.py -->
+    <!-- (2026-12-02) the .wz-E markup moved into .wz-Lb (above) -->
     <div class="wz-o wz-o0">
       <span class=wz-lab style="left:214px; top:307px;">W51-E</span>
       <span class=wz-lab style="left:678px; top:204px;">IRS2</span>
@@ -2311,6 +2354,14 @@ we don't know what assembles these most massive filaments, but it doesn't look l
       <span class="wz-tag wz-tag2">inset: 1.3&nbsp;mm + SiO (Goddi+ 2020)</span>
       <span class=wz-tag>gray: CH<sub>3</sub>OH; blue/red: CO 2&ndash;1 lobes (Ginsburg+ 2017)</span>
     </div>
+    <div class="wz-o wz-oE">
+      <span class=wz-tag>W51 e2: ALMA 3&nbsp;mm, long baselines (0.07&Prime;&nbsp;&times;&nbsp;0.04&Prime; beam)</span>
+      <span class=wz-sbar style="width:98.2px;">5000&nbsp;au</span>
+    </div>
+    <div class="wz-o wz-oL">
+      <span class=wz-tag>W51 e2: ALMA-IMF 3&nbsp;mm (0.29&Prime;&nbsp;&times;&nbsp;0.26&Prime; beam, lower left)</span>
+      <span class=wz-sbar style="width:98.2px;">5000&nbsp;au</span>
+    </div>
     <div class="wz-o wz-o6">
       <span class=wz-lab style="left:150px; top:404px;">W51-E</span>
       <span class=wz-lab style="left:436px; top:272px;">W51-IRS2</span>
@@ -2328,8 +2379,10 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <i class="fragment custom wz-t5" data-fragment-index=5></i>
   <i class="fragment custom wz-t6" data-fragment-index=6></i>
   <i class="fragment custom wz-t7" data-fragment-index=7></i>
-  <i class="fragment custom wz-t8" data-fragment-index=8></i>
-  <i class="fragment custom wz-t9" data-fragment-index=9></i>
+  <i class="fragment custom wz-tE" data-fragment-index=8></i>   <!-- (2026-12-02) new step: the e2 inset + fragmentation plots (CSS .wz-tE); .wz-t8 / .wz-t9 were indices 8 / 9 -->
+  <i class="fragment custom wz-tL" data-fragment-index=9></i>   <!-- (2026-12-02) new step: ALMA-IMF 3 mm on the same field (CSS .wz-tL); .wz-t8 / .wz-t9 were indices 9 / 10 -->
+  <i class="fragment custom wz-t8" data-fragment-index=10></i>
+  <i class="fragment custom wz-t9" data-fragment-index=11></i>
   <div class=wz-col>
     <ul>
       <li>N<sub>2</sub>H<sup>+</sup> filaments converge on W51-E</li>
@@ -2362,6 +2415,13 @@ we don't know what assembles these most massive filaments, but it doesn't look l
       <a href="https://ui.adsabs.harvard.edu/abs/2017ApJ...842...92G/abstract">Ginsburg+ 2017</a> (CH<sub>3</sub>OH, CO 2&ndash;1)
     </p>
   </div>
+  <!-- (2026-12-02) step 8: the plots of deck slides 18 (left panel only: assets/hfs_builds/frag_flux_20250808_left.png) and 19, stacked;
+       captions = those slides' titles -->
+  <div class="wz-col wz-colC">
+    <div class=wz-fr><img src="assets/hfs_builds/frag_flux_20250808_left.png"><p>Trend: more massive cores fragment more</p></div>
+    <div class=wz-fr><img src="assets/Taehwa/NfragVsMaxFlux_temperature3.png"><div class=wz-frt><p>Suggestive trend: more massive cores make more massive single stars</p>
+      <p class=wz-refs><a href="https://ui.adsabs.harvard.edu/abs/2025arXiv250906749Y/abstract">Yoo+ 2025</a> (W51); <a href="https://ui.adsabs.harvard.edu/abs/2024ApJ...961....4B/abstract">Budaiev+ 2024</a> (Sgr B2)</p></div></div>
+  </div>
   <aside class=notes>(2026-11-28) New slide (request C): start on the N2H+ filaments and zoom down to W51-E, with spatially matched builds for the e2e hot core, e2w (the star done accreting) and the small-scale "filaments" on e2e.
     Entry (2026-11-29, from slide 7 only): slide 7's W51-E panel (3 mm + dust contours, same north-up field) slides into its place in the N2H+ frame and fades out (~3 s, no click): "same region, now the gas around it".  Not shown when slide 8 is reached any other way.
     Build: (0) ALMA-IMF 12 m N2H+ 1-0 velocity RGB of W51-E, 3.2 pc field: filaments converge on the W51-E ridge; IRS2 at top right (next slide).  (1) zoom x4 to the ALMA-IMF 3 mm continuum, 0.8 pc: the N-S chain e2, e8, e1.  (2) zoom x6.1 to the CH3OH rotational-diagram temperature map of e2 (Ginsburg+ 2017), 5 arcsec, same color scale as the published figure (0-600 K); edge fit failures blanked.  Radial profile around e2e (rotational-diagram T, so LTE and optically thin lines assumed): median 550 K inside 1000 au, 270 K at 4300-5400 au, 200 K at 8100-10,800 au (96% of pixels &gt; 100 K), and 82% &gt; 100 K at 10,800-13,500 au, where the fits thin out; hence "&gt; 100 K out to ~10,000 au" (e2w, 4200 au away, sits inside this region and may contribute to the heating).  (3) zoom x2.9 to the 2017-10-06 ALMA band 3 long-baseline image (0.066 x 0.042 arcsec), 1.72 arcsec: e2w (the cometary source) and e2e.  (4) VLA Q band (45 GHz, 2016-12-26, 0.052 x 0.035 arcsec) contours at 20, 80, 320 sigma: e2w is bright free-free (20.7 mJy/beam, 460 sigma).  (5) zoom x2.5 to the Goddi+ 2020 1.3 mm long-baseline image (0.032 x 0.025 arcsec), 0.7 arcsec on e2e: the X-shaped streamers.
@@ -2374,7 +2434,12 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     (2026-11-29) Steps 6-7, the e2e outflow (Adam's TODO: "first show 69-w51e2e then zoom out to 71-e2e-withzoom"): (6) Goddi+ 2020 Fig. 1 fades in over the same 0.7 arcsec frame: 1.3 mm dust (green; 50-400 K warm dust per their caption) and red/blue-shifted SiO 5-4, fast gas (&plusmn;100 km/s); the black arrow is their orientation and upper limit for a putative disk, and they find no resolved disk.  (7) zoom out about e2e to the CH3OH moment 0 (gray) + CO 2-1 lobes (blue 0-45, red 73-130 km/s; Ginsburg+ 2017 data), 7.2 arcsec = 0.19 pc; the Goddi image stays on as the to-scale inset.  Per Goddi+ 2020, the SiO traces the root of the CO outflow within ~2000 au; the CO lobes are truncated at ~2.5 arcsec (0.07 pc) on both sides, the SiO axis is at PA 34 deg vs ~53 deg for CO, and the dynamical ages are ~110 yr (SiO) and ~600 yr (CO; Ginsburg+ 2017) [check these numbers against the published version: I read them from the draft in work/w51/alma/paper_multidirectional].  So e2e is still driving a young, fast outflow, which is indirect evidence for ongoing accretion onto it (Goddi's argument for an unresolved disk).
     Registration: the Goddi PNG was fitted to the Goddi 1.3 mm FITS (L4) by template matching (1253 px/arcsec, north up; correlation 0.81); its own 1000 AU bar is ~4% long at 5.4 kpc.  e2e_withzoom was placed from its axis ticks; its own small inset is ~26% too small, so it is hidden under the Goddi image.  The other red/blue CO lobes in the 0.19 pc frame (to the NW and S) are other flows, including the blue-shifted flow from e2-NW that Goddi+ 2020 say the e2e red lobe runs into [check which is which].
     (2026-11-28) Steps 8-9 (were 6-7 until 2026-11-29), the hand-over to slide 9: (8) zoom out through every level to the full ALMA-IMF N2H+ field, the W51-E and W51-IRS2 mosaics merged (6.3 pc; same PNGs and registration as slide 4, IRS2 colors matched to W51-E so the L0 hand-over does not show); (9) pan over to W51-IRS2 and zoom in to slide 9's 1.2 pc frame.  Slide 9 then opens on the same N2H+ image and fades NIRCam in.  Script: hfs_2026_scripts/w51_zoom/make_w51_outro.py.  The white blob at W51 North in the RGB is probably continuum or hot-core line emission in the cube rather than N2H+ [check].
-    Library: W51-E filament 58-60, 70 (N2H+); hot cores 61-66; e2e outflow 63-65 (61 and 63 are now steps 6-7 here).</aside>
+    Library: W51-E filament 58-60, 70 (N2H+); hot cores 61-66; e2e outflow 63-65 (61 and 63 are now steps 6-7 here).
+    (2026-12-02) Step 8 (URL /7), Adam (2026-12-02): "add a slide after 8-w51e-zoom/6 that zooms out to w51e2_inset_labeled.png, except without the labels, and add on the right side (where we usually put text) the left half of the plot from `18-massive-cores-fragment-more` stacked above the plot from 19-massive-cores-massive-fragments".  Steps 8-9 above are now steps 10-11 (URL /9, /10).
+    View: the ALMA long-baseline inset of e2 from library slide 18 (the same crop as w51e2_inset_labeled.png, no labels) fades in over the dimmed CO-outflow frame.  It is placed north up at its own pixel scale (from its parent figure's RA/Dec ticks and zoom box), with e2e's peak on e2e; the e2e-e2w peak separation in it is 0.744 arcsec, as in the FITS-registered levels (0.74).  It covers 6.4 x 5.6 arcsec against the frame's 7.2, so this is a crossfade at about the same scale, not a zoom out.  Its own "5000.0 AU" bar (which implies ~5.1 kpc) is painted out; the slide's bar is 5000 au at 5.4 kpc.  Data: our ALMA band 3 long-baseline image (the FITS of level 3, beam 0.066 x 0.042 arcsec): rendered on the inset's grid it correlates with the inset at r = -0.91, and its e2e and e2w peaks fall within 0.01 arcsec of the inset's.
+    Right column: the left panel of deck slide 18's plot (number of fragments vs core 3 mm flux: W51-E, W51-IRS2, Sgr B2 with its flux rescaled) above deck slide 19's (flux of the second-brightest fragment over the brightest, vs the brightest, colored by core temperature).  In words: brighter (more massive) cores have more detected fragments, and more of their flux in the brightest one.  Core masses are in slide 18's right panel, not shown here.
+    (2026-12-02) Step 9 (URL /8), Adam (2026-12-02): "on slide 7, let's add another build that shows the low-resolution version so I can compare the fragments to the cores on the same slide".  The same field in ALMA-IMF 3 mm (12 m, 0.29 x 0.26 arcsec beam, drawn at lower left), rendered from the FITS on the inset's grid in its parent figure's gray + inferno stretch, with the sky level matched to the inset, so stepping between /7 and /8 blinks the long-baseline fragments against the ALMA-IMF cores.  The ALMA-IMF e2e and e2w peaks fall 0.07 arcsec (a quarter beam) from the long-baseline peaks [check: astrometry, or blending at 0.3 arcsec].
+    Zoom out, Adam (2026-12-02): "the transition from 7 to 8 should be modified to use slide 7's zoom figure rather than resetting to the previous slide's": the e2 figure now sits inside the CO-outflow layer, so at step 10 it shrinks with the zoom and fades into the ALMA-IMF level; the CO frame no longer reappears.</aside>
 </section>
 
 <section id=9-w51irs2-end-state class="disc wzs ie" data-background-color="#000">

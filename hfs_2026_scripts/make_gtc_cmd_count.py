@@ -19,12 +19,16 @@ Same construction as Taehwa's figure (his: F162M vs F162M - F210M; here H vs H -
     R = A_H / E(H - Ks) = 2.78 and E(J - H) / E(H - Ks) = 1.70.  (His figure used CT06 for the NIRCam bands.);
   * only stars without an IR excess (his "lower branch"): with J, the excess is (H - Ks) - (H - Ks)_0 - [(J - H) - (J - H)_0] / 1.70,
     hot-star intrinsic colours from the isochrone at 20 Msun; rejected if > 0.1 + 2 sigma.  Without J (most of the red
-    sources), the excess cannot be tested: these are plotted as open circles;
-  * field: Taehwa's NIRCam mosaic (GO 6151 F150W2/F162M i2d footprint), so the two cards count the same area;
+    sources), the excess cannot be tested and the star is kept: J is not an inclusion criterion, and all band stars are
+    plotted alike, with one legend entry like his (Adam (2026-12-02, later): "drop the extra legend, keep all the points though.  There's no need to have J-band detection as an
+    inclusion criterion.  Do downselect the GTC only to the JWST FOV");
+  * field: the JWST FOV of his CMD, i.e. where both of his bands have data: GO 6151 F150W2/F162M and F210M i2d coverage,
+    saturated holes filled (15.45 arcmin^2 = 38.1 pc^2 at 5.4 kpc, the draft's '38 pc^2'), so the two cards count the same area;
   * Dawson+'s foreground flag (Notes 'A') removed.
-Counts printed at the end (2026-12-02, in the NIRCam footprint): O band 27 with JHKs and no excess (Dawson+'s own masses give
-29 >= 20 Msun there) + 87 with H and Ks only; B band 28 + 111.  Taehwa's JWST count in the same field: O 67, B 127.
-The O count depends on the law: Nishiyama+ 2009 (A_H/A_K = 1.73) roughly halves it.  Not on the figure (as for his card);
+Counts printed at the end (2026-12-02, in the JWST FOV): O band 114 (27 of them with J; Dawson+'s own masses give 29 >= 20 Msun
+there), B band 139 (28 with J); 18 O-band and 23 B-band stars with J show an excess and are excluded.  Taehwa's JWST count in the
+same field: O 67, B 127.  The count depends on the law: with Nishiyama+ 2009 (A_J, A_H, A_Ks = 3.02, 1.73, 1;
+R = 2.37) the same FOV gives O 45, B 91.  Not on the figure (as for his card);
 the numbers go in the slide notes.
 
 HFS_BG=black (default, the black deck) -> assets/hfs_builds/gtc_dawson2025_cmd_ob_dk.png;
@@ -36,6 +40,7 @@ import warnings
 import numpy as np
 from astropy.io import ascii, fits
 from astropy.wcs import WCS
+from scipy import ndimage
 from astropy.coordinates import SkyCoord
 import astropy.units as u
 import matplotlib
@@ -48,7 +53,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 CAT = os.path.join(HERE, 'data', 'dawson2025_ajadec8at3_mrt.txt')
 ISO = os.path.join(HERE, 'data', 'parsec_v12S_1Myr_Z0152_ukidss.dat')
-I2D = '/Users/adam/work/w51/jwst/jw06151-o001_t003_nircam_f150w2-f162m_i2d.fits'
+I2DS = ['/Users/adam/work/w51/jwst/jw06151-o001_t003_nircam_f150w2-f162m_i2d.fits',     # his two CMD bands
+        '/Users/adam/work/w51/jwst/jw06151-o001_t003_nircam_clear-f210m_i2d.fits']
 BG = os.environ.get('HFS_BG', 'black')
 OUT = os.path.join(ROOT, 'assets', 'hfs_builds', 'gtc_dawson2025_cmd_ob_%s.png' % ('dk' if BG == 'black' else 'wb'))
 
@@ -88,13 +94,15 @@ hasJ = np.isfinite(J)
 exc = (H - K) - HK0 - ((J - H) - JH0) / SJH
 sig = np.sqrt(((1 + 1 / SJH) * eH) ** 2 + eK ** 2 + (eJ / SJH) ** 2)
 excess = hasJ & (exc > 0.1 + 2 * sig)
-hdu = fits.open(I2D)['SCI']
-w = WCS(hdu.header)
-x, y = (np.round(v).astype(int) for v in w.world_to_pixel(sc))
-inside = (x >= 0) & (y >= 0) & (x < hdu.data.shape[1]) & (y < hdu.data.shape[0])
-foot = np.zeros(len(t), bool)
-pix = hdu.data[y[inside], x[inside]]
-foot[inside] = np.isfinite(pix) & (pix != 0)
+foot = np.ones(len(t), bool)
+for fn in I2DS:                     # inside both mosaics; saturated cores (NaN holes) count as covered, or the brightest stars drop out
+    hdu = fits.open(fn)['SCI']
+    cov = ndimage.binary_fill_holes(np.isfinite(hdu.data) & (hdu.data != 0))
+    x, y = (np.round(v).astype(int) for v in WCS(hdu.header).world_to_pixel(sc))
+    inside = (x >= 0) & (y >= 0) & (x < cov.shape[1]) & (y < cov.shape[0])
+    f1 = np.zeros(len(t), bool)
+    f1[inside] = cov[y[inside], x[inside]]
+    foot &= f1
 base = ok & foot & ~excess
 inO = base & (Q <= Q95) & (Q >= QTOP)
 inB = base & (Q > Q95) & (Q <= Q10)
@@ -128,10 +136,8 @@ for lab, L in MARTINS + [('10 M$_\\odot$', None)]:
     ax.plot(hh - kk, hh, 'o', ms=11, mfc=BGC, mec=RED, mew=2.5, zorder=4)
     ax.text(hh - kk - 0.1, hh, lab, color=RED, fontsize=15, ha='right', va='center', zorder=4)
 hk = H - K
-s1 = (inO | inB) & hasJ
-s2 = (inO | inB) & ~hasJ
-ax.scatter(hk[s1], H[s1], s=42, c=PT, edgecolors=PTEDGE, linewidths=PTLW, zorder=5)
-ax.scatter(hk[s2], H[s2], s=42, facecolors='none', edgecolors=PT, linewidths=1.6, zorder=5)
+sb = inO | inB
+ax.scatter(hk[sb], H[sb], s=42, c=PT, edgecolors=PTEDGE, linewidths=PTLW, zorder=5)
 # reddening vector, A_V = 20
 ax.annotate('', xy=(0.4 + 20 * (AH - AK), 17.4 + 20 * AH), xytext=(0.4, 17.4),        # below the B band, clear of the data
             arrowprops=dict(arrowstyle='-|>', color=FG, lw=2.5, mutation_scale=22), zorder=6)
@@ -154,8 +160,7 @@ qo = Q95 - 0.45 * (Q95 - QTOP) * 0.6
 ax.text(0.72, qo + R * 0.72, 'O stars', color=PURPLE, fontsize=25, fontweight='bold', rotation=ANG,
         rotation_mode='anchor', ha='center', va='center', zorder=6)
 leg = ax.legend(handles=[Line2D([], [], color=RED, lw=3, label='PARSEC 1 Myr'),
-                         Line2D([], [], ls='', marker='o', ms=7, mfc=PT, mec=PTEDGE, mew=PTLW, label='GTC JHK$_s$, no IR excess'),
-                         Line2D([], [], ls='', marker='o', ms=7, mfc='none', mec=PT, mew=1.6, label='GTC H, K$_s$ only')],
+                         Line2D([], [], ls='', marker='o', ms=7, mfc=PT, mec=PTEDGE, mew=PTLW, label='catalog')],
                 loc='lower left', fontsize=15, frameon=False, handlelength=1.6, borderaxespad=0.6)
 for tx in leg.get_texts():
     tx.set_color(FG)
@@ -163,8 +168,8 @@ fig.savefig(OUT, facecolor=BGC)
 print('wrote %s  (%s)' % (os.path.relpath(OUT, ROOT), BG))
 print('Q bands: 10 Msun %.2f, O9.5 V %.2f (%.1f Msun), top %.2f; R = %.3f, E(J-H)/E(H-K) = %.3f' % (
     Q10, Q95, np.interp(4.68, lL[up], m[up]), QTOP, R, SJH))
-print('NIRCam footprint: O band %d JHKs (no excess) + %d H,Ks only; B band %d + %d; rejected for excess: O %d, B %d' % (
-    (inO & hasJ).sum(), (inO & ~hasJ).sum(), (inB & hasJ).sum(), (inB & ~hasJ).sum(),
+print('JWST FOV (%d GTC sources): O band %d (%d with J), B band %d (%d with J); with J but rejected for excess: O %d, B %d' % (
+    (ok & foot).sum(), inO.sum(), (inO & hasJ).sum(), inB.sum(), (inB & hasJ).sum(),
     (ok & foot & excess & (Q <= Q95) & (Q >= QTOP)).sum(), (ok & foot & excess & (Q > Q95) & (Q <= Q10)).sum()))
 off = (inO | inB) & ((hk > X1) | (H > Y0))
 print('band stars outside the axes: %d' % off.sum())

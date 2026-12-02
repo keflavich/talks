@@ -136,3 +136,82 @@ print(f'frag_flux: empty columns {lo}-{hi}; cut at x = {cut}')
 out2 = os.path.join(ROOT, 'assets', 'hfs_builds', 'frag_flux_20250808_left.png')
 ff.crop((0, 0, cut, ff.size[1])).save(out2, optimize=True)
 print(f'wrote {os.path.relpath(out2, ROOT)} {cut}x{ff.size[1]} ({os.path.getsize(out2) / 1e3:.0f} kB)')
+
+# ---------------------------------------------------------------- 5. the low-resolution (ALMA-IMF 3 mm) view of the same field
+# Adam (2026-12-02): "on slide 7, let's add another build that shows the low-resolution version so I can compare the fragments to
+# the cores on the same slide".  ALMA-IMF B3 (the parent image's main panel) rendered from the FITS on the inset's own footprint and
+# grid (same <img> box, e2e at the inset's e2e peak, north up, PAS crop px/arcsec), so the two blink in register.  Stretch: the parent
+# figure's gray_r + inferno composite, fit to the parent's pixels: gray falls as ~(v / 3.2 mJy/beam)^1.4 to black at 3.2 mJy/beam (the
+# parent's medians give exponents 1.3-1.5), nearly flat below 0, inferno ~sqrt up to ~250 mJy/beam.  The sky level is set to the
+# inset's background (gray ~230; the parent's main panel is ~178) so the blink shows the sources, not a change of background.
+from astropy.io import fits
+from astropy.wcs import WCS
+from astropy.nddata import Cutout2D
+from astropy.coordinates import SkyCoord
+import astropy.units as u
+from reproject import reproject_interp
+from matplotlib import cm
+from PIL import ImageDraw
+import sys
+
+F_IMF = ('/Users/adam/work/w51/alma/almaimf/'
+         'W51-E_B3_uid___A001_X1296_X10b_continuum_merged_12M_robust0_selfcal6_finaliter.image.tt0.pbcor.fits')
+F_LB = '/Users/adam/work/w51/alma/w51e2.spw0thru19.14500.robust0.thr0.075mJy.mfs.I.startmod.selfcal7.image.tt0.pbcor.fits'
+E2E = SkyCoord('19h23m43.965s', '+14d30m34.495s', frame='icrs')
+VT, VMAX, BG, GP = 3.2, 250., 230., 1.4                         # mJy/beam: gray -> black at VT, inferno to VMAX; sky gray BG; exponent
+H, W = R.shape[:2]
+wt = WCS(naxis=2); wt.wcs.ctype = ['RA---TAN', 'DEC--TAN']; wt.wcs.crval = [E2E.ra.deg, E2E.dec.deg]
+wt.wcs.crpix = [e2e_m[0] * S2 - 0.5 + 1, H - (e2e_m[1] * S2 - 0.5)]   # render px (1-based, y up) of the inset's e2e peak
+d_deg = 1 / (PAS * S2) / 3600; wt.wcs.cdelt = [-d_deg, d_deg]
+
+
+def on_grid(f):
+    hd = fits.getheader(f); dat = np.squeeze(fits.getdata(f, memmap=True))
+    wc = WCS(hd).celestial
+    cut = Cutout2D(dat, E2E, (12 * u.arcsec, 12 * u.arcsec), wcs=wc)
+    o, _ = reproject_interp((np.nan_to_num(np.asarray(cut.data, float)), cut.wcs), wt, shape_out=(H, W), order='bicubic')
+    return np.flipud(o) * 1e3, hd                               # mJy/beam, row 0 = north
+
+
+v, hd = on_grid(F_IMF)
+bmaj, bmin, bpa = hd['BMAJ'] * 3600, hd['BMIN'] * 3600, hd['BPA']
+gry = np.where(v > 0, BG * (1 - np.clip(v / VT, 0, 1) ** GP), np.minimum(255., BG - 20. * v))
+rgb = np.repeat(gry[..., None], 3, axis=2)
+hot = v > VT
+rgb[hot] = cm.get_cmap('inferno')(np.sqrt(np.clip((v[hot] - VT) / (VMAX - VT), 0, 1)))[:, :3] * 255
+img = Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8))
+# the 0.29" x 0.26" beam, lower left (empty sky there), black outline
+dr = ImageDraw.Draw(img)
+cx, cy = 0.075 * W, 0.92 * H
+A, B = bmaj / 2 * PAS * S2, bmin / 2 * PAS * S2
+pa = np.radians(bpa); t = np.linspace(0, 2 * np.pi, 120)
+M = np.array([-np.sin(pa), -np.cos(pa)]); N_ = np.array([np.cos(pa), -np.sin(pa)])   # image x right (west), y down (south)
+pts = [(cx + A * np.cos(q) * M[0] + B * np.sin(q) * N_[0], cy + A * np.cos(q) * M[1] + B * np.sin(q) * N_[1]) for q in t]
+dr.polygon(pts, outline=(0, 0, 0), width=3)
+out3 = os.path.join(ROOT, 'assets', 'hfs_ridges', 'w51e2_almaimf_b3_lowres.png')
+img.save(out3, optimize=True)
+print(f'wrote {os.path.relpath(out3, ROOT)} {W}x{H} ({os.path.getsize(out3) / 1e3:.0f} kB); same <img> box as the inset')
+sky = (v < VT / 2) & (v > -VT / 2)
+print(f'  ALMA-IMF B3: beam {bmaj:.2f}" x {bmin:.2f}" PA {bpa:.0f}; sky rms (MAD) {1.4826 * np.median(np.abs(v[sky] - np.median(v[sky]))):.2f} mJy/beam; '
+      f'max in field {np.nanmax(v):.0f} mJy/beam; {100 * hot.mean():.1f}% of px above {VT} mJy/beam')
+
+
+def peak_px(arr, u0, v0, r_as=0.25):                            # flux-weighted peak (top 30%) within r_as of crop px (u0, v0)
+    jj, ii = np.mgrid[:H, :W]
+    rr = np.hypot((ii + 0.5) / S2 - u0, (jj + 0.5) / S2 - v0) / PAS
+    m = rr < r_as; vals = np.where(m, arr, -np.inf); top = m & (arr > 0.7 * vals.max())
+    return (np.average((ii[top] + 0.5) / S2, weights=arr[top]), np.average((jj[top] + 0.5) / S2, weights=arr[top]))
+
+
+for lab, uv in (('e2e', e2e_m), ('e2w', e2w_m)):
+    p = peak_px(v, *uv)
+    print(f'  ALMA-IMF {lab} peak - inset {lab} peak: {(p[0] - uv[0]) / PAS:+.3f}" x (west +), {(uv[1] - p[1]) / PAS:+.3f}" y (north +)')
+
+if 'check' in sys.argv[1:]:                                     # which data is the inset?  correlate with the long-baseline B3 image
+    vl, hl = on_grid(F_LB)
+    g = R.mean(axis=2); grayish = (R.max(axis=2) - R.min(axis=2)) < 10
+    print(f'  check: long-baseline B3 file beam {hl["BMAJ"] * 3600:.3f}" x {hl["BMIN"] * 3600:.3f}"; corr(inset gray, LB data) in the '
+          f'gray part = {np.corrcoef(g[grayish], vl[grayish])[0, 1]:+.3f}; corr(inset gray, ALMA-IMF) = {np.corrcoef(g[grayish], v[grayish])[0, 1]:+.3f}')
+    for lab, uv in (('e2e', e2e_m), ('e2w', e2w_m)):
+        p = peak_px(vl, *uv, r_as=0.15)
+        print(f'  check: LB-file {lab} peak - inset {lab} peak: {(p[0] - uv[0]) / PAS:+.3f}" x, {(uv[1] - p[1]) / PAS:+.3f}" y')

@@ -26,7 +26,9 @@ HiPS tile layout: mapping 'F' (dy, dx) holds for both the avm_images HiPS (Galac
 (equatorial frame); checked against Gaia DR3 star positions at Wd2 (mean local excess 119 vs <= 8.5 for the other seven).
 Tiles are cached in ./tilecache (not tracked).
 
-    python make_protocluster_panels.py [--pc 2] [names...]
+    python make_protocluster_panels.py [--pc 3.3] [names...]      # slide 2 uses --pc 3.3 (2026-12-02, Adam: "zoom out all the clusters to ~3-4 pc FOV";
+                                                                  # 3.3 pc is the largest box with no black in the Arches field, whose NIRCam
+                                                                  # coverage ends 1.68 pc S of the cluster)
     python make_protocluster_panels.py hips NAME HIPSNAME     # try another avm_images rendering for one panel
     python make_protocluster_panels.py gallery
 """
@@ -66,23 +68,32 @@ def _tile(base, order, idx):
         return None
 
 
-def render_hips(base, w, n, order, hips_frame='galactic', tile_w=512):
-    """RGBA (rows top = north) of a PNG HiPS on the ICRS TAN grid w (n x n); nearest tile pixel"""
+def render_hips(base, w, n, order, hips_frame='galactic', tile_w=512, maxorder=None):
+    """RGBA (rows top = north) of a PNG HiPS on the ICRS TAN grid w (n x n); nearest tile pixel.
+    Pixels whose tile is missing (404 / failed) are filled from the next order up (if <= maxorder), then from lower orders."""
     jj, ii = np.mgrid[0:n, 0:n]
     ra, de = w.all_pix2world(ii + 1.0, n - jj, 1)          # image row -> FITS y
     if hips_frame == 'galactic':
-        g = SkyCoord(ra, de, unit='deg').galactic; lon, lat = g.l.deg, g.b.deg
+        g = SkyCoord(ra, de, unit='deg').galactic; lon, lat = g.l.ravel(), g.b.ravel()
     else:
-        lon, lat = ra, de
-    idx, dx, dy = ah.HEALPix(nside=2 ** order, order='nested').lonlat_to_healpix(lon * u.deg, lat * u.deg, return_offsets=True)
-    col = np.clip((dy * tile_w).astype(int), 0, tile_w - 1); row = np.clip((dx * tile_w).astype(int), 0, tile_w - 1)   # mapping 'F'
-    out = np.zeros((n, n, 4), np.uint8)
-    U = np.unique(idx); got = 0
+        lon, lat = ra.ravel() * u.deg, de.ravel() * u.deg
+    out = np.zeros((n * n, 4), np.uint8); filled = np.zeros(n * n, bool)
+    tries = [order] + ([order + 1] if maxorder and order < maxorder else []) + [order - 1, order - 2]
+    got = need = 0; fb = []
     with ThreadPoolExecutor(12) as ex:
-        for t, a in zip(U, ex.map(lambda t: _tile(base, order, int(t)), U)):
-            if a is not None:
-                m = idx == t; out[m] = a[row[m], col[m]]; got += 1
-    return out, got, len(U)
+        for o in tries:
+            P = np.flatnonzero(~filled)
+            if not len(P): break
+            idx, dx, dy = ah.HEALPix(nside=2 ** o, order='nested').lonlat_to_healpix(lon[P], lat[P], return_offsets=True)
+            col = np.clip((dy * tile_w).astype(int), 0, tile_w - 1); row = np.clip((dx * tile_w).astype(int), 0, tile_w - 1)   # mapping 'F'
+            U = np.unique(idx); k = 0
+            for t, a in zip(U, ex.map(lambda t: _tile(base, o, int(t)), U)):
+                if a is not None:
+                    m = idx == t; out[P[m]] = a[row[m], col[m]]; filled[P[m]] = True; k += 1
+            if o == order: got, need = k, len(U)
+            elif k: fb.append(f'{k} tiles from order {o}')
+    if fb: print(f'    {base.rstrip("/").split("/")[-1]}: {need - got} missing order-{order} tiles, filled with ' + ', '.join(fb))
+    return out.reshape(n, n, 4), got, need
 
 
 AVM = 'https://starformation.astro.ufl.edu/avm_images/'
@@ -90,7 +101,7 @@ HST_EPO = ('https://alasky.cds.unistra.fr/HST-outreach/CDS_P_HST_EPO', 'equatori
 def avm(name, maxorder=14): return (AVM + name.rstrip('/') + '/', 'galactic', maxorder)
 
 
-N_OUT, OVERSAMPLE = 600, 2
+N_OUT, OVERSAMPLE = 700, 2
 PANELS = {   # name: (centre, distance pc, [layers, top first]); a layer is (base, hips frame, max order) or 'png'
     'w51':        (SkyCoord('19h23m42.0s +14d30m50s'), 5400., [avm('w51_RGB_480-405-187_hips')]),
     # (2026-12-02) Wd2 centre = Gaia DR3 (G < 19) density peak, 10" smoothing, which is also the core of the HST image;
@@ -98,13 +109,37 @@ PANELS = {   # name: (centre, distance pc, [layers, top first]); a layer is (bas
     'wd2':        (SkyCoord(156.00708, -57.75864, unit='deg'), 4200., [avm('wd2_RGB_162-150-115_hips', 13), HST_EPO]),
     'wd1':        (SkyCoord('16h47m04.0s -45d51m05s'), 4000., ['png']),
     'sgrb2':      (SkyCoord(266.8345, -28.3830, unit='deg'), 8200., [avm('SgrB2_NIRCam_pressrelease_hips')]),
-    'arches':     (SkyCoord(266.46041667, -28.82444444, unit='deg'), 8200., [avm('arches_2045_10678_RGB_480-323-212_hips')]),
-    'quintuplet': (SkyCoord(266.55778270, -28.83003348, unit='deg'), 8200., [avm('quintuplet_2045_10678_RGB_480-323-212_hips')]),
+    # (2026-12-02) Arches centre = peak of the point-source light (0.12 pc smoothing) and of the star counts, 9" N of SIMBAD
+    # (266.46042, -28.82444); only the very brightest stars centre on the SIMBAD position
+    'arches':     (SkyCoord(266.46070, -28.82200, unit='deg'), 8200., [avm('arches_2045_10678_RGB_480-323-212_hips')]),
+    # (2026-12-02) Quintuplet centre = area-weighted mean of its five saturated (brightest) members in this image, 17h46m14.9s
+    # -28d49m40s, 13" E and 8" N of the SIMBAD position (266.55778, -28.83003), which left the cluster off-centre (Adam).
+    'quintuplet': (SkyCoord(266.56190, -28.82775, unit='deg'), 8200., [avm('quintuplet_2045_10678_RGB_480-323-212_hips')]),
 }
-GALLERY = {   # make_iaus412_gallery.py TALKS: centre, distance (kpc), and the NIRCam HiPS laid over the panel
-    'w51':   ('19h23m42s +14d30m50s', 5.4, avm('w51_RGB_480-405-187_hips')),
-    'sgrb2': ('17h47m20.4s -28d23m07s', 8.2, avm('SgrB2_NIRCam_pressrelease_hips')),
+GALLERY = {   # make_iaus412_gallery.py TALKS: centre, distance (kpc), the NIRCam HiPS laid over the panel, the panel's left edge
+    'w51':   ('19h23m42s +14d30m50s', 5.4, avm('w51_RGB_480-405-187_hips'), 10 + 2 * 338),      # in the 2472 px wide gallery PNG
+    'sgrb2': ('17h47m20.4s -28d23m07s', 8.2, avm('SgrB2_NIRCam_pressrelease_hips'), 10 + 4 * 338),   # (deck CSS: 426.25, 846.29 px x 1.609375)
 }
+GALLERY_PNG = os.path.join(ROOT, 'assets', 'hfs_builds', 'iaus412_gallery_4_w49res_wide21i_dk.png')   # what slide 2 shows under them
+
+
+def gallery_beam_patch(x0, NP, K):
+    """(2026-12-02) Adam: "with the clusters overlaid, change the 1-pc circle to a 1-pc bar (so the visual match is clearer)".
+    The w49res panels draw the common 0.974 pc beam as a circle (make_iaus412_gallery.py: radius rb = 0.487 pc, centre
+    (NP-14-rb, 14+rb), lw 1.6).  Returns RGB + alpha on the K-upsampled panel that cover it with the panel itself, inpainted across
+    the circle by diffusion (the 1 pc-smoothed Herschel map is smooth there); the 1 pc bar is drawn by the deck (.hz-pjb)."""
+    g = np.asarray(Image.open(GALLERY_PNG).convert('RGB')).astype(np.float32)[0:NP, x0:x0 + NP]
+    rb = 18.1 / 206264.8 * 11.1e3 / 2 / (10.0 / NP)
+    cx, cy = NP - 14 - rb, NP - 1 - (14 + rb)             # column, row from the top
+    yy, xx = np.mgrid[0:NP, 0:NP]; r = np.hypot(xx - cx, yy - cy)
+    hole = np.abs(r - rb) < 3.5                            # the drawn ring (+-1.1 px line) with margin
+    f = g.copy(); f[hole] = ndi.uniform_filter(g, (9, 9, 1))[hole]
+    for _ in range(400):                                   # diffuse the ring away from its surroundings
+        f[hole] = ndi.uniform_filter(f, (3, 3, 1))[hole]
+    up = np.stack([ndi.zoom(f[..., k], K, order=1) for k in range(3)], -1)
+    Y, X = np.mgrid[0:NP * K, 0:NP * K]; R = np.hypot((X + 0.5) / K - 0.5 - cx, (Y + 0.5) / K - 0.5 - cy)
+    a = np.clip((rb + 6 - R) / 2.0, 0, 1)                  # opaque out to rb + 4, fading to 0 at rb + 6 (the original panel there)
+    return up, a
 
 
 def gallery_label_mask(name, dkpc, NP, K, pad=2):
@@ -149,9 +184,9 @@ def layer(src, w, n):
         return np.nan_to_num(np.stack(ch, -1))[::-1], 'Wd1 PNG + Gaia WCS'
     base, hf, maxo = src
     o = order_for(abs(w.wcs.cdelt[0]), maxo)
-    img, got, need = render_hips(base, w, n, o, hf)
+    img, got, need = render_hips(base, w, n, o, hf, maxorder=maxo)
     while got == 0 and o > 3:                             # this part of the HiPS stops at a lower order
-        o -= 1; img, got, need = render_hips(base, w, n, o, hf)
+        o -= 1; img, got, need = render_hips(base, w, n, o, hf, maxorder=maxo)
     return img.astype(np.float32), f'{base.rstrip("/").split("/")[-1]} order {o}, {got}/{need} tiles'
 
 
@@ -174,7 +209,7 @@ def main(argv):
     sfx = '' if pc == 5.0 else f'_{pc:g}pc'
     if argv[:1] == ['gallery']:
         NP, K = 330, 3                                   # gallery panel grid, upsampled x K
-        for name, (pos, dkpc, src) in GALLERY.items():
+        for name, (pos, dkpc, src, x0) in GALLERY.items():
             c = SkyCoord(pos, frame='icrs'); fov = np.degrees(10.0 / (dkpc * 1e3))
             n = NP * K; w = tan(c, fov / NP / K, n, crpix=(NP / 2 - 0.5) * K + 0.5)   # pixel 165 of 330 <-> its K x K block centre
             img, note = layer(src, w, n)
@@ -182,6 +217,9 @@ def main(argv):
             a = ndi.binary_opening(a, iterations=2)       # drop single-pixel tile-edge slivers
             a &= ~gallery_label_mask(name, dkpc, NP, K)    # keep the gallery's own labels readable
             out = np.concatenate([img[..., :3], (a * 255.)[..., None]], -1)
+            pr, pa = gallery_beam_patch(x0, NP, K)       # hide the beam circle where JWST does not cover it
+            pa = pa * (1 - a)
+            out[..., :3] = np.where(pa[..., None] > 0, pr, out[..., :3]); out[..., 3] = np.maximum(out[..., 3], pa * 255)
             fn = os.path.join(ROOT, 'assets', 'hfs_builds', f'iaus412_gallery_jwst_{name}.png')
             Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), 'RGBA').save(fn, optimize=True)
             ys, xs = np.nonzero(a)

@@ -32,6 +32,8 @@ Every value is copied from a public source (checked 2026-11-28):
              group (Moharana+ 2026, ApJ 997, 117, arXiv:2511.16978, Table A.1): gradients fit along L_fil = 0.11-1.13 pc of
              filament next to each core, median 0.33 pc (W40 + Serpens South), Mdot = grad(v) M(L_fil) / tan(45 deg).  The
              JCMT (14") analysis is assumed to use similar lengths [check].
+2026-12-03, Adam: "change the symbol to a square.  Remove all the extraneous/incomprehensible text: "13CO", "JCMT median",
+"talk", "central", "SEDIGISM", "ALMA"": totals are squares (were diamonds); row labels keep source, abstract number, scale.
 Abstract numbers refer to the IAUS 412 Talk Abstracts / Posters booklets (https://aries.res.in/iaus412-hfs2026/).
 """
 import sys
@@ -55,17 +57,17 @@ g318_tot_err = np.sqrt(sum(v[1] ** 2 for v in g318.values()))
 
 # rows, top to bottom: (name, second line, per-filament values [(val, lo, hi)], total (val, lo, hi) or None, highlight)
 ROWS = [
-    ('Sgr B2 N', 'Schwörer+ 2019 · ALMA · 0.1–0.3 pc',
+    ('Sgr B2 N', 'Schwörer+ 2019 · 0.1–0.3 pc',
      [(np.sqrt(a * b), a, b) for a, b in SGRB2N.values()], (np.sqrt(SGRB2N_TOT[0] * SGRB2N_TOT[1]),) + SGRB2N_TOT, True),
     ('W51-e2', 'van der Tak+ 2019 · <0.1 pc', [], (1.42e-2, 1.42e-2, 1.42e-2), False),
-    ('G318.049', 'Gupta (T3) · ALMA · 0.07–0.13 pc',
+    ('G318.049', 'Gupta (T3) · 0.07–0.13 pc',
      [(v, v - e, v + e) for v, e in g318.values()], (g318_tot, g318_tot - g318_tot_err, g318_tot + g318_tot_err), False),
-    ('G328.307', 'Maity (T10) · SEDIGISM · 0.4 pc beam', [], (7e-3, 7e-3, 7e-3), False),
-    ('SDC335', 'Peretto+ 2013 (T1) · central ~1 pc', [], (2.5e-3, 1.5e-3, 3.5e-3), False),
-    ('W33 Main', 'Böhm (T25) · talk · ~1 pc', [], (7e-4, 7e-4, 7e-4), False),
+    ('G328.307', 'Maity (T10) · 0.4 pc beam', [], (7e-3, 7e-3, 7e-3), False),
+    ('SDC335', 'Peretto+ 2013 (T1) · ~1 pc', [], (2.5e-3, 1.5e-3, 3.5e-3), False),
+    ('W33 Main', 'Böhm (T25) · ~1 pc', [], (7e-4, 7e-4, 7e-4), False),
     ('Cep A', 'Sandhyarani+ 2026 (T29, T49) · 0.6 pc', [], (2.1e-4, 1.7e-4, 2.5e-4), False),
-    ('G305 giant filaments', 'Shehu (P10) · 13CO · ~10 pc', [(1.21e-4, 1.21e-4, 1.21e-4)], None, False),
-    ('Serpens South', 'Moharana (T6) · JCMT median · ~0.3 pc', [(2e-5, 2e-5, 2e-5)], None, False),
+    ('G305 giant filaments', 'Shehu (P10) · ~10 pc', [(1.21e-4, 1.21e-4, 1.21e-4)], None, False),
+    ('Serpens South', 'Moharana (T6) · ~0.3 pc', [(2e-5, 2e-5, 2e-5)], None, False),
 ]
 
 HI, LO = '#c0392b', '#3d4b5c'          # Sgr B2 N vs. everyone else
@@ -89,7 +91,7 @@ for i, (name, sub, fil, tot, hl) in enumerate(ROWS):
         v, a, b = tot
         if b > a:
             ax.plot([a, b], [y - 0.14] * 2, color=col, lw=3.0, solid_capstyle='butt', zorder=2)
-        ax.plot([v], [y - 0.14], 'D', ms=10, mfc=col, mec=col, mew=0, zorder=3)
+        ax.plot([v], [y - 0.14], 's', ms=9, mfc=col, mec=col, mew=0, zorder=3)   # square (was a diamond)
     ax.text(-0.04, y + 0.12, name, transform=ax.get_yaxis_transform(), ha='right', va='center',
             fontsize=15, color=HI if hl else INK, fontweight='bold' if hl else 'normal')
     ax.text(-0.04, y - 0.24, sub, transform=ax.get_yaxis_transform(), ha='right', va='center', fontsize=10, color=INK2)
@@ -105,7 +107,7 @@ for s in ('left', 'right', 'top'):
 ax.spines['bottom'].set_color('0.6')
 ax.set_xlabel(r'inflow rate  [M$_\odot$ yr$^{-1}$]', fontsize=15, color=INK)
 leg = [Line2D([], [], ls='none', marker='o', ms=7.5, mfc='white', mec=LO, mew=1.8, label='along one filament'),
-       Line2D([], [], ls='none', marker='D', ms=8, mfc=LO, mec=LO, mew=0, label='total into hub / clump')]
+       Line2D([], [], ls='none', marker='s', ms=7.5, mfc=LO, mec=LO, mew=0, label='total into hub / clump')]
 ax.legend(handles=leg, loc='lower right', bbox_to_anchor=(1.0, 0.01), fontsize=11.5, frameon=True, framealpha=0.95,
           edgecolor='none', handletextpad=0.3, borderpad=0.4, labelcolor=INK)
 fig.savefig(out, dpi=200, facecolor='white')

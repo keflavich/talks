@@ -19,11 +19,19 @@ b = 807.0 / 859.6 / 1027.7 for the B band's lower edge, the B / O boundary and t
 bands and the data begin: "B stars" centred in the B band at y = 320, "O stars" at the same position along the band, 45% of
 the way across the O band.  Both spots were chosen by a search for positions where the text, grown by 5 px, touches
 only band fill (no points, lines or labels).
+
+(2026-12-03) Adam: "`3-ridge-column-matchedscale/2` the A_V=20 caption needs to be moved down a little": the label sat on the
+B band's edge, and its "0" was drawn over a catalog point.  The label box is refilled from the same box 60 px up the band edge
+(empty there), the point is re-stamped from the legend's identical marker, and the label is re-drawn 44 px lower and 8 px
+right, between the arrow and the band, by matplotlib mathtext (DejaVu, size fitted to the original's 76 x 17 px extent).
 """
 import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+import io
 import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
@@ -52,6 +60,28 @@ blk = a[411:446, 1076:1139].astype(int)                         # everything but
 red = (blk[..., 0] > 150) & (blk[..., 1] < 120) & (blk[..., 2] < 120)   # including the anti-aliased edges
 a[411:446, 1076:1139][~red] = W
 a[:57, 941:] = W                                                  # panel (b) title (above its frame; panel (a)'s strip has none)
+# (2026-12-03) move the "A_V = 20" label (x 1141-1216, y 422-438) down off the B band, next to the arrow
+# (a) clean background: the same box 60 px up the band edge (edge slope 0.9665 -> shift (-58, -60), 0.01 px off), empty there
+src0 = np.asarray(src).astype(float)
+y0, y1, x0, x1 = 414, 446, 1139, 1224
+a[y0:y1, x0:x1] = src0[y0 - 60:y1 - 60, x0 - 58:x1 - 58].astype(a.dtype)
+# (b) the catalog point the old "0" was drawn over (9 px circle centred at x 1215, y 426), re-stamped from the legend's
+#     identical "catalog" marker (centred at x 1001, y 848, on white): out = p + (1 - alpha) (bg - 255)
+mk = src0[843:854, 996:1007]
+al = np.clip((255 - mk.min(2)) / (255 - 30.), 0, 1)[..., None]
+bg = a[421:432, 1210:1221].astype(float)
+a[421:432, 1210:1221] = np.clip(np.round(mk + (1 - al) * (bg - 255)), 0, 255).astype(a.dtype)
+# (c) the label, re-drawn by matplotlib mathtext (DejaVu, upright A, italic V as in the original), 44 px lower, 8 px right
+AV_X, AV_Y, AV_DX, AV_DY, AV_FS = 1141, 422, 8, 44, 14.0
+fig = plt.figure(figsize=(2, 0.6), dpi=100); fig.patch.set_alpha(0)
+fig.text(0.05, 0.3, r'A$_V$ = 20', fontsize=AV_FS, color='k')
+buf = io.BytesIO(); fig.savefig(buf, dpi=100, transparent=True); plt.close(fig)
+r = np.asarray(Image.open(buf))[..., 3] / 255.; ry, rx = np.where(r > 0.02)
+r = r[ry.min():ry.max() + 1, rx.min():rx.max() + 1]
+ty, tx = AV_Y + AV_DY, AV_X + AV_DX
+tgt = a[ty:ty + r.shape[0], tx:tx + r.shape[1]].astype(float)
+assert (tgt.min(2) > 250).all(), 'the new A_V spot is not blank'
+a[ty:ty + r.shape[0], tx:tx + r.shape[1]] = np.round(tgt * (1 - r[..., None])).astype(a.dtype)
 im = Image.fromarray(a); d = ImageDraw.Draw(im)
 
 

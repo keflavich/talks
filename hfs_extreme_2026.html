@@ -54,6 +54,10 @@
     .ttl .ttl-fund { margin-top:26px; font-size:15px; color:#888; display:flex; align-items:center; gap:14px; }
     .reveal .ttl .ttl-fund img { height:42px; width:auto; margin:0; border:0; box-shadow:none; background:none; }
     .ttl .ttl-foot { margin-top:10px; font-size:15px; color:#888; }
+    .ttl .ttl-faces { position:absolute; right:80px; bottom:24px; display:flex; gap:44px; }   /* (2026-12-03) student photos, bottom right */
+    .ttl .ttl-faces figure { margin:0; width:120px; text-align:center; }
+    .reveal .ttl .ttl-faces img { display:block; width:120px; height:120px; margin:0; border:0; border-radius:50%; box-shadow:none; background:none; max-width:none; max-height:none; }
+    .ttl .ttl-faces figcaption { margin:8px -20px 0 -20px; font-size:18px; line-height:1.2; white-space:nowrap; color:#333; }
     /* (2026-11-27) discussion slides (class=disc): title, figure row and/or side-by-side text, short refs line.
        .chk marks items still to verify; hide them all with  .disc .chk {display:none}  */
     .reveal section.disc { text-align:left; }
@@ -1787,6 +1791,7 @@
   .ttl .ttl-aff { color:#bbb; }
   .ttl .ttl-ev, .ttl .ttl-h, .ttl .ttl-grp span, .ttl .ttl-col .ttl-more, .ttl .ttl-fund, .ttl .ttl-foot { color:#9a9a9a; }
   .ttl .ttl-col b { color:#ddd; }
+  .ttl .ttl-faces figcaption { color:#ddd; }
   .ttl .ttl-here { color:#f2b84b; }                  /* (2026-12-02) ALMA-IMF people presenting at IAUS 412 */
   .reveal .ttl .ttl-fund img[src$="nsf_logo.jpg"], .reveal .ttl .ttl-fund img[src$="STSCI_logo.jpg"] { border-radius:50%; }  /* round seals: clip the white corners */
 
@@ -1857,6 +1862,14 @@
   <div class=ttl-who>Adam Ginsburg</div>
   <div class=ttl-aff>Department of Astronomy, University of Florida</div>
   <div class=ttl-ev>IAU Symposium 412 &middot; Mysuru &middot; 4 December 2026</div>
+  <!-- (2026-12-03) Adam: "add a build to the title page that shows photos of all the students (nazar, savannah, aden, taehwa)".  Same order as the UF-group list.
+       (2026-12-03) Adam: "remove aden, move their photos into the blank space, and make it just part of the first slide (no build)" (was: a /1 build at top right, with an Aden placeholder).
+       Crops of the photos other decks use: hfs_2026_scripts/make_title_headshots.py -> assets/hfs_builds/people/. -->
+  <div class=ttl-faces>
+    <figure><img src="assets/hfs_builds/people/ttl_budaiev.jpg" alt="Nazar Budaiev"><figcaption>Nazar Budaiev</figcaption></figure>
+    <figure><img src="assets/hfs_builds/people/ttl_yoo.jpg" alt="Taehwa Yoo"><figcaption>Taehwa Yoo</figcaption></figure>
+    <figure><img src="assets/hfs_builds/people/ttl_gramze.jpg" alt="Savannah Gramze"><figcaption>Savannah Gramze</figcaption></figure>
+  </div>
   <div class=ttl-ppl>
     <div class=ttl-grp>
       <!-- (2026-12-02) Adam: "on uf students: nazar is now postdoc, aden was postbac" (header was "UF students") -->
@@ -1911,6 +1924,7 @@
                 <li> feedback evaporation/evacuation
                 <li> centrally concentrated...
                 <li> &amp; extended star formation
+            </ul>
         </div>
 
         <div class=fragment>
@@ -2833,9 +2847,27 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 -->
 
 <section id=closing>
-    The most massive cluster-forming regions cram a lot more gas into a smaller volume faster. 
+    <div class=s1-center style="width:70%;">
 
-    This might be HFS scaled down in size and up in density.
+
+        <div>
+            "Extreme" environments with HFS have:
+            <br>
+            <ul>
+                <li>cluster-driven outflow
+                <li> subfragmentation
+                <li> feedback evaporation/evacuation
+                <li> centrally concentrated...
+                <li> &amp; extended star formation
+            </ul>
+            <br>
+            but with more gas in smaller volume faster.
+        </div>
+        <br>
+        <br>
+
+        The CMZ may only form "HFS" on smaller scales.
+    <div>
 </section>
 
 

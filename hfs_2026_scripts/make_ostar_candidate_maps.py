@@ -23,6 +23,10 @@ his branch test, which needs F360M and F480M:
 Adam (2026-12-02): "I wanted to see both Taehwa's and Aden's.  So there should be two separate slides I can blink, one with
 Taehwa's JWST and one with Aden's GTC sample."
 
+(2026-12-03) Adam: "there are many slides that have "5.4 kpc" and "8.2 kpc" on them for w51/sgrb2.  That information is
+unnecessary and doesn't need to be repeated.   Remove it.": the captions no longer say "at 5.4 kpc" (the isochrone is still
+placed at 5.4 kpc, as in make_gtc_cmd_count.py).
+
 Outputs (black deck): assets/hfs_builds/ostar_cands_gtc_on_gtcks_dk.png (and ostar_cands_jwst_on_gtcks_dk.png).
 """
 import os
@@ -131,7 +135,7 @@ draw([('noexc', sc[gtc_noexc], 'no IR excess (J, H, K$_s$): %d' % gtc_noexc.sum(
       ('untested', sc[gtc_untested], 'excess untested (no J): %d' % gtc_untested.sum()),
       ('exc', sc[gtc_exc], 'IR excess (J, H, K$_s$): %d, not on the CMD card' % gtc_exc.sum())],
      'GTC EMIR (Dawson+ 2025): O-star candidates from H vs H $-$ K$_s$',
-     'Candidates: GTC stars in the JWST field that deredden (Rieke & Lebofsky 1985) onto the 1 Myr PARSEC isochrone above O9.5 V at 5.4 kpc.\n'
+     'Candidates: GTC stars in the JWST field that deredden (Rieke & Lebofsky 1985) onto the 1 Myr PARSEC isochrone above O9.5 V.\n'
      'IR excess: more than 0.1 mag + 2$\\sigma$ redward of the hot-star reddening line in J $-$ H vs H $-$ K$_s$, so the test needs J.\n'
      'A K-band excess mimics a more luminous, more reddened star.  Background: GTC K$_s$, asinh stretch; dashed line: JWST coverage.',
      os.path.join(ROOT, 'assets', 'hfs_builds', 'ostar_cands_gtc_on_gtcks_dk.png'))
@@ -152,7 +156,7 @@ draw([('noexc', ysc[yk['noexc']], 'no IR excess: %d' % yk['noexc'].sum()),
       ('untested', ysc[yk['untested']], 'excess untested (no F360M or F480M): %d, not on the CMD card' % yk['untested'].sum()),
       ('exc', ysc[yk['exc']], 'IR excess: %d, not on the CMD card' % yk['exc'].sum())],
      'JWST NIRCam (Yoo+ in prep.): O-star candidates from F162M vs F162M $-$ F210M',
-     'Candidates: NIRCam stars (A$_V$ > 12) that deredden (Chiar & Tielens 2006) onto the 1 Myr PARSEC isochrone above O9.5 V at 5.4 kpc.\n'
+     'Candidates: NIRCam stars (A$_V$ > 12) that deredden (Chiar & Tielens 2006) onto the 1 Myr PARSEC isochrone above O9.5 V.\n'
      'IR excess: F360M $-$ F480M redder than 0.15 + 0.25 (F162M $-$ F210M), the upper branch of Yoo+, so the test needs F360M and F480M.\n'
      'A 2 $\\mu$m excess, if present, mimics a more luminous, more reddened star.  Background: GTC K$_s$, asinh stretch; dashed line: JWST coverage.',
      os.path.join(ROOT, 'assets', 'hfs_builds', 'ostar_cands_jwst_on_gtcks_dk.png'))

@@ -39,6 +39,10 @@ gtc / jwst (2026-12-02): the alma frame with the W51 panel's T_B map replaced by
   Each channel: asinh stretch between its 0.5 and 99.7 percentiles over the covered part of the panel; no coverage = the
   panel's no-coverage gray.  The N(H2) contours, labels and scale bar stay, so the frames register with alma.
 
+(2026-12-03) Adam: "there are many slides that have "5.4 kpc" and "8.2 kpc" on them for w51/sgrb2.  That information is
+unnecessary and doesn't need to be repeated.   Remove it.": the panel subtitles no longer give the distances (still used
+for the physical axes: W51 5.4 kpc, Sgr B2 8.2 kpc).
+
 Usage: python make_ridge_column.py column|columnbox|alma|hfs1|hfs2|gtc|jwst OUT.png
 """
 import os, sys, warnings
@@ -189,7 +193,7 @@ if ALMA:
     IW = np.where(useE, e, i2)
     IB, _ = alma_tb('/Users/adam/work/sgrb2/alma/FITS/SgrB2_selfcal_TCTE7m_continuum_best.fits', wB, shB)
     imgs, norm = (IW, IB), LogNorm(VMIN_ALMA, 1000)
-    subs = ('ALMA-IMF 3 mm, 5.4 kpc', 'ALMA 3 mm (12 m + 7 m), 8.2 kpc')   # (2026-11-28) beam text moved to the slide notes
+    subs = ('ALMA-IMF 3 mm', 'ALMA 3 mm (12 m + 7 m)')   # (2026-11-28) beam text moved to the slide notes; (2026-12-03) distances dropped
     if NIR:
         RGBW = nir_rgb(cW, 5.4)
         subs = ({'gtc': 'GTC EMIR Ks / H / J', 'jwst': 'JWST NIRCam F210M / F162M / F140M'}[mode], subs[1])
@@ -200,7 +204,7 @@ if ALMA:
             'W51': [('W51-E', SkyCoord('19h23m43.9s +14d30m30s')), ('W51-IRS2', SkyCoord('19h23m40.0s +14d31m06s'))]}
 else:
     imgs, norm = (NW, NB), LogNorm(3e22, 1.5e25)
-    subs = ('ATLASGAL 870 µm, T = 30 K, 5.4 kpc', 'SCUBA 450/850 µm, Herschel T, 8.2 kpc')
+    subs = ('ATLASGAL 870 µm, T = 30 K', 'SCUBA 450/850 µm, Herschel T')   # (2026-12-03) distances dropped
     cblabel = 'N(H$_2$) [cm$^{-2}$]'
     OFF = {'W51-E': (1.0, -2.6), 'W51-IRS2': (-1.0, 2.2)}
     labs = {'Sgr B2': [('N', B2N), ('M', B2M),

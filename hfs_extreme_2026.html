@@ -1902,23 +1902,34 @@
 
 <section id=1-handful-of-extreme-clouds>
     <div class=s1-center style="width:70%;">
-    There are only a handful of clouds in the Galaxy that are forming the most massive, luminous stars, $L\gtrsim10^6 \mathrm{L}_\odot$.
-
-    <br><br>
-    None exist in the local kiloparsec <span class=smaller> ($M_{max}\sim35 \mathrm{M}_\odot$, $L\sim10^5 \mathrm{L}_\odot$)</span>
-    <br><br>
-        <div class=fragment>
-            "Extreme" environments showcase physical processes we can attempt to measure in HFS generally:
+        <div>
+            "Extreme" environments showcase physical processes common to HFS:
             <br>
             <ul>
                 <li>cluster-driven outflow
-                <li> degree of subfragmentation
+                <li> subfragmentation
                 <li> feedback evaporation/evacuation
-                <li> star formation history
+                <li> centrally concentrated...
+                <li> &amp; extended star formation
+        </div>
+
+        <div class=fragment>
+            <br>
+        There are only a handful of clouds in the Galaxy form the most massive, luminous stars, $L\gtrsim10^6 \mathrm{L}_\odot$.
+
+        <br><br>
+        None exist in the local kiloparsec <span class=smaller> ($M_{max}\sim35 \mathrm{M}_\odot$, $L\sim10^5 \mathrm{L}_\odot$)</span>
         </div>
     </div>
 
 </section>
+
+<section>
+    <div class=s1-center style="width:70%;">
+        All of these observations are confirmed by theory <br>(see <a href="https://www.youtube.com/live/xamuGSJ7tz4?si=ncXhq0LevuKFhHNM&t=810">Steffi's talk</a>)<br> so you <a href="https://youtu.be/DrpRItAW6Cg?t=14183">have to believe me</a>!
+    </div>
+</section>
+
 
 <!--
     Adam's rough slide plan:
@@ -2156,18 +2167,26 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <div class=figstack>
     <div><img src="assets/hfs_ridges/ridge_column_W51_SgrB2_dk_alma.png"></div>
     <div class=fragment data-fragment-index=1><img src="assets/hfs_ridges/ridge_column_W51_SgrB2_dk_hfs1_nolab.png"></div>
-    <div class=fragment data-fragment-index=3><img src="assets/hfs_ridges/ridge_column_W51_SgrB2_dk_hfs2_nolab.png"></div>
+    <div class=fragment data-fragment-index=5><img src="assets/hfs_ridges/ridge_column_W51_SgrB2_dk_hfs2_nolab.png"></div>
   </div>
   <!-- (2026-12-01) Adam: "add on 4-ridge-hfs-overlays/0 the G12/W33 N2H+ image scaled appropriately, and add text "Böhm's talk" on it.  Put it
        right at the center of the frame and then I'll tell you how to move it" / "add it as a build - so have it appear then disappear before we
        show sgr b2".  Build 2 (fade-in-then-out); Sgr B2 N moved from build 2 to 3.  CSS .hz-w33 (placeholder position: slide centre). -->
   <div class="fragment fade-in-then-out hz-w33" data-fragment-index=2><img src="assets/hfs_builds/n2hp_G012.80_alpha.png"><span>W33 Main: B&ouml;hm&rsquo;s talk</span></div>
-  <img class="fragment hz-b2nfly" data-fragment-index=3 data-id=sgrb2n-schworer src="colloquium_assets/schworer2019_fig1.svg">
+  <img class="fragment hz-b2nfly" data-fragment-index=5 data-id=sgrb2n-schworer src="colloquium_assets/schworer2019_fig1.svg">
   <div class="fragment ostar" data-fragment-index=1 style="top:190px;">W51: N<sub>2</sub>H<sup>+</sup>&nbsp;1&ndash;0 filaments (ALMA-IMF)<div class=osub>W51-E + W51-IRS2 12&nbsp;m mosaics;<br>
           "Bob Ross" colorscheme 
           <!--Bob Ross = happy accident. blue / green / red = <span style="white-space:nowrap">46&ndash;52 / 52&ndash;58 / 59&ndash;65&nbsp;km&nbsp;s  <sup>&minus;1</sup> -->
               </span></div></div>
-  <div class="fragment ostar" data-fragment-index=3 style="top:370px;">Sgr&nbsp;B2&nbsp;N: small hub <div class=osub>Schw&ouml;rer+&nbsp;2019: 242&nbsp;GHz continuum (green), CH<sub>3</sub>OCHO (red), C<sub>2</sub>H<sub>5</sub>CN (blue)</div></div>
+  <div class="fragment ostar" data-fragment-index=5 style="top:370px;">Sgr&nbsp;B2&nbsp;N: small hub <div class=osub>Schw&ouml;rer+&nbsp;2019: 242&nbsp;GHz continuum (green), CH<sub>3</sub>OCHO (red), C<sub>2</sub>H<sub>5</sub>CN (blue)</div></div>
+  <div class="fragment fade-in-then-out" data-fragment-index=3>
+      <div style="position:absolute; top:-50px; left:0px;" > The CMZ is full of filaments.... </div>
+      <img style="position:absolute; top:-12px; left:0px;" src="assets/aces/aces_VI_filaments.png">
+  </div>
+  <div class="fragment fade-in-then-out" data-fragment-index=4 style='background-color:rgba(255,0,0,1);'>
+      <div style="position:absolute; top:-50px; left:0px;" > ...but has virtually no hub-filament structures </div>
+      <img style="position:absolute; top:-12px; left:0px; width:100%; height:100%;" src="assets/cmz/acesMUSTANG_mark_sgrb2n.png">
+  </div>
   <aside class=notes>
     (2026-12-01) Adam: "on 4-ridge-hfs-overlays/0, fade out the W51-IRS2/W51-E/N/M/S labels - they obscure the important image".  The build frames are now the label-free ridge_column_W51_SgrB2_dk_hfs1_nolab.png / _hfs2_nolab.png (make_ridge_column.py with HFS_NOLAB=1, otherwise identical); the base frame (_dk_alma.png, as on slide 3) keeps its labels, so they fade out with build 1 and stay off.
     (2026-12-01, black deck) ridge figures are the black-canvas renders ridge_column_W51_SgrB2_dk_*.png (make_ridge_column.py, HFS_BG=black); the white _wb_ versions are unchanged.
@@ -2539,7 +2558,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 </section>
 
 <section id=9-w51irs2-end-state class="disc wzs ie" data-background-color="#000">
-  <h4>HII region blowing out larg-scale gas </h4>
+  <h4>HII region blowing out large-scale gas </h4>
   <!-- (2026-11-28) request C: NIRCam (the cluster) -> ALMA-IMF 3 mm (HII shell + ridge) -> N2H+ (a filament ends at the ridge) -> NIRCam with both as contours.
        One north-up 1.2 pc frame from the FITS WCS; script hfs_2026_scripts/w51_zoom/make_irs2_end.py. CSS: .wzs -->
   <div class=wz-view>
@@ -2557,23 +2576,18 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     <div class="wz-L fragment" data-fragment-index=4><img src="assets/hfs_builds/w51irs2_end_alma3mm_cont.png"></div>
     <div class="wz-L fragment" data-fragment-index=5><img src="assets/hfs_builds/w51irs2_end_n2hp_cont.png"></div>
     <div class="wz-o fragment fade-out ie-in" data-fragment-index=2>
-      <span class=wz-lab style="left:96px; top:262px;">IRS2 cluster</span>
       <span class=wz-tag>JWST NIRCam 1.8 / 1.6 / 1.4&nbsp;&micro;m (R/G/B)</span>
     </div>
     <div class="wz-o fragment fade-in-then-out" data-fragment-index=1>
       <span class="wz-tag wz-tag2">Magenta: Chandra X-ray source density (MOXC)</span>
     </div>
-    <!-- (2026-12-03) the "HII region" label of steps 2-3 is one element now (it dipped in the crossfade when each step had its own copy) -->
-    <div class="wz-o fragment" data-fragment-index=2><span class="wz-lab fragment fade-out" data-fragment-index=4 style="left:312px; top:298px;">HII region</span></div>
     <div class="wz-o fragment fade-in-then-out" data-fragment-index=2>
       <span class=wz-tag>VLA 2&nbsp;cm</span>
     </div>
     <div class="wz-o fragment fade-in-then-out" data-fragment-index=3>
-      <span class=wz-lab style="left:236px; top:430px;">dust ridge</span>
       <span class=wz-tag>ALMA 3&nbsp;mm</span>
     </div>
     <div class="wz-o fragment fade-in-then-out" data-fragment-index=4>
-      <span class=wz-lab style="left:560px; top:300px;">N<sub>2</sub>H<sup>+</sup> filament</span>
       <span class=wz-tag>ALMA-IMF N<sub>2</sub>H<sup>+</sup> 1&ndash;0, 46&ndash;72&nbsp;km/s (7m+12m). White: 3&nbsp;mm</span>
     </div>
     <div class="wz-o fragment" data-fragment-index=5>
@@ -2605,7 +2619,8 @@ we don't know what assembles these most massive filaments, but it doesn't look l
       ages: <a href="https://ui.adsabs.harvard.edu/abs/2000ApJ...543..799O/abstract">Okumura+ 2000</a>, <a href="https://ui.adsabs.harvard.edu/abs/2019A%26A...624A..63B/abstract">Bik+ 2019</a>, <a href="https://ui.adsabs.harvard.edu/abs/2025AJ....170..144D/abstract">Dawson+ 2025</a>
     </p>
   </div>
-  <aside class=notes>(2026-12-03) Adam (2026-12-03): "remove "n2h+ in position-position-velocity" - just leave veyry+ in prep - on 8-w51e-zoom/0.  on 9-w51irs2-end-state/1, 9-w51irs2-end-state/2, simplify the captions to "VLA 2cm" and "ALMA 3mm".  Remove the rest of the caption text."  The captions were "VLA 2 cm (13.4 GHz) continuum, 0.34 arcsec beam: free-free only" (URL /1) and "ALMA-IMF 3 mm continuum, 0.28 arcsec beam" (URL /2).
+  <aside class=notes>(2026-12-03) Adam (2026-12-03): "remove the overlaid labels on 9-w51irs2-end-state (IRS2-cluster), 9-w51irs2-end-state/1 (hii region), 9-w51irs2-end-state/2 (dust ridge), 9-w51irs2-end-state/3 (n2h+ filament)."  Removed: "IRS2 cluster" (left 96, top 262 px; URL /-), "HII region" (312, 298; /1-/2), "dust ridge" (236, 430; /2), "N2H+ filament" (560, 300; /3).
+    (2026-12-03) Adam (2026-12-03): "remove "n2h+ in position-position-velocity" - just leave veyry+ in prep - on 8-w51e-zoom/0.  on 9-w51irs2-end-state/1, 9-w51irs2-end-state/2, simplify the captions to "VLA 2cm" and "ALMA 3mm".  Remove the rest of the caption text."  The captions were "VLA 2 cm (13.4 GHz) continuum, 0.34 arcsec beam: free-free only" (URL /1) and "ALMA-IMF 3 mm continuum, 0.28 arcsec beam" (URL /2).
     (2026-11-28) New slide (request C): IRS2 and the end state of star formation.  An older cluster is already in place; a dust ridge, possibly the shielded end of a filament, is still there, but there is no molecular gas beside that filament.
     Opening: the slide starts on slide 8's last image (the N2H+ RGB on this frame) and fades NIRCam in over 0.8 s, so the change of slide is the switch to NIRCam.
     Build, one north-up 1.2 pc frame (45.8 arcsec; all layers from their FITS WCS): (0) NIRCam F182M / F162M / F140M straight from the GO 6151 i2d files, asinh stretch so the IRS2 nebula is not saturated and the cluster stars inside it show (the RGB PNGs used on slide 10 saturate it).  (1) (2026-11-28, Adam: "add a build that shows the density contours of X-ray sources (pull from my existing slides)") NIRCam with the Chandra MOXC (Townsley+ 2014) X-ray source density, drawn as on the "W51: X-ray stars" slides (colloquium_HMSF.html etc.; moxc_comparison.py): sources smoothed with a 3.1 arcsec Gaussian, contours at 181, 272, 362, 453, 544, 634 sources per arcmin^2 (the old 0.12-0.42 per 1.544 arcsec bin).  73 of the 641 W51A sources fall in this frame; the density peaks at 731 per arcmin^2 at 19:23:40.23 +14:31:05.7, on the NIRCam star concentration, about 2.6 arcsec east of W51 North.  Script: hfs_2026_scripts/make_irs2_xray_contours.py.  Most MOXC sources in a young cluster are its pre-main-sequence and OB stars, but some are field stars or background AGN; the peak itself is the cluster.  (2) (2026-11-29, Adam: "add a VLA-only (Ku-band) build here to show the HII region alone") VLA B+D-array Ku band, 13.4 GHz, 0.34 x 0.33 arcsec (Ginsburg+ 2016; the image published at CDS), T_B on a log scale 23-2900 K (5 x the image MAD to the 99.95th percentile), same colormap as the 3 mm: free-free only, so this is the ionized gas alone.  The W51d HII region peaks at ~3400 K; d2 (an HCHII region in Ginsburg+ 2016) is the compact source at ~1000 K; W51 North is only ~150 K at 2 cm, i.e. faint extended free-free at its position, and the dust ridge is absent [check: the B+D image loses structure larger than ~1 arcmin, which does not matter in this 46 arcsec frame].  Script: hfs_2026_scripts/make_irs2_ku.py.  (3) ALMA-IMF B3 12 m continuum (0.285 x 0.268 arcsec), same log scale as slide 8's 3 mm level: the HII shell and the compact sources on its south edge (W51 North, d2); against step 2, what is new is dust.  (4) N2H+ 1-0 integrated over 46-72 km/s (feathered 7m+12m cube), white 3 mm contours at 3, 10, 30 K.  (5) NIRCam again with the 3 mm (white) and N2H+ (green, 60 and 120 K km/s) contours.
@@ -2833,23 +2848,20 @@ we don't know what assembles these most massive filaments, but it doesn't look l
      irs2e_sed_{light,dark}.png (hfs_2026_scripts/irs2e/; GO 6151, public per Adam 2026-11-30), barbosa2008_irs2e_kband.png and
      moxc_w51_irs2e_events.png (rendered from the arXiv sources), irs2e_chandra_fek_{light,dark}.png (hfs_2026_scripts/irs2e_chandra_spectrum.py). -->
 
+ <section>
 <section id=13-irs2e-which-source class=disc data-background-color="#000">
-  <h4>W51 IRS2E: the brightest 2&nbsp;<span style="font-variant:normal">&micro;m</span> source is ALMA CA1</h4>
+    <h4>W51 IRS2E = ALMA CA1 is an accreting O-star ($L\sim10^5 \mathrm{~L}_\odot$)</h4>
   <div class=w2>
     <div class=figcol>
-    <div class=figrow style="--fig-h:470px;">
-      <figure style="flex:0 0 auto; width:940px;"><img src="assets/hfs_builds/irs2e_ca1_zoom.png"><figcaption>Left: NIRCam 2.1 / 1.8 / 1.4&nbsp;&micro;m, ALMA 1.3&nbsp;mm contours. Right: ALMA 1.3&nbsp;mm, 32&nbsp;mas beam; Chandra registered on JWST stars, circle 95% confidence</figcaption></figure>
+    <div class=figrow style="--fig-h:100%;">
+      <figure style="flex:0 0 auto; width:100%;"><img src="assets/hfs_builds/irs2e_ca1_zoom.png"><figcaption>Left: NIRCam 2.1 / 1.8 / 1.4&nbsp;&micro;m, ALMA 1.3&nbsp;mm contours. Right: ALMA 1.3&nbsp;mm
+              </figcaption></figure>
     </div>
     </div>
     <div class=txt>
-    <ul>
-      <li>JWST PSF fit: 0.02&Prime; from CA1, 0.26&Prime; from CA2</li>
-      <li>Chandra: 0.11&Prime; from CA1, 0.40&Prime; from CA2</li>
-      <li>CA1: compact, &lt;~100&nbsp;au (Tang+ 2022)</li>
-    </ul>
     </div>
   </div>
-  <div class=refs>
+  <div class=refs style="left:20%; bottom:0%">
     ALMA: <a href="https://ui.adsabs.harvard.edu/abs/2022A%26A...657A..30T/abstract">Tang+ 2022</a>, <a href="https://ui.adsabs.harvard.edu/abs/2026AJ....171..208Y/abstract">Yoo+ 2026</a>;
     X-ray: <a href="https://ui.adsabs.harvard.edu/abs/2014ApJS..213....1T/abstract">Townsley+ 2014</a>; NIRCam: JWST GO&nbsp;6151
   </div>
@@ -2857,7 +2869,15 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     NIRCam position: stpsf fit on HiPerGator, mean of the five SW filters on the Gaia DR3 frame (filter scatter 1 mas; +-10 mas allowance), epoch 2025.34: 19:23:40.1153 +14:31:05.728.  As observed, 60 mas from CA1, 240 from CA2; moved to the ALMA epoch (2015.83) with the IRS2 maser proper motion (-2.49 E, -5.51 N mas/yr; Xu+ 2009), 22 mas from CA1, 263 from CA2, 291 from CA3 (drawn; circle 0.03").  The star may not share the maser motion; ALMA's absolute accuracy not checked [check].  The centroids of the saturated cores agree to ~30 mas.
     X-ray (updated 2026-12-02, Adam: "yes, update slide 12"): Chandra registered on the NIRCam / Gaia DR3 frame with 41 X-ray-NIRCam source matches (hfs_2026_scripts/irs2e/chandra_jwst_register.py).  The CXC frame error is ~40 mas; most of the 0.15" NIRCam - Chandra shift is 23 yr of the region's proper motion.  ML centroid of ObsIDs 2524 + 3711 merged (0.5-8 keV, the faint neighbour MOXC p1_366 fitted with it): 19:23:40.1245 +14:31:05.710 (Gaia frame, epoch 2025.34), +-52 / 61 mas per axis.  Moved to the ALMA epoch like the NIRCam position: 0.11" +- 0.05" from CA1 (2.2 sigma, not significant on its own), 0.40" from CA2 (7.6 sigma), 0.41" from CA3.  Drawn as the 95% circle (0.14"); a 1-sigma circle would leave CA1 just outside it.  The published MOXC p1_367 (no frame tie; drawn until 12-02) is 0.13" from CA1, 0.41" from CA2.
     CA1 (Tang+ 2022): 7.0 mJy at 1.3 mm, deconvolved 16 x 11 mas: T_B ~ 1000 K if that size is right [check]; spectral index 1.65.  Point-source fits here: 4.79 mJy (226 GHz, 32 mas beam) and 1.94 mJy (93 GHz).
-    Scale: 0.1" = 540 au at 5.4 kpc.</aside>
+    Scale: 0.1" = 540 au at 5.4 kpc.
+    Cut this from caption: 32&nbsp;mas beam; Chandra registered on JWST stars, circle 95% confidence
+
+    <ul>
+      <li>JWST PSF fit: 0.02&Prime; from CA1, 0.26&Prime; from CA2</li>
+      <li>Chandra: 0.11&Prime; from CA1, 0.40&Prime; from CA2</li>
+      <li>CA1: compact, &lt;~100&nbsp;au (Tang+ 2022)</li>
+    </ul>
+  </aside>
 </section>
 
 <section id=14-irs2e-sed class=disc>
@@ -2959,6 +2979,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     EW ~1.6 keV is several times what a shell around a directly seen source gives (~0.1-0.3 keV for N_H ~ 1e23-1e24): we may see mostly reflected light, with the direct hard continuum blocked [check].
     N_H ~ 3e23 corresponds to A_V ~ 150 (N_H/A_V ~ 2e21), more than the A_V ~ 60-80 from the near-IR SED: the X-rays may come from deeper in, or the gas is dust-poor [check].</aside>
 </section>
+</section>
 
 <!-- (2026-12-01) Adam: "let's add colloquium_nov2025_vienna.html#/54/0/2 and colloquium_nov2025_vienna.html#/58 and colloquium_nov2025_vienna.html#/59 into the slide deck.  Put them after the breakpoint for now, I need to figure out where they best fit narratively, but restructure these slides to fit on the widescreen view."
      17 = Vienna 54 with all three builds (#/54/0/2 is its last build), 18 = Vienna 58, 19 = Vienna 59 (the first slide of its stack; the "Fragmentation summary" below it is not copied).
@@ -3039,37 +3060,6 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 </section>
 
 
-
-<section id=20-bonus-ostar-cands-gtc class=figslide>
-  <!-- (2026-12-02) Adam: "make plots of where Taehwa's and Aden's O-star candidates are superposed on the GTC image.  Put them in a 'bonus plot' (late slide), one slide after the other so I can blink them and assess.  Go ahead and mix in the IR-excess / no IR-excess cuts and explain those on the figures too"
-       Temporary id 34.1; 20 since the 2026-12-02 renumbering (Adam: "yes, renumber").  Its JWST twin, for blinking, is 21 (same frame, markers and stretch).
-       Image: hfs_2026_scripts/make_ostar_candidate_maps.py -->
-  <div class=bkup>bonus</div>
-  <img class=fig src="assets/hfs_builds/ostar_cands_gtc_on_gtcks_dk.png">
-  <aside class=notes>
-    Adam (2026-12-02): "make plots of where Taehwa's and Aden's O-star candidates are superposed on the GTC image.  Put them in a 'bonus plot' (late slide), one slide after the other so I can blink them and assess.  Go ahead and mix in the IR-excess / no IR-excess cuts and explain those on the figures too".
-    The O-band stars of the GTC CMD card on slide 3 (Dawson, Ginsburg &amp; Roman-Zuniga 2025, 2025AJ....170..144D, Table 3; same selection code as hfs_2026_scripts/make_gtc_cmd_count.py), on the GTC Ks mosaic, in the JWST FOV of Taehwa's CMD (GO 6151 F162M and F210M coverage, dashed).  The frame is the NIRCam mosaic's own grid at 0.19"/px, so the strip runs left-right; north is to the right (compass).
-    Cyan circles, no IR excess: J, H, Ks within 0.1 mag + 2 sigma of the hot-star reddening line in J-H vs H-Ks (27; on the CMD card).  Yellow squares, excess untested: no J (82; on the CMD card).  Magenta diamonds, IR excess: J, H, Ks, more than 0.1 mag + 2 sigma redward of that line (18; NOT on the CMD card).  The IR-excess stars pile up on the W51 IRS2 cluster.
-    Dawson+'s own 1 Myr masses: 29 stars at &gt;= 20 Msun in this FOV, 20 of them among the cyan circles [check the other 9: B band or excess on this law?].
-    Rieke &amp; Lebofsky 1985 law (Dawson+'s); with Nishiyama+ 2009 the O band holds 44 instead of 109 (cyan + yellow).  S/N &gt;= 5 in H and Ks, as on the CMD card since 2026-12-02 (Adam: "how is there a star at H=25 mag?  That can't be."): that removed 5 yellow squares (87 -&gt; 82), including the H = 25.6 +- 16 mag Ks-only one.  Taehwa's A_V &lt; 12 foreground cut (2026-12-02) removes none of these; see the slide 3 notes.
-  </aside>
-</section>
-
-<section id=21-bonus-ostar-cands-jwst class=figslide>
-  <!-- (2026-12-02) Adam: "I wanted to see both Taehwa's and Aden's.  So there should be two separate slides I can blink, one with Taehwa's JWST and one with Aden's GTC sample."
-       Temporary id 34.2; 21 since the 2026-12-02 renumbering (Adam: "yes, renumber"); blink against 20 (identical frame).
-       Data: hfs_2026_scripts/export_yoo_v5_ob_classes.py (Taehwa's own selection code, run on HPG) -> hfs_2026_scripts/data/yoo_v5_ob_classes.csv.
-       Image: hfs_2026_scripts/make_ostar_candidate_maps.py -->
-  <div class=bkup>bonus</div>
-  <img class=fig src="assets/hfs_builds/ostar_cands_jwst_on_gtcks_dk.png">
-  <aside class=notes>
-    Adam (2026-12-02): "I wanted to see both Taehwa's and Aden's.  So there should be two separate slides I can blink, one with Taehwa's JWST and one with Aden's GTC sample."
-    The O-band stars of Taehwa's JWST CMD card on slide 3: his v5 catalog (final_catalog_v5_cfit_cut_lwq_forced) through his own selection code (lower_branch_ob_cmd.ipynb, run on HPG), which reproduces the card: O 67, B 127.  Same GTC Ks frame, stretch and markers as 20.
-    Selection: embedded (A_V &gt; 12 from F162M vs F162M-F210M, CT06 law; not on ATLASGAL 870 um below 1.5 Jy/beam), isochrone mass &gt;= 20.2 Msun (the 1 Myr PARSEC track at the Martins+ 2005 O9.5 V luminosity, log L = 4.68).
-    Cyan circles, no IR excess: lower branch, F360M-F480M &lt;= 0.15 + 0.25 (F162M-F210M) (67; on the CMD card).  Yellow squares, excess untested: no F360M or no F480M (10; NOT on the card, because his lower branch needs the test; on the GTC slide the untested stars ARE on the card).  Magenta diamonds, IR excess: upper branch, redder than that line (42; NOT on the card).  6 of the 10 untested sit within ~3" of each other in the W51 IRS2 core, where F360M/F480M are probably saturated or blended [check].
-    Against the GTC slide (nearest GTC source within 0.5"): 34 of the 67 cyan have one, 30 of them in the GTC O band (12 no excess, 17 untested, 1 excess); of the other 33, 26 have only a Ks detection in the GTC catalog (no H; median F162M 22.0, vs 17.6 for the 34, so too faint in H for GTC), 2 match stars Dawson+ flag as foreground, and 5 have no GTC source within 0.5" (corrected 2026-12-02: this used to say none of the 33 had one).  These numbers are unchanged by the GTC S/N cut.  The two excess tests mostly agree: of the 13 GTC no-excess O stars matched to a JWST O star, 11 are lower branch (1 upper, 1 untested); of the 7 GTC excess ones, 5 are upper branch (1 lower, 1 untested).  10 of the 27 GTC no-excess stars land in Taehwa's B band instead.
-  </aside>
-</section>
 
 </div>
 </div>

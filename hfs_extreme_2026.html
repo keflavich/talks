@@ -306,6 +306,13 @@
     .wzs .wz-refs { font-size:14px; line-height:1.3; color:#aaa; margin:18px 0 0 0; }
     .reveal .wzs .wz-refs a { color:#8fc3ff; }
     .wzs .chk { color:#ff6b6b; }
+    .wzs .wz-F { position:absolute; left:0; top:0; width:1536px; height:768px; z-index:40; background:#000; text-align:left; }   /* (2026-12-03) slide 8 step 11: slide 17's final state */
+    .reveal section.wzs .wz-F h4 { position:static; width:auto; margin:4px 0 10px 0; text-align:center; text-shadow:none; opacity:1 !important; }   /* !important: .wz:has(.wz-tE.visible) h4 hides slide 8's own titles */
+    .wzs .ie-pe { margin:18px 0 0 0; padding:6px 0 6px 16px; border-left:3px solid #f2b84b; font-size:24px; line-height:1.3; color:#eee; }   /* (2026-12-03) slide 9 last build: photoevaporation vs star formation */
+    .wzs .ie-pe-h { font-weight:bold; margin-bottom:6px; }
+    .wzs .ie-pe p { margin:0 0 6px 0; }
+    .wzs .ie-pe .ie-pe-s { font-size:17px; line-height:1.3; color:#aaa; }
+    .reveal .wzs .ie-pe a { color:#8fc3ff; }
     .wz .wz-L { opacity:0; transition:transform 1.6s ease-in-out .4s, opacity .4s ease 2s; }
     .wz .wz-L0 { opacity:1; }
     .wz .wz-L1 { transform:translate(212.601px,333.866px) scale(0.250000); }
@@ -2418,7 +2425,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <h4>W51-E is an accreting hub </h4>
   <h4 class=wz-h4B>W51 IRS2 is the end state of HFS </h4>
   <!-- (2026-11-30) Adam's IRS2 title was inside .wz-L7, where the h4 rule (left:796px) put it outside the clipped 768-px .wz-view.  Moved here
-       (same text); CSS .wz-h4B shows it only at the last build (.wz-t9, the pan to IRS2; URL #/8-w51e-zoom/8; /9 since the 2026-12-02 step 8; /10 since step 9). -->
+       (same text); CSS .wz-h4B shows it only at the last build (.wz-t9, the pan to IRS2; URL #/8-w51e-zoom/8; /9 since the 2026-12-02 step 8; /10 since step 9; /12 since the 2026-12-03 steps 1 and 11). -->
   <!-- (2026-11-28) request C: one zoom, N2H+ filaments -> ALMA-IMF 3 mm ridge -> e2e hot core (CH3OH T) -> long-baseline 3 mm (e2w, e2e) -> VLA 7 mm on e2w -> 1.3 mm on e2e.
        Every level is north up on its own centre from the FITS WCS; script and CSS numbers: hfs_2026_scripts/w51_zoom/make_w51e_zoom.py. CSS: .wzs / .wz -->
   <div class=wz-view>
@@ -2506,8 +2513,42 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <i class="fragment custom wz-t7" data-fragment-index=8></i>
   <i class="fragment custom wz-tE" data-fragment-index=9></i>   <!-- (2026-12-02) new step: the e2 inset + fragmentation plots (CSS .wz-tE); .wz-t8 / .wz-t9 were indices 8 / 9 -->
   <i class="fragment custom wz-tL" data-fragment-index=10></i>   <!-- (2026-12-02) new step: ALMA-IMF 3 mm on the same field (CSS .wz-tL); .wz-t8 / .wz-t9 were indices 9 / 10 -->
-  <i class="fragment custom wz-t8" data-fragment-index=11></i>
-  <i class="fragment custom wz-t9" data-fragment-index=12></i>
+  <i class="fragment custom wz-t8" data-fragment-index=12></i>
+  <i class="fragment custom wz-t9" data-fragment-index=13></i>
+  <!-- (2026-12-03) step 11 (URL #/8-w51e-zoom/10), Adam (2026-12-03): "after 8-w51e-zoom/9, and before 8-w51e-zoom/10, I want to interject 17-w51-core-fragmentation/2."
+       Slide 17 with all its builds shown (its markup copied, fragment classes dropped), in a full-slide panel (.wz-F) that fades in over step 10 and
+       out at step 12 (the zoom out, .wz-t8), so the zoom resumes from step 10's view.  .wz-t8 / .wz-t9 were indices 11 / 12.  Edit slide 17 and this copy together. -->
+  <div class="wz-F fragment fade-in-then-out" data-fragment-index=11>
+    <h4>W51 cores: 2000&nbsp;au &rarr; 200&nbsp;au resolution</h4>
+    <div class=w2 style="gap:22px;">
+      <div class=figcol>
+        <div class=stack style="width:740px; height:666.4px;">
+          <div><img src="assets/Taehwa/W51EB6_OneToOne_OneToZero.png" style="max-width:none;"></div>
+          <div><img src="assets/Taehwa/W51EB6_OneToOne_labeled.png" style="max-width:none;"></div>
+          <div><img src="assets/Taehwa/W51EB6_OneToOne_OneToZero_labeled.png" style="max-width:none;"></div>
+        </div>
+      </div>
+      <div class=txt>
+        <div class=stack style="width:730px; height:319.5px; margin:0;">
+          <div><img src="assets/Taehwa/W51EB6_OneToMany.png" style="max-width:none;"></div>
+          <div><img src="assets/Taehwa/W51EB6_OneToMany_labeled.png" style="max-width:none;"></div>
+        </div>
+        <div style="display:flex; gap:26px; align-items:center; margin-top:30px;">
+          <div style="flex:1 1 0; text-align:center; font-size:25px; line-height:1.4;">
+            <img src="colloquium_assets/somecoresarestarless.svg" style="width:110px; margin:0 auto 6px auto; display:block; border:0; box-shadow:none;">
+            (<span style="color:green">no YSO</span>, <span style="color:red">1 YSO</span>, <span style="color:blue">&gt;1 YSO</span>) =<br>
+            (<span style="color:green">25%</span>, <span style="color:red">30%</span>, <span style="color:blue">45%</span>) W51-E,<br>
+            (<span style="color:green">53%</span>, <span style="color:red">39%</span>, <span style="color:blue">8%</span>) IRS2
+          </div>
+          <div style="flex:0 0 auto; width:200px; text-align:center; font-size:19px; line-height:1.3;">
+            <img src="assets/Taehwa/taehwa_yoo_f2022_uf_astro.jpeg" style="width:170px; margin:0 auto 6px auto; display:block; border:0; box-shadow:none;">
+            Taehwa Yoo+: fragmentation toward W51
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class=refs><a href="https://ui.adsabs.harvard.edu/abs/2025arXiv250906749Y/abstract">Yoo+ 2025</a> (W51)</div>
+  </div>
   <!-- (2026-12-03) step 1 (URL #/8-w51e-zoom/0), Adam (2026-12-03): "add /Users/adam/Downloads/rew51/W51-E_acorns_ppv.gif to 8-w51e-zoom as a build.  Credit Veyry+ in prep": the GIF on a white card replaces the text column, beside step 0's N2H+ RGB; it goes at the zoom to 3 mm.  Copy: assets/Veyry/W51-E_acorns_ppv.gif -->
   <div class=wz-P><img src="assets/Veyry/W51-E_acorns_ppv.gif" alt="W51-E N2H+ in position-position-velocity"><p>Veyry+&nbsp;in&nbsp;prep.</p></div>
   <div class=wz-col>
@@ -2568,7 +2609,8 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     (2026-12-02) Step 9 (URL /8), Adam (2026-12-02): "on slide 7, let's add another build that shows the low-resolution version so I can compare the fragments to the cores on the same slide".  The same field in ALMA-IMF 3 mm (12 m, 0.29 x 0.26 arcsec beam, drawn at lower left), rendered from the FITS on the inset's grid in its parent figure's gray + inferno stretch, with the sky level matched to the inset, so stepping between /7 and /8 blinks the long-baseline fragments against the ALMA-IMF cores.  The ALMA-IMF e2e and e2w peaks fall 0.07 arcsec (a quarter beam) from the long-baseline peaks [check: astrometry, or blending at 0.3 arcsec].
     (2026-12-03) Adam (2026-12-03): "remove "n2h+ in position-position-velocity" - just leave veyry+ in prep - on 8-w51e-zoom/0.  on 9-w51irs2-end-state/1, 9-w51irs2-end-state/2, simplify the captions to "VLA 2cm" and "ALMA 3mm".  Remove the rest of the caption text."  The step-1 caption was "N2H+ in position-position-velocity (Veyry+ in prep.)".
     (2026-12-03) Step 1 (URL /0), Adam (2026-12-03): "add /Users/adam/Downloads/rew51/W51-E_acorns_ppv.gif to 8-w51e-zoom as a build.  Credit Veyry+ in prep": N2H+ in position-position-velocity, the components grouped into four layers (colors; the file name says ACORNS, the Henshaw+ 2019 clustering [check]), gray = not in a layer [check]; the GIF rotates the cube (7.2 s loop).  It replaces the text column until the zoom to 3 mm; every later step is one click later than the URL numbers quoted above (old /N is now /N+1).
-    Zoom out, Adam (2026-12-02): "the transition from 7 to 8 should be modified to use slide 7's zoom figure rather than resetting to the previous slide's": the e2 figure now sits inside the CO-outflow layer, so at step 10 it shrinks with the zoom and fades into the ALMA-IMF level; the CO frame no longer reappears.</aside>
+    Zoom out, Adam (2026-12-02): "the transition from 7 to 8 should be modified to use slide 7's zoom figure rather than resetting to the previous slide's": the e2 figure now sits inside the CO-outflow layer, so at step 10 it shrinks with the zoom and fades into the ALMA-IMF level; the CO frame no longer reappears.
+    (2026-12-03) Step 11 (URL /10), Adam (2026-12-03): "after 8-w51e-zoom/9, and before 8-w51e-zoom/10, I want to interject 17-w51-core-fragmentation/2."  Deck slide 17 with all its builds shown (Yoo+ 2025: 2000 au ALMA-IMF cores vs 200 au long-baseline images; 1-to-1, 1-to-0, 1-to-many; YSO multiplicity fractions W51-E vs IRS2) fades in as a full-slide panel over the ALMA-IMF 3 mm step and fades out as the zoom out starts, so the zoom resumes from that view.  The old steps 11-12 (URL /10, /11: zoom out, pan to IRS2) are now steps 12-13 (URL /11, /12).  The panel is a copy of slide 17's markup: edit both together.</aside>
 </section>
 
 <section id=9-w51irs2-end-state class="disc wzs ie" data-background-color="#000">
@@ -2589,6 +2631,11 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     </div>
     <div class="wz-L fragment" data-fragment-index=4><img src="assets/hfs_builds/w51irs2_end_alma3mm_cont.png"></div>
     <div class="wz-L fragment" data-fragment-index=5><img src="assets/hfs_builds/w51irs2_end_n2hp_cont.png"></div>
+    <!-- (2026-12-03) Adam: "add http://localhost:8000/Dropbox/talks/talks/colloquium_HMSF.html#/72 as a last build after 9-w51irs2-end-state/4 - i.e., bring in the image overlaid (matched) on the image and pull in all the text so I can make the quantitative argument clear."
+         Step 6: that slide's W51-IRS2 RGB (Ginsburg+ 2017: NACO K / VLA 2 cm / ALMA 1.3 mm) reprojected from its own WCS onto this frame, from the
+         unlabeled source image (hfs_2026_scripts/w51_zoom/make_irs2_g2017_overlay.py; NACO stars match NIRCam to ~0.1"), plus the text (.ie-pe).
+         Also added to slide 10's entry copy (.zi9f) so the 9 -> 10 zoom starts from this state. -->
+    <div class="wz-L fragment" data-fragment-index=6><img src="assets/hfs_builds/w51irs2_end_g2017rgb.png"></div>
     <div class="wz-o fragment fade-out ie-in" data-fragment-index=2>
       <span class=wz-tag>JWST NIRCam 1.8 / 1.6 / 1.4&nbsp;&micro;m (R/G/B)</span>
     </div>
@@ -2606,6 +2653,9 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     </div>
     <div class="wz-o fragment" data-fragment-index=5>
       <span class=wz-tag>NIRCam. White: 3&nbsp;mm. Green: N<sub>2</sub>H<sup>+</sup></span>
+    </div>
+    <div class="wz-o fragment" data-fragment-index=6>
+      <span class="wz-tag wz-tag2">Inset: NACO K (white), VLA 2&nbsp;cm (blue), ALMA 1.3&nbsp;mm (orange)</span>
     </div>
     <div class=wz-o><span class=wz-sbar style="width:128px;">0.2&nbsp;pc</span></div>
   </div>
@@ -2632,6 +2682,15 @@ we don't know what assembles these most massive filaments, but it doesn't look l
       VLA 2&nbsp;cm: <a href="https://ui.adsabs.harvard.edu/abs/2016A%26A...595A..27G/abstract">Ginsburg+ 2016</a>;
       ages: <a href="https://ui.adsabs.harvard.edu/abs/2000ApJ...543..799O/abstract">Okumura+ 2000</a>, <a href="https://ui.adsabs.harvard.edu/abs/2019A%26A...624A..63B/abstract">Bik+ 2019</a>, <a href="https://ui.adsabs.harvard.edu/abs/2025AJ....170..144D/abstract">Dawson+ 2025</a>
     </p>
+    <!-- (2026-12-03) step 6 text, from colloquium_HMSF.html slide 72 ("W51 IRS 2: Ionization is eroding gas inefficiently"); added: the 0.002 -->
+    <div class="ie-pe fragment" data-fragment-index=6>
+      <div class=ie-pe-h>Ionization is eroding gas inefficiently</div>
+      <p>Photoevaporation rate $\dot{M}_{pe} < 0.001 \mathrm{~M}_\odot \mathrm{~yr}^{-1}$</p>
+      <p>Star formation rate $\dot{M}_{sf} \sim \epsilon_{ff} M_{gas} / t_{ff} = 2000 \mathrm{~M}_\odot / 10^4 \mathrm{~yr} = 0.2\, \epsilon_{ff} \mathrm{~M}_\odot \mathrm{~yr}^{-1}$</p>
+      <p>Even for $\epsilon_{ff} = 0.01$, $\dot{M}_{sf} \sim 0.002 > \dot{M}_{pe}$</p>
+      <p class=ie-pe-s>$\dot{M}_{pe}$ consistent with <a href="https://ui.adsabs.harvard.edu/abs/2018ApJ...859...68K/abstract">Kim, Kim &amp; Ostriker 2018</a> for $M_{cluster} \sim 2$&ndash;$10\times10^3 \mathrm{~M}_\odot$.
+        Image, rates: <a href="https://ui.adsabs.harvard.edu/abs/2016A%26A...595A..27G/abstract">Ginsburg+ 2016</a>, <a href="https://ui.adsabs.harvard.edu/abs/2017ApJ...842...92G/abstract">2017</a></p>
+    </div>
   </div>
   <aside class=notes>(2026-12-03) Adam (2026-12-03): "remove the overlaid labels on 9-w51irs2-end-state (IRS2-cluster), 9-w51irs2-end-state/1 (hii region), 9-w51irs2-end-state/2 (dust ridge), 9-w51irs2-end-state/3 (n2h+ filament)."  Removed: "IRS2 cluster" (left 96, top 262 px; URL /-), "HII region" (312, 298; /1-/2), "dust ridge" (236, 430; /2), "N2H+ filament" (560, 300; /3).
     (2026-12-03) Adam (2026-12-03): "remove "n2h+ in position-position-velocity" - just leave veyry+ in prep - on 8-w51e-zoom/0.  on 9-w51irs2-end-state/1, 9-w51irs2-end-state/2, simplify the captions to "VLA 2cm" and "ALMA 3mm".  Remove the rest of the caption text."  The captions were "VLA 2 cm (13.4 GHz) continuum, 0.34 arcsec beam: free-free only" (URL /1) and "ALMA-IMF 3 mm continuum, 0.28 arcsec beam" (URL /2).
@@ -2646,7 +2705,9 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Overlap: library slide 19 (the filaments disappear) and slide 10 (the next slide: W51-IRS2 in NIRCam, MIRI and 3 mm) cover nearby ground.
     (2026-12-01) A DR21 comparison build (Jens Kauffmann's N2H+ 1-0 map at this frame's scale) was tried and removed until higher-resolution DR21 data are in hand; markup and notes in hfs_2026_scripts/w51_zoom/irs2_dr21_build_snippet.html.  Caution for the spoken contrast: at a matched 0.25 pc resolution the W51 filament ~1 pc west of IRS2 (14 K peak) is brighter than anything in Jens' DR21 map (4-5 K, clipped), so the N2H+ deficit is local to IRS2, not W51 against DR21 [check Jens' intensity scale].
     (2026-12-01) Adam: "get rid of the 'w51 north' and 'd2' labels on 9-w51irs2-end-state": removed from builds 2 and 3 (d2 was at left:326px top:404px, W51 North at left:172px top:392px).
-    Library: IRS2 38, 50, 54-55, 67, 78, 83.</aside>
+    Library: IRS2 38, 50, 54-55, 67, 78, 83.
+    (2026-12-03) Adam: "add http://localhost:8000/Dropbox/talks/talks/colloquium_HMSF.html#/72 as a last build after 9-w51irs2-end-state/4 - i.e., bring in the image overlaid (matched) on the image and pull in all the text so I can make the quantitative argument clear."  Step 6 (URL /5): the Ginsburg+ 2017 RGB (NACO K white, VLA Ku 2 cm blue, ALMA 1.3 mm orange; irs2_overlay.py in work/w51/alma/plot_code) registered on the frame from its own WCS, covering the central 27.8" (CSS x 27-492, y 136-601), and the photoevaporation vs star-formation-rate text from colloquium_HMSF.html slide 72, verbatim except "~0.002" added to the last line.  The labels of the original figure (d1, IRS 2W, OKYM2, IRS 2E, North, d2) are not drawn.  [check] the inputs: M_gas = 2000 Msun and t_ff = 10^4 yr (t_ff = 10^4 yr needs n(H2) ~ 10^7 cm^-3, e.g. 2000 Msun within r ~ 0.1 pc).
+  </aside>
 </section>
 
 <!-- TODO (2026-11-30, Adam): "add to the to-do list a set of slides going deep on irs2e.  include the alma zooms identifying it with ca2, constraints on the sed from all wavelengths (including jwst), and the spectra from barbossa, and chandra xray notes including the k-alpha detection.  we may need to do some additional measurements to support this"
@@ -2674,7 +2735,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <div class=zi9 aria-hidden=true>
     <div class=zi9c></div>
     <img class=zi9p src="assets/hfs_builds/w51irs2_2pc_nircam_short.jpg" alt="">
-    <div class=zi9f><img src="assets/hfs_builds/w51irs2_end_nircam_short.jpg" alt=""><img src="assets/hfs_builds/w51irs2_end_alma3mm_cont.png" alt=""><img src="assets/hfs_builds/w51irs2_end_n2hp_cont.png" alt=""></div>
+    <div class=zi9f><img src="assets/hfs_builds/w51irs2_end_nircam_short.jpg" alt=""><img src="assets/hfs_builds/w51irs2_end_alma3mm_cont.png" alt=""><img src="assets/hfs_builds/w51irs2_end_n2hp_cont.png" alt=""><img src="assets/hfs_builds/w51irs2_end_g2017rgb.png" alt=""></div>
     <div class=zi9b></div>
   </div>
   <!-- (2026-11-30) closing zoom (builds 5-6): cover, mosaic copy and slide 11's title; CSS .zo10, numbers from hfs_2026_scripts/make_10_closing_zoom.py -->
@@ -2872,7 +2933,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 
 
 <section id=12-below-not-vetted>
-    Below here has not been vetted
+    There's nothing past this point
 </section>
 
 <!-- (2026-11-30) IRS2E deep-dive, 4 slides, from Adam's TODO after slide 9 (with the measurements it asked for).  Adam: "integrate them into

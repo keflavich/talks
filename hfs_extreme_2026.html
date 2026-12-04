@@ -220,6 +220,12 @@
     .reveal .b2n .b2n-card img { position:absolute; left:-13.29px; top:1px; width:539.78px; height:581.95px; margin:0; max-width:none; max-height:none; border:0; box-shadow:none; background:none; }
     .reveal .disc.b2n .refs { left:506px; right:512px; top:640px; bottom:auto; padding:2px 6px 3px 10px; background:#fff; border-radius:0 0 0 5px; z-index:2; font-size:11.5px; line-height:1.12; white-space:nowrap; }   /* 1.12 + 3px (2026-12-01): two lines end above the backdrop's 2.5" label (y 674) */
     .b2n .b2n-cap { position:absolute; left:10px; top:738px; z-index:2; font-size:16px; color:#ddd; }
+    .reveal section.b2n img.b2n-f8m { z-index:1; }   /* (2026-12-03) slide 5 step 2: Schwörer+ 2019 Fig. 8 on the backdrop's grid, in the backdrop's box (img.b2n-bg) */
+    .b2n .b2n-f8l { position:absolute; left:1034px; top:62px; width:216px; padding:10px 12px 8px 12px; background:#fff; border-radius:5px; z-index:2; color:#222; font-size:17px; line-height:1.25; text-align:left; }   /* slide x 1290 (children are translated 256 px): right of the chart */
+    .reveal .b2n .b2n-f8l p { margin:0 0 8px 0; }
+    .reveal .b2n .b2n-f8l p.b2n-f8h { font-weight:bold; margin-bottom:10px; }
+    .reveal .b2n .b2n-f8l p.b2n-f8n { font-size:14px; color:#666; margin:10px 0 0 0; }
+    .b2n .b2n-f8l .sw { display:inline-block; width:30px; height:9px; border:1.5px solid #000; vertical-align:middle; margin:0 8px 2px 0; }
     /* (2026-11-28) slide 5 build 2 + slide 6: one sky frame (hfs_2026_scripts/sgrb2n_frame_registration.py).
        b2n-rgb = SgrB2N_RGB.png resampled onto the backdrop's own pixel grid, so it takes the backdrop's box; b2n-bar = the
        backdrop's 2.5" = 0.1 pc bar as a white overlay, kept above the RGB and on slide 6.  Slide 6's stack: the Budaiev+ 2026
@@ -1934,13 +1940,6 @@
             </ul>
         </div>
 
-        <div class=fragment>
-            <br>
-        There are only a handful of clouds in the Galaxy form the most massive, luminous stars, $L\gtrsim10^6 \mathrm{L}_\odot$.
-
-        <br><br>
-        None exist in the local kiloparsec <span class=smaller> ($M_{max}\sim35 \mathrm{M}_\odot$, $L\sim10^5 \mathrm{L}_\odot$)</span>
-        </div>
     </div>
 
 </section>
@@ -2221,13 +2220,27 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 <!-- (2026-11-28) inflow rates: Sgr B2 N (Schwörer+ 2019) vs. measurements in the IAUS 412 abstracts; figure by hfs_2026_scripts/make_inflow_comparison.py; moved here (2026-11-28) from after the library's figures-sgrb2n-filamentaryaccretion slide (now 100); was 74.1 -->
 <section id=5-inflow-rates-sgrb2n-vs-meeting class="disc b2n" data-auto-animate data-background-color="#000">
     <h4> Sgr B2 is off the charts: $\dot{M}\sim0.1\mathrm{M}_\odot\mathrm{~yr}^{-1}$ in $r\lesssim0.1 \mathrm{~pc}$</h4>
-    <!--<div class="fragment" data-fragment-index=2 style="position:absolute; left:-15%; width:45%; bottom:100px; z-index:10; font-size:80%;">(Chart from this conference: a little worried that $\dot{M}$ decreases with increasing size scale...)</div>-->
+    <!--<div class="fragment" data-fragment-index=3 style="position:absolute; left:-15%; width:45%; bottom:100px; z-index:10; font-size:80%;">(Chart from this conference: a little worried that $\dot{M}$ decreases with increasing size scale...)</div>-->
   <img class=b2n-bg data-id=sgrb2n-schworer src="assets/hfs_builds/figures__sgrb2n_filamentaryaccretion.png">
-  <div class="b2n-cap fragment fade-out" data-fragment-index=2>Sgr&nbsp;B2&nbsp;N: filaments into the hub</div>
+  <div class="b2n-cap fragment fade-out" data-fragment-index=3>Sgr&nbsp;B2&nbsp;N: filaments into the hub</div>
   <div class="b2n-card fragment" data-fragment-index=1><img src="assets/hfs_ridges/inflow_rates_sgrb2n_vs_iaus412_w51e2.png"></div>
-  <img class="fragment b2n-bg b2n-rgb" data-fragment-index=2 src="assets/hfs_builds/figures__SgrB2N_RGB_schworerframe.png">
-  <img class="fragment b2n-bar" data-fragment-index=2 src="assets/hfs_builds/schworer_fig1_scalebar.png">
-  <div class="b2n-cap fragment" data-fragment-index=2>Same field, continuum: VLA 7&nbsp;mm / ALMA 3&nbsp;mm / ALMA 1.3&nbsp;mm (red / green / blue)</div>
+  <!-- (2026-12-03) step 2 (URL /1), Adam (2026-12-03): "add the figure from http://localhost:8000/Dropbox/talks/talks/cfa_2026_bonus.html#/181-cmzp-schworer2019 as an overlay on 5-inflow-rates-sgrb2n-vs-meeting/0 (have it fade in-then-out)".
+       Schwörer+ 2019 Fig. 8 (the CfA bonus slide's asset, unchanged) on a white card over the backdrop, left of the chart; not registered on the backdrop.  The continuum build moved from index 2 to 3.  CSS .b2n-f8 -->
+  <!-- (2026-12-03, later) Adam (2026-12-03): "5-inflow-rates-sgrb2n-vs-meeting/1: match the overlay figure spatially to the background image."  The white card is replaced by
+       Fig. 8 resampled onto the backdrop's own pixel grid (same CSS box), its paper and gray continuum transparent: hfs_2026_scripts/make_schworer_fig8_overlay.py.
+       Its legend falls above the slide, so it is redrawn in HTML (.b2n-f8l) in the black strip right of the chart. -->
+  <img class="b2n-bg b2n-f8m fragment fade-in-then-out" data-fragment-index=2 src="assets/hfs_builds/schworer2019_fig8_schworerframe.png" alt="Schwörer+ 2019 Fig. 8 filaments, registered on the backdrop">
+  <div class="b2n-f8l fragment fade-in-then-out" data-fragment-index=2>
+    <p class=b2n-f8h>Velocity gradient along each filament (Schw&ouml;rer+&nbsp;2019 Fig.&nbsp;8)</p>
+    <p><span class=sw style="background:#fe0000;"></span>~&thinsp;50&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;pc<sup>&minus;1</sup> backwards</p>
+    <p><span class=sw style="background:#f9d401;"></span>~&thinsp;40&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;pc<sup>&minus;1</sup> backwards</p>
+    <p><span class=sw style="background:#006e21;"></span>~&thinsp;&minus;20&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;pc<sup>&minus;1</sup> forwards</p>
+    <p><span class=sw style="background:#0011db;"></span>~&thinsp;&minus;50&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;pc<sup>&minus;1</sup> forwards</p>
+    <p class=b2n-f8n>white dashes: black in the paper</p>
+  </div>
+  <img class="fragment b2n-bg b2n-rgb" data-fragment-index=3 src="assets/hfs_builds/figures__SgrB2N_RGB_schworerframe.png">
+  <img class="fragment b2n-bar" data-fragment-index=3 src="assets/hfs_builds/schworer_fig1_scalebar.png">
+  <div class="b2n-cap fragment" data-fragment-index=3>Same field, continuum: VLA 7&nbsp;mm / ALMA 3&nbsp;mm / ALMA 1.3&nbsp;mm (red / green / blue)</div>
   <div class="refs fragment" data-fragment-index=1>
     <a href="https://ui.adsabs.harvard.edu/abs/2019A%26A...628A...6S/abstract">Schw&ouml;rer+ 2019</a>;
     <a href="https://ui.adsabs.harvard.edu/abs/2026ApJ...999..180G/abstract">Gupta+ 2026</a>;
@@ -2257,7 +2270,9 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Caveat: only Sgr B2 N, G318 and G305 use the same estimator and inclination; the others measure different things (global infall, envelope infall).  The factor ~2 from inclination does not close the gap at the top; the exact ratios are uncertain at that level.
     Totals: Sgr B2 N is 6-11x W51-e2, 10-20x G318 and G328, 30-60x SDC335, 110-230x W33 Main, 400-800x Cep A.
     Backdrop: the Sgr B2 N accretion-flow figure (NSF proposal; OK to share, Adam): red, accretion-flow line; blue, hot-core line; green, dust continuum.  It is pixel for pixel Schwörer+ 2019 Fig. 1 (the picture in the box on slide 4), and on entry from slide 4 it grows out of that box into the full-height backdrop (auto-animate).  Its own scale bar (2.5" = 0.1 pc) shows below the chart card.
-    Build 2 (2026-11-28): the same field in continuum, ~/work/sgrb2/alma_lb/figures/SgrB2N_RGB.png (analysis/threecolorfigure.py): red = VLA 45 GHz (7 mm), Oct 2012 (De Pree+ 2015 data [check]); green / blue = ALMA 95 GHz and Band 6 long-baseline continuum, Sept 2017, ~0.07 arcsec (Ginsburg+ 2018 / Budaiev+ 2024 [check which to cite]).  Adam (2026-11-28): the RGB is OK to show, and the chart card stays on this build (no fade).  The backdrop (the accretion-flow figure, also on library slide 28) is OK to show too.  Resampled onto the backdrop's pixel grid through the PNG's AVM WCS, anchored on the backdrop's core circle (17:47:19.87 -28:22:18.43); its 1.3 and 3 mm peaks, smoothed to 0.4 arcsec, fall within 0.04 arcsec of that point.  Script: hfs_2026_scripts/sgrb2n_frame_registration.py.  The chart card stays on top.</aside>
+    Build 2 (2026-11-28): the same field in continuum, ~/work/sgrb2/alma_lb/figures/SgrB2N_RGB.png (analysis/threecolorfigure.py): red = VLA 45 GHz (7 mm), Oct 2012 (De Pree+ 2015 data [check]); green / blue = ALMA 95 GHz and Band 6 long-baseline continuum, Sept 2017, ~0.07 arcsec (Ginsburg+ 2018 / Budaiev+ 2024 [check which to cite]).  Adam (2026-11-28): the RGB is OK to show, and the chart card stays on this build (no fade).  The backdrop (the accretion-flow figure, also on library slide 28) is OK to show too.  Resampled onto the backdrop's pixel grid through the PNG's AVM WCS, anchored on the backdrop's core circle (17:47:19.87 -28:22:18.43); its 1.3 and 3 mm peaks, smoothed to 0.4 arcsec, fall within 0.04 arcsec of that point.  Script: hfs_2026_scripts/sgrb2n_frame_registration.py.  The chart card stays on top.  (2026-12-03) Step 2 (URL /1), Adam (2026-12-03): "add the figure from ...cfa_2026_bonus.html#/181-cmzp-schworer2019 as an overlay on 5-inflow-rates-sgrb2n-vs-meeting/0 (have it fade in-then-out)": Schwörer+ 2019 Fig. 8, the eight filaments colored by their velocity gradient, on a white card left of the chart; it goes away at the next click.  Build 2 above (the continuum RGB) is now step 3 (URL /2).
+  (2026-12-03, later) Adam: "5-inflow-rates-sgrb2n-vs-meeting/1: match the overlay figure spatially to the background image."  Fig. 8 is now registered on the backdrop: its axes (fitted from its ticks, 67.2 px/arcsec in both RA and Dec) put the Schwörer core 17:47:19.87 -28:22:18.43 within 0.014 arcsec of the white dot it draws, which is the coordinate the backdrop's circle marks; cross-correlating its gray continuum with the backdrop's dust (green) channel prefers a shift of only 0.03 arcsec (not applied).  Shown: the dashes, the dashed eighth filament (black in the paper, drawn white here; [check] what it is: no gradient in their legend, and the notes above list 7 main filaments, F01 and F03-F08) and the white core circles; the paper and gray continuum are transparent.  The legend is redrawn at right (its colors sampled from the figure).  hfs_2026_scripts/make_schworer_fig8_overlay.py.
+  </aside>
 </section>
 
 <section id=6-outflow-escape-valve class="disc b2n" data-background-color="#000">
@@ -2425,7 +2440,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <h4>W51-E is an accreting hub </h4>
   <h4 class=wz-h4B>W51 IRS2 is the end state of HFS </h4>
   <!-- (2026-11-30) Adam's IRS2 title was inside .wz-L7, where the h4 rule (left:796px) put it outside the clipped 768-px .wz-view.  Moved here
-       (same text); CSS .wz-h4B shows it only at the last build (.wz-t9, the pan to IRS2; URL #/8-w51e-zoom/8; /9 since the 2026-12-02 step 8; /10 since step 9; /12 since the 2026-12-03 steps 1 and 11). -->
+       (same text); CSS .wz-h4B shows it only at the last build (.wz-t9, the pan to IRS2; URL #/8-w51e-zoom/8; /9 since the 2026-12-02 step 8; /10 since step 9; /13 since the 2026-12-03 steps 1, 11 and 12). -->
   <!-- (2026-11-28) request C: one zoom, N2H+ filaments -> ALMA-IMF 3 mm ridge -> e2e hot core (CH3OH T) -> long-baseline 3 mm (e2w, e2e) -> VLA 7 mm on e2w -> 1.3 mm on e2e.
        Every level is north up on its own centre from the FITS WCS; script and CSS numbers: hfs_2026_scripts/w51_zoom/make_w51e_zoom.py. CSS: .wzs / .wz -->
   <div class=wz-view>
@@ -2513,11 +2528,12 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <i class="fragment custom wz-t7" data-fragment-index=8></i>
   <i class="fragment custom wz-tE" data-fragment-index=9></i>   <!-- (2026-12-02) new step: the e2 inset + fragmentation plots (CSS .wz-tE); .wz-t8 / .wz-t9 were indices 8 / 9 -->
   <i class="fragment custom wz-tL" data-fragment-index=10></i>   <!-- (2026-12-02) new step: ALMA-IMF 3 mm on the same field (CSS .wz-tL); .wz-t8 / .wz-t9 were indices 9 / 10 -->
-  <i class="fragment custom wz-t8" data-fragment-index=12></i>
-  <i class="fragment custom wz-t9" data-fragment-index=13></i>
+  <i class="fragment custom wz-tS" data-fragment-index=12></i>   <!-- (2026-12-03, later) new step 12 (URL /11): no-op trigger, so the slide-17 panel (.wz-F) fades back to step 10's view (URL /9) before the zoom out; .wz-t8 / .wz-t9 were indices 12 / 13 -->
+  <i class="fragment custom wz-t8" data-fragment-index=13></i>
+  <i class="fragment custom wz-t9" data-fragment-index=14></i>
   <!-- (2026-12-03) step 11 (URL #/8-w51e-zoom/10), Adam (2026-12-03): "after 8-w51e-zoom/9, and before 8-w51e-zoom/10, I want to interject 17-w51-core-fragmentation/2."
        Slide 17 with all its builds shown (its markup copied, fragment classes dropped), in a full-slide panel (.wz-F) that fades in over step 10 and
-       out at step 12 (the zoom out, .wz-t8), so the zoom resumes from step 10's view.  .wz-t8 / .wz-t9 were indices 11 / 12.  Edit slide 17 and this copy together. -->
+       out at step 12, a static repeat of step 10's view (Adam, 2026-12-03: "add one more static view of 8-w51e-zoom/9 after the current 8-w51e-zoom/10"); the zoom out is step 13.  .wz-t8 / .wz-t9 were indices 11 / 12, then 12 / 13.  Edit slide 17 and this copy together. -->
   <div class="wz-F fragment fade-in-then-out" data-fragment-index=11>
     <h4>W51 cores: 2000&nbsp;au &rarr; 200&nbsp;au resolution</h4>
     <div class=w2 style="gap:22px;">
@@ -2610,7 +2626,8 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     (2026-12-03) Adam (2026-12-03): "remove "n2h+ in position-position-velocity" - just leave veyry+ in prep - on 8-w51e-zoom/0.  on 9-w51irs2-end-state/1, 9-w51irs2-end-state/2, simplify the captions to "VLA 2cm" and "ALMA 3mm".  Remove the rest of the caption text."  The step-1 caption was "N2H+ in position-position-velocity (Veyry+ in prep.)".
     (2026-12-03) Step 1 (URL /0), Adam (2026-12-03): "add /Users/adam/Downloads/rew51/W51-E_acorns_ppv.gif to 8-w51e-zoom as a build.  Credit Veyry+ in prep": N2H+ in position-position-velocity, the components grouped into four layers (colors; the file name says ACORNS, the Henshaw+ 2019 clustering [check]), gray = not in a layer [check]; the GIF rotates the cube (7.2 s loop).  It replaces the text column until the zoom to 3 mm; every later step is one click later than the URL numbers quoted above (old /N is now /N+1).
     Zoom out, Adam (2026-12-02): "the transition from 7 to 8 should be modified to use slide 7's zoom figure rather than resetting to the previous slide's": the e2 figure now sits inside the CO-outflow layer, so at step 10 it shrinks with the zoom and fades into the ALMA-IMF level; the CO frame no longer reappears.
-    (2026-12-03) Step 11 (URL /10), Adam (2026-12-03): "after 8-w51e-zoom/9, and before 8-w51e-zoom/10, I want to interject 17-w51-core-fragmentation/2."  Deck slide 17 with all its builds shown (Yoo+ 2025: 2000 au ALMA-IMF cores vs 200 au long-baseline images; 1-to-1, 1-to-0, 1-to-many; YSO multiplicity fractions W51-E vs IRS2) fades in as a full-slide panel over the ALMA-IMF 3 mm step and fades out as the zoom out starts, so the zoom resumes from that view.  The old steps 11-12 (URL /10, /11: zoom out, pan to IRS2) are now steps 12-13 (URL /11, /12).  The panel is a copy of slide 17's markup: edit both together.</aside>
+    (2026-12-03) Step 11 (URL /10), Adam (2026-12-03): "after 8-w51e-zoom/9, and before 8-w51e-zoom/10, I want to interject 17-w51-core-fragmentation/2."  Deck slide 17 with all its builds shown (Yoo+ 2025: 2000 au ALMA-IMF cores vs 200 au long-baseline images; 1-to-1, 1-to-0, 1-to-many; YSO multiplicity fractions W51-E vs IRS2) fades in as a full-slide panel over the ALMA-IMF 3 mm step and fades out at the next click (step 12, below).  The old steps 11-12 (URL /10, /11: zoom out, pan to IRS2) became steps 12-13, and are now steps 13-14 (URL /12, /13).  The panel is a copy of slide 17's markup: edit both together.
+    (2026-12-03, later) Step 12 (URL /11), Adam (2026-12-03): "add one more static view of 8-w51e-zoom/9 after the current 8-w51e-zoom/10 (i.e., before triggering the zoom-out animation, I want a static view again)": the panel fades out to step 10's ALMA-IMF 3 mm view, nothing else changes; the zoom out and the pan to IRS2 are steps 13-14 (URL /12, /13).</aside>
 </section>
 
 <section id=9-w51irs2-end-state class="disc wzs ie" data-background-color="#000">
@@ -2906,6 +2923,41 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 
     I need to figure out how to make this a clean closeout... some kind of transition to next speaker might help
 -->
+
+<!-- (2026-12-03) Adam (2026-12-03): "add cfa_2026_bonus.html#/101-tress-colliding-flows/2 as the penultimate slide after 11-sgrb2-sf-history/3".
+     That slide's state at /2 (its last: all four panels and all four lines), static; its builds (white covers over panels b-d, lines b-d) are dropped.
+     Same figure and words; layout rescaled from the 1024-px CfA deck.  Provisional id (ids after an insert: ask Adam about renumbering). -->
+<section id=11b-tress-colliding-flows class="disc trs" data-background-color="#000">
+  <style>
+    .trs .trs-card { position:absolute; left:36px; top:78px; width:648px; height:648px; background:#fff; border-radius:8px; }
+    .reveal .trs .trs-card img { position:absolute; left:16px; top:16px; width:616px; height:616px; margin:0; border:0; box-shadow:none; max-width:none; max-height:none; background:none; }
+    .trs .trs-txt { position:absolute; left:724px; top:200px; width:790px; text-align:left; font-size:29px; line-height:1.3; color:#eee; }
+    .trs .trs-txt p { margin:0 0 34px 0; }
+    .trs .trs-txt b { color:#ffd166; }
+  </style>
+  <h4>In CMZs, even large-scale feedback may not matter</h4>
+  <div class=trs-card><img src="assets/cmz/tress2026_fig22_sketch_cmz.png" alt="Tress+ 2026 Fig. 22: schematic of a star-forming region in the CMZ"></div>
+  <div class=trs-txt>
+      <a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...711A.103T/abstract">Tress+ 2026</a>:<p>
+    <p>(a) A cluster forms, perhaps where the bar hits the CMZ</p>
+    <p>(b) Feedback opens a hole in cloud, doesn't destroy it</p>
+    <p>(c) Gas feels pressure, follows ~circular orbits; stars drift away</p>
+    <p>(d) stars <i>may</i> drift back in - feedback from non-birth cloud</p>
+  </div>
+  <div class=refs><a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...711A.103T/abstract">Tress+ 2026</a> (Rhea-RT), Fig. 22</div>
+  <aside class=notes>
+    What the inflow does once it reaches the CMZ, from Robin Tress's Rhea-RT simulations.
+    (a) Gas arrives along the shock lane and hits the ring, where a cloud is forming stars.
+    (b) Click: cloud collisions and the short (5-10 Myr) orbits decouple the stars from the gas,
+    and the cluster is exposed.  (c) Click: gas can only follow nearly closed x2 orbits --
+    otherwise it collides with itself -- but stars are collisionless and follow open rosette
+    orbits, so they drift away from their birth gas on an orbital time.  (d) Click: and they
+    run back into dense gas and are re-embedded.  So in the CMZ, feedback does not get to
+    disperse a cloud from the inside the way it does near the Sun.
+    <br><br>
+    (2026-12-03) Notes copied from cfa_2026_bonus.html slide 101-tress-colliding-flows, except its last line ("Now let's go into the CMZ.").  The "Click" cues are from the CfA builds; here all four panels show at once.
+  </aside>
+</section>
 
 <section id=closing>
     <div class=s1-center style="width:70%;">

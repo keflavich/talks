@@ -168,6 +168,16 @@
     /* (2026-12-03) Adam: "on `2-iaus412-gallery/5`, the "Herschel 10x10' should stay hidden": hidden from the cluster card on (reveal keeps .visible on past fragments) */
     .hz-gal:has(.hz-pc.visible) .hz-key { opacity:0; }
     .hz-gal .chk, .hz-ridge .chk { color:#d33; font-size:80%; font-weight:bold; vertical-align:super; }
+    /* (2026-12-03) slide 2 step 5 (fragment 4): the L >~ 1e6 Lsun text and panel outlines, cyan = W51 / Sgr B2 / W49A / W43-MM1, purple = Orion A / Cep A / Mon R2 / Taurus / Musca / Serpens S / IC 5146 / Rosette / G148 / DR21 (cyan = the deck's link cyan) */
+    .hz-gal .hz-mx { top:0; left:0; width:1536px; height:768px; }
+    .hz-gal .hz-mx > * { position:absolute; }
+    .hz-gal .hz-o { width:205.05px; height:205.05px; box-sizing:border-box; border:5px solid; }
+    .hz-gal .hz-oc { border-color:rgb(0,215,215); box-shadow:0 0 10px 1px rgba(0,215,215,.75); }
+    .hz-gal .hz-op { border-color:#c58cff; box-shadow:0 0 10px 1px rgba(197,140,255,.75); }
+    .hz-gal .hz-mxt { left:14px; top:680px; width:1450px; font-size:28px; line-height:1.25; color:#eee; text-align:left; }
+    .reveal .hz-gal .hz-mxt p { margin:0 0 3px 0; }
+    .hz-gal .hz-cy { color:rgb(0,215,215); }
+    .hz-gal .hz-pu { color:#c58cff; }
     /* (2026-11-28) slide 3: O-star best guess under each ALMA panel (panels 396.09 px wide at x = 61.84 / 510.05; axis label ends near y = 611) */
     .hz-ridge .ostar { position:absolute; left:1264px; width:262px; text-align:left; font-size:22px; line-height:1.3; color:#222; }
     .hz-ridge .ostar .osub { margin-top:5px; font-size:15px; line-height:1.3; color:#666; }
@@ -312,7 +322,7 @@
     .wzs .wz-refs { font-size:14px; line-height:1.3; color:#aaa; margin:18px 0 0 0; }
     .reveal .wzs .wz-refs a { color:#8fc3ff; }
     .wzs .chk { color:#ff6b6b; }
-    .wzs .wz-F { position:absolute; left:0; top:0; width:1536px; height:768px; z-index:40; background:#000; text-align:left; }   /* (2026-12-03) slide 8 step 11: slide 17's final state */
+    .wzs .wz-F { position:absolute; left:0; top:0; width:1536px; height:768px; z-index:40; background:#000; text-align:left; }   /* (2026-12-03) slide 8 step 11: slide 18's final state (17 until 2026-12-03) */
     .reveal section.wzs .wz-F h4 { position:static; width:auto; margin:4px 0 10px 0; text-align:center; text-shadow:none; opacity:1 !important; }   /* !important: .wz:has(.wz-tE.visible) h4 hides slide 8's own titles */
     .wzs .ie-pe { margin:18px 0 0 0; padding:6px 0 6px 16px; border-left:3px solid #f2b84b; font-size:24px; line-height:1.3; color:#eee; }   /* (2026-12-03) slide 9 last build: photoevaporation vs star formation */
     .wzs .ie-pe-h { font-weight:bold; margin-bottom:6px; }
@@ -1946,7 +1956,11 @@
 
 <section>
     <div class=s1-center style="width:70%;">
-        All of these observations are confirmed by theory <br>(see <a href="https://www.youtube.com/live/xamuGSJ7tz4?si=ncXhq0LevuKFhHNM&t=810">Steffi's talk</a>)<br> so you <a href="https://youtu.be/DrpRItAW6Cg?t=14183">have to believe me</a>!
+        All of these observations are confirmed by theory <br>(see <a href="https://www.youtube.com/live/xamuGSJ7tz4?si=ncXhq0LevuKFhHNM&t=810">Steffi's talk</a>)
+        <img src="hfs2026assets/SteffiTalk.jpg">
+        <div class=fragment> so you <a href="https://youtu.be/DrpRItAW6Cg?t=14183">have to believe me</a>!
+        <img src="hfs2026assets/markslide.jpg">
+        </div>
     </div>
 </section>
 
@@ -1994,12 +2008,27 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <div class=hz-layer>
     <div class=hz-dim></div>
     <img class=hz-col src="assets/hfs_ridges/ridge_column_W51_SgrB2_dk_column.png">
-    <div class="hz-p hz-w51"><img src="assets/hfs_builds/iaus412_gallery_4_w49res_wide21i_dk.png"><div class="fragment fade-in-then-out hz-pjw" data-fragment-index=5><img src="assets/hfs_builds/iaus412_gallery_jwst_w51.png"><div class=hz-pjb><span>1&nbsp;pc</span></div></div></div>
-    <div class="hz-p hz-sgrb2"><img src="assets/hfs_builds/iaus412_gallery_4_w49res_wide21i_dk.png"><div class="fragment fade-in-then-out hz-pjw" data-fragment-index=5><img src="assets/hfs_builds/iaus412_gallery_jwst_sgrb2.png"><div class=hz-pjb><span>1&nbsp;pc</span></div></div></div>
+    <div class="hz-p hz-w51"><img src="assets/hfs_builds/iaus412_gallery_4_w49res_wide21i_dk.png"><div class="fragment fade-in-then-out hz-pjw" data-fragment-index=6><img src="assets/hfs_builds/iaus412_gallery_jwst_w51.png"><div class=hz-pjb><span>1&nbsp;pc</span></div></div></div>
+    <div class="hz-p hz-sgrb2"><img src="assets/hfs_builds/iaus412_gallery_4_w49res_wide21i_dk.png"><div class="fragment fade-in-then-out hz-pjw" data-fragment-index=6><img src="assets/hfs_builds/iaus412_gallery_jwst_sgrb2.png"><div class=hz-pjb><span>1&nbsp;pc</span></div></div></div>
     <!-- (2026-11-30) was Adam's TODO: 'add here: "Native resolution, minmax", "native resolution, same stretch", "convolved to 11 kpc, same stretch"'.
          The bold part follows the image builds (CSS .hzk*: .hz-scom = step 3, .hz-sw49 = step 4 on). -->
     <div class=hz-key>Herschel 250&nbsp;&micro;m &middot; 10&nbsp;&times;&nbsp;10&nbsp;pc boxes &middot; <span class="hzk hzk1">native resolution, each panel min&ndash;max</span><span class="hzk hzk2">native resolution, same stretch</span><span class="hzk hzk3">convolved to  1&nbsp;pc, same stretch</span></div>
-    <i class="fragment custom hz-hi" data-fragment-index=4></i>
+    <!-- (2026-12-03) Adam (2026-12-03): "Add this text: [the two lines below] to 2-iaus412-gallery/2 (as a new build after current build 2), highlighting w51, w49, sgrb2 in cyan and making the L=10^6 Lsun cyan.
+         Make M_max=35 be purple and highlight Orion, Mon R2, Ceph A in purple."  New step (fragment 4, URL /3), fade-in-then-out: it is gone when the W51 + Sgr B2 highlight
+         dims the grid.  The later steps moved up one (fragments 4-7 -> 5-8, URL /3-/6 -> /4-/7).  Outlines sit inside the panels (210.02 px grid).  CSS .hz-mx -->
+    <div class="fragment fade-in-then-out hz-mx" data-fragment-index=4>
+      <div class="hz-o hz-oc" style="left:426.25px; top:0.00px;"></div><div class="hz-o hz-oc" style="left:846.29px; top:0.00px;"></div><div class="hz-o hz-oc" style="left:1266.33px; top:0.00px;"></div>
+      <div class="hz-o hz-op" style="left:426.25px; top:420.04px;"></div><div class="hz-o hz-op" style="left:1056.31px; top:420.04px;"></div><div class="hz-o hz-op" style="left:1266.33px; top:420.04px;"></div>
+      <!-- (2026-12-03, later) Adam: "add w43mm1 to the cyan group.  add taurus, musca, serpense, 5146, rosette, g148, dr21 to the lower purple group." -->
+      <div class="hz-o hz-oc" style="left:636.27px; top:0.00px;"></div>
+      <div class="hz-o hz-op" style="left:6.21px; top:420.04px;"></div><div class="hz-o hz-op" style="left:216.23px; top:420.04px;"></div><div class="hz-o hz-op" style="left:636.27px; top:420.04px;"></div><div class="hz-o hz-op" style="left:846.29px; top:420.04px;"></div>
+      <div class="hz-o hz-op" style="left:426.25px; top:210.02px;"></div><div class="hz-o hz-op" style="left:6.21px; top:0.00px;"></div><div class="hz-o hz-op" style="left:216.23px; top:210.02px;"></div>
+      <div class=hz-mxt>
+        <p>The most massive, luminous stars, <span class=hz-cy>$L\gtrsim10^6 \mathrm{L}_\odot$</span> form in only a few regions.</p>
+        <p>None  in the local kiloparsec <span class=smaller> (<span class=hz-pu>$M_{max}\sim35 \mathrm{M}_\odot$</span>, $L\sim10^5 \mathrm{L}_\odot$)</span></p>
+      </div>
+    </div>
+    <i class="fragment custom hz-hi" data-fragment-index=5></i>
     <!-- (2026-12-02) Adam (2026-12-02): "let's also add on the slide before the extragalactic context one the suggestion that w51, sgrb2 are proto-wd1,2 / arches quintuplet using jwst images to show that".
          New step (fragment 5) between the W51 + Sgr B2 highlight and the NGC 4945 step (now fragment 6; the zoom is now 7): the JWST view of
          each next to the clusters it may become, all 5 x 5 pc at each object's distance, north up (hfs_2026_scripts/clusters/make_protocluster_panels.py; CSS .hz-pc).
@@ -2007,17 +2036,17 @@ we don't know what assembles these most massive filaments, but it doesn't look l
          W51 / Sgr B2 JWST now sit on their gallery panels (.hz-pjw above); the card holds the four clusters with ages and 1 pc bars, no distances.
          (2026-12-02, third pass) Adam: "just remove "w51 forming now" and "sgr b2 forming now" ... we can use that space for bigger images", "The quintuplet is a little off-center",
          "zoom out all the clusters to ~3-4 pc FOV": tiles 350 px, 3.3 x 3.3 pc (the largest box with no black in the Arches field), Quintuplet and Arches recentred -->
-    <div class="fragment fade-in-then-out hz-pc" data-fragment-index=5>
+    <div class="fragment fade-in-then-out hz-pc" data-fragment-index=6>
       <div class=hz-pcbg></div><div class=hz-pcdiv></div>
       <div class=hz-pci style="left:18px;"><img src="assets/hfs_builds/protocluster_wd2_3.3pc.jpg"><div class=hz-pcb><span>1&nbsp;pc</span></div></div><div class=hz-pca style="left:368px;">&rarr;</div><div class=hz-pci style="left:408px;"><img src="assets/hfs_builds/protocluster_wd1_3.3pc.jpg"><div class=hz-pcb><span>1&nbsp;pc</span></div></div>
       <div class=hz-pci style="left:778px;"><img src="assets/hfs_builds/protocluster_arches_3.3pc.jpg"><div class=hz-pcb><span>1&nbsp;pc</span></div></div><div class=hz-pca style="left:1128px;">&rarr;</div><div class=hz-pci style="left:1168px;"><img src="assets/hfs_builds/protocluster_quintuplet_3.3pc.jpg"><div class=hz-pcb><span>1&nbsp;pc</span></div></div>
       <div class=hz-pcl style="left:18px;"><b>Westerlund&nbsp;2</b> &middot; 1&ndash;2&nbsp;Myr<br><span>EWOCS (<a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...682A..49G/abstract">Guarcello+&nbsp;2024</a>) over HST (NASA, ESA, STScI)</span></div><div class=hz-pcl style="left:408px;"><b>Westerlund&nbsp;1</b> &middot; 4&ndash;5&nbsp;Myr<br><span>EWOCS (<a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...682A..49G/abstract">Guarcello+&nbsp;2024</a>)</span></div>
       <div class=hz-pcl style="left:778px;"><b>Arches</b> &middot; 2&ndash;3&nbsp;Myr<br><span>GO&nbsp;2045 (PI:&nbsp;Hosek)&nbsp;+&nbsp;10678 (PI:&nbsp;Sch&ouml;del)</span></div><div class=hz-pcl style="left:1168px;"><b>Quintuplet</b> &middot; 3&ndash;3.6&nbsp;Myr<br><span>GO&nbsp;2045 (PI:&nbsp;Hosek)&nbsp;+&nbsp;10678 (PI:&nbsp;Sch&ouml;del)</span></div>
     </div>
-    <div class="fragment fade-in-then-out hz-sb" data-fragment-index=6><img src="colloquium_assets/emig_cont_n4945.png"></div>
-    <div class="fragment fade-in-then-out hz-sbr" data-fragment-index=6><svg width=1536 height=768 viewBox="0 0 1536 768" fill=none stroke="#e50014"><rect x=896.82 y=561.2 width=26.3 height=26.3 stroke-width=2.5 /><line x1=896.82 y1=561.2 x2=846.29 y2=205.05 stroke-width=2.5 /><line x1=923.12 y1=561.2 x2=1051.34 y2=205.05 stroke-width=2.5 /><rect x=844.79 y=-1.5 width=208.05 height=208.05 stroke-width=3 /></svg></div>
-    <div class="fragment fade-in-then-out hz-sbt" data-fragment-index=6>Sgr&nbsp;B2 is the most massive in our Galaxy, average or wimpy in starbursts.<div class=hz-sbc>NGC&nbsp;4945 (3.8&nbsp;Mpc): ALMA 93&nbsp;GHz free&#8209;free (<a href="https://ui.adsabs.harvard.edu/abs/2020ApJ...903...50E">Emig+&nbsp;2020</a>)</div></div>
-    <i class="fragment custom hz-zoom" data-fragment-index=7></i>
+    <div class="fragment fade-in-then-out hz-sb" data-fragment-index=7><img src="colloquium_assets/emig_cont_n4945.png"></div>
+    <div class="fragment fade-in-then-out hz-sbr" data-fragment-index=7><svg width=1536 height=768 viewBox="0 0 1536 768" fill=none stroke="#e50014"><rect x=896.82 y=561.2 width=26.3 height=26.3 stroke-width=2.5 /><line x1=896.82 y1=561.2 x2=846.29 y2=205.05 stroke-width=2.5 /><line x1=923.12 y1=561.2 x2=1051.34 y2=205.05 stroke-width=2.5 /><rect x=844.79 y=-1.5 width=208.05 height=208.05 stroke-width=3 /></svg></div>
+    <div class="fragment fade-in-then-out hz-sbt" data-fragment-index=7>Sgr&nbsp;B2 is the most massive in our Galaxy, average or wimpy in starbursts.<div class=hz-sbc>NGC&nbsp;4945 (3.8&nbsp;Mpc): ALMA 93&nbsp;GHz free&#8209;free (<a href="https://ui.adsabs.harvard.edu/abs/2020ApJ...903...50E">Emig+&nbsp;2020</a>)</div></div>
+    <i class="fragment custom hz-zoom" data-fragment-index=8></i>
   </div>
   <aside class=notes>
     (2026-12-01, black deck) gallery PNGs are the black-canvas renders *_wide21i_dk.png (make_iaus412_gallery.py with HFS_BG=black); the white-canvas *_wide21i.png of 11-28 are unchanged.
@@ -2032,8 +2061,9 @@ we don't know what assembles these most massive filaments, but it doesn't look l
           <li> Favorite regions with Herschel at 250um at 10 pc
           <li class="fragment nf" data-fragment-index=2> rescaled to same intensity (note some objects saturated) 
           <li class="fragment nf" data-fragment-index=3> smoothed to same resolution
-          <li class="fragment nf" data-fragment-index=5> W51, Sgr B2: young versions of Westerlund 2 &rarr; 1, Arches &rarr; Quintuplet?
-          <li class="fragment nf" data-fragment-index=6> these touch on the scale of real starbursts, but still don't quite match
+          <li class="fragment nf" data-fragment-index=4> the most massive stars, L &gt;~ 1e6 Lsun, only in a few regions: W51, W49A, Sgr B2; none within 1 kpc (Orion, Cep A, Mon R2: M_max ~ 35 Msun, L ~ 1e5 Lsun); cyan also W43 (WR 121a in the field), purple also Taurus, Musca, Serpens S, IC 5146, Rosette, G148, DR21
+          <li class="fragment nf" data-fragment-index=6> W51, Sgr B2: young versions of Westerlund 2 &rarr; 1, Arches &rarr; Quintuplet?
+          <li class="fragment nf" data-fragment-index=7> these touch on the scale of real starbursts, but still don't quite match
       </ul>
 
       Opener.  The filaments and hubs of this symposium, all in the same 10 x 10 pc field, north up, ordered by distance (140 pc -> 11 kpc).  Herschel SPIRE 250 um.  5 pc bar top left; circle = the beam (drawn when it is at least a few pixels).
@@ -2043,6 +2073,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Caveats: inner-Galaxy fields sit on a line-of-sight floor of ~1-2e3 MJy/sr (the CMZ ~1.3e4), so step 3 overstates their contrast with the nearby clouds; saturated SPIRE cores (W51, W49A, W33 Main, G328) are infilled (2026-11-30) with ATLASGAL 870 um x the 250/870 ratio measured on the hole's rim (W51 ~3700, W49A ~3200 MJy/sr per Jy/beam) and interpolated smoothly inward: a rough extrapolation that shows where the core structure is, not a measurement; the cores are warmer than their rims, so the real 250/870 ratio is higher and the filled peaks (W51 1.9e5, W49A 1.5e5 MJy/sr) are probably underestimates [check]; Musca and Taurus are only partly covered at this field size.
     Panels (row by row), with the IAUS 412 talks: Taurus B211/B213 (Khanna; T51); Musca (Khanna; T51); Orion A ISF (Mallick; Puravankara; T20, T47); Serpens South (Moharana; Caza; Karam; T6, T7, T38); IC 5146 (Kauffmann; T32); Cepheus A (Panigrahy; Chakali; T29, T49); NGC 2316 (Sharma; T39); DR21 ridge (Li; Chenatil; Kauffmann; T22, T32, T36); Rosette (Kauffmann; T32); W33 (Böhm; Dewangan; Chenatil; T25, T35, T36); S309 / Bochum 6 (Aardra S; T46); G328.307+0.423 (Maity; T10); G318.049+0.086 (Gupta; T3); G148.24+0.41 (Rawat; T37); Sh 2-284 (Kaur; T34); W51 (this talk; T58); W43-MM1 (Motte; T19); Sgr B2 (this talk; T58); IRAS 19520+2759 (Pandey; T26); W49A (Kauffmann; T32).
     Panel: talk abstract number(s), distance source.
+    (2026-12-03) New step 5 (fragment 4, URL /3), Adam: "Add this text ... to 2-iaus412-gallery/2 (as a new build after current build 2), highlighting w51, w49, sgrb2 in cyan and making the L=10^6 Lsun cyan.  Make M_max=35 be purple and highlight Orion, Mon R2, Ceph A in purple."  Cyan outlines on W51, Sgr B2, W49A; purple on Orion A, Cepheus A, Mon R2; the text under the key.  (2026-12-03, later) Adam: "add w43mm1 to the cyan group.  add taurus, musca, serpense, 5146, rosette, g148, dr21 to the lower purple group."  Cyan: W43-MM1 (its field holds W43 #1 = WR 121a, WN7, a 4.1-day binary: Mbol -11.5 at 7 kpc, so ~1.9e6 Lsun combined at 5.5 kpc, Blum+ 1999, 1999AJ....117.1392B [check]; in the SW corner of the 10 pc box, not in MM1).  Purple: Taurus, Musca, Serpens South (W40 IRS 1a S, O9.5 V), IC 5146 (B0.5-B1 V), Rosette (field: AFGL 961, early B; the complex: HD 46223, O4 V, log L 5.6, outside the box), G148.24+0.41 (brightest YSO a few 1e3 Lsun), DR21 ridge (no exciting star with a spectral type; DR21 Main integrated 4.5e4 Lsun; Cyg OB2, with its >1e6 Lsun stars, is outside the box).  Full table: a literature check made for this slide, not in the repo.  Every step from the W51 + Sgr B2 highlight on is one later than the step numbers in the notes above (fragments 4-7 are now 5-8).
     (2026-12-02) New step 6 (fragment 5), Adam (2026-12-02): "let's also add on the slide before the extragalactic context one the suggestion that w51, sgrb2 are proto-wd1,2 / arches quintuplet using jwst images to show that".  Steps (6) Sgr B2 vs. a starburst and (7) the zoom above are now (7) and (8).
       (2026-12-02, second pass) Adam: "superpose the W51 NIRCAM and the Sgr B2 NIRCAM on the higal images (they'll be tiny). Then make Wd1/2 and Arches/quintuplet bigger ... It should be W51 -> Wd2 -> Wd1 (age gradient) and Sgrb2->arches->quintuplet ... Remove the distance numbers ... Add ages ... include physical scalebars ... zoom in to 2 pc boxes".
       W51 and Sgr B2: their NIRCam images (W51 GO 6151 F480M / F405N / F187N; Sgr B2 the GO 5365 press-release colors) laid over their gallery panels on the panels' own 10 x 10 pc grid, cut away under the panel labels (assets/hfs_builds/iaus412_gallery_jwst_w51.png, _sgrb2.png).
@@ -2528,12 +2559,12 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <i class="fragment custom wz-t7" data-fragment-index=8></i>
   <i class="fragment custom wz-tE" data-fragment-index=9></i>   <!-- (2026-12-02) new step: the e2 inset + fragmentation plots (CSS .wz-tE); .wz-t8 / .wz-t9 were indices 8 / 9 -->
   <i class="fragment custom wz-tL" data-fragment-index=10></i>   <!-- (2026-12-02) new step: ALMA-IMF 3 mm on the same field (CSS .wz-tL); .wz-t8 / .wz-t9 were indices 9 / 10 -->
-  <i class="fragment custom wz-tS" data-fragment-index=12></i>   <!-- (2026-12-03, later) new step 12 (URL /11): no-op trigger, so the slide-17 panel (.wz-F) fades back to step 10's view (URL /9) before the zoom out; .wz-t8 / .wz-t9 were indices 12 / 13 -->
+  <i class="fragment custom wz-tS" data-fragment-index=12></i>   <!-- (2026-12-03, later) new step 12 (URL /11): no-op trigger, so the slide-18 panel (.wz-F) fades back to step 10's view (URL /9) before the zoom out; .wz-t8 / .wz-t9 were indices 12 / 13 -->
   <i class="fragment custom wz-t8" data-fragment-index=13></i>
   <i class="fragment custom wz-t9" data-fragment-index=14></i>
   <!-- (2026-12-03) step 11 (URL #/8-w51e-zoom/10), Adam (2026-12-03): "after 8-w51e-zoom/9, and before 8-w51e-zoom/10, I want to interject 17-w51-core-fragmentation/2."
-       Slide 17 with all its builds shown (its markup copied, fragment classes dropped), in a full-slide panel (.wz-F) that fades in over step 10 and
-       out at step 12, a static repeat of step 10's view (Adam, 2026-12-03: "add one more static view of 8-w51e-zoom/9 after the current 8-w51e-zoom/10"); the zoom out is step 13.  .wz-t8 / .wz-t9 were indices 11 / 12, then 12 / 13.  Edit slide 17 and this copy together. -->
+       Slide 18 (17 until 2026-12-03) with all its builds shown (its markup copied, fragment classes dropped), in a full-slide panel (.wz-F) that fades in over step 10 and
+       out at step 12, a static repeat of step 10's view (Adam, 2026-12-03: "add one more static view of 8-w51e-zoom/9 after the current 8-w51e-zoom/10"); the zoom out is step 13.  .wz-t8 / .wz-t9 were indices 11 / 12, then 12 / 13.  Edit slide 18 and this copy together. -->
   <div class="wz-F fragment fade-in-then-out" data-fragment-index=11>
     <h4>W51 cores: 2000&nbsp;au &rarr; 200&nbsp;au resolution</h4>
     <div class=w2 style="gap:22px;">
@@ -2599,7 +2630,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
       <a href="https://ui.adsabs.harvard.edu/abs/2017ApJ...842...92G/abstract">Ginsburg+ 2017</a> (CH<sub>3</sub>OH, CO 2&ndash;1)
     </p>
   </div>
-  <!-- (2026-12-02) step 8: the plots of deck slides 18 (left panel only: assets/hfs_builds/frag_flux_20250808_left.png) and 19, stacked;
+  <!-- (2026-12-02) step 8: the plots of deck slides 19 (left panel only: assets/hfs_builds/frag_flux_20250808_left.png) and 20 (18 and 19 until 2026-12-03), stacked;
        captions = those slides' titles -->
   <div class="wz-col wz-colC">
       <div class=wz-fr><img src="assets/hfs_builds/frag_flux_20250808_left.png"><p>More massive cores fragment more <br><br> (this is not time evolution)</p></div>
@@ -2621,12 +2652,12 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Library: W51-E filament 58-60, 70 (N2H+); hot cores 61-66; e2e outflow 63-65 (61 and 63 are now steps 6-7 here).
     (2026-12-02) Step 8 (URL /7), Adam (2026-12-02): "add a slide after 8-w51e-zoom/6 that zooms out to w51e2_inset_labeled.png, except without the labels, and add on the right side (where we usually put text) the left half of the plot from `18-massive-cores-fragment-more` stacked above the plot from 19-massive-cores-massive-fragments".  Steps 8-9 above are now steps 10-11 (URL /9, /10).
     View: the ALMA long-baseline inset of e2 from library slide 18 (the same crop as w51e2_inset_labeled.png, no labels) fades in over the dimmed CO-outflow frame.  It is placed north up at its own pixel scale (from its parent figure's RA/Dec ticks and zoom box), with e2e's peak on e2e; the e2e-e2w peak separation in it is 0.744 arcsec, as in the FITS-registered levels (0.74).  It covers 6.4 x 5.6 arcsec against the frame's 7.2, so this is a crossfade at about the same scale, not a zoom out.  Its own "5000.0 AU" bar (which implies ~5.1 kpc) is painted out; the slide's bar is 5000 au at 5.4 kpc.  Data: our ALMA band 3 long-baseline image (the FITS of level 3, beam 0.066 x 0.042 arcsec): rendered on the inset's grid it correlates with the inset at r = -0.91, and its e2e and e2w peaks fall within 0.01 arcsec of the inset's.
-    Right column: the left panel of deck slide 18's plot (number of fragments vs core 3 mm flux: W51-E, W51-IRS2, Sgr B2 with its flux rescaled) above deck slide 19's (flux of the second-brightest fragment over the brightest, vs the brightest, colored by core temperature).  In words: brighter (more massive) cores have more detected fragments, and more of their flux in the brightest one.  Core masses are in slide 18's right panel, not shown here.
+    Right column: the left panel of deck slide 19's plot (number of fragments vs core 3 mm flux: W51-E, W51-IRS2, Sgr B2 with its flux rescaled) above deck slide 20's (flux of the second-brightest fragment over the brightest, vs the brightest, colored by core temperature).  In words: brighter (more massive) cores have more detected fragments, and more of their flux in the brightest one.  Core masses are in slide 19's right panel, not shown here.
     (2026-12-02) Step 9 (URL /8), Adam (2026-12-02): "on slide 7, let's add another build that shows the low-resolution version so I can compare the fragments to the cores on the same slide".  The same field in ALMA-IMF 3 mm (12 m, 0.29 x 0.26 arcsec beam, drawn at lower left), rendered from the FITS on the inset's grid in its parent figure's gray + inferno stretch, with the sky level matched to the inset, so stepping between /7 and /8 blinks the long-baseline fragments against the ALMA-IMF cores.  The ALMA-IMF e2e and e2w peaks fall 0.07 arcsec (a quarter beam) from the long-baseline peaks [check: astrometry, or blending at 0.3 arcsec].
     (2026-12-03) Adam (2026-12-03): "remove "n2h+ in position-position-velocity" - just leave veyry+ in prep - on 8-w51e-zoom/0.  on 9-w51irs2-end-state/1, 9-w51irs2-end-state/2, simplify the captions to "VLA 2cm" and "ALMA 3mm".  Remove the rest of the caption text."  The step-1 caption was "N2H+ in position-position-velocity (Veyry+ in prep.)".
     (2026-12-03) Step 1 (URL /0), Adam (2026-12-03): "add /Users/adam/Downloads/rew51/W51-E_acorns_ppv.gif to 8-w51e-zoom as a build.  Credit Veyry+ in prep": N2H+ in position-position-velocity, the components grouped into four layers (colors; the file name says ACORNS, the Henshaw+ 2019 clustering [check]), gray = not in a layer [check]; the GIF rotates the cube (7.2 s loop).  It replaces the text column until the zoom to 3 mm; every later step is one click later than the URL numbers quoted above (old /N is now /N+1).
     Zoom out, Adam (2026-12-02): "the transition from 7 to 8 should be modified to use slide 7's zoom figure rather than resetting to the previous slide's": the e2 figure now sits inside the CO-outflow layer, so at step 10 it shrinks with the zoom and fades into the ALMA-IMF level; the CO frame no longer reappears.
-    (2026-12-03) Step 11 (URL /10), Adam (2026-12-03): "after 8-w51e-zoom/9, and before 8-w51e-zoom/10, I want to interject 17-w51-core-fragmentation/2."  Deck slide 17 with all its builds shown (Yoo+ 2025: 2000 au ALMA-IMF cores vs 200 au long-baseline images; 1-to-1, 1-to-0, 1-to-many; YSO multiplicity fractions W51-E vs IRS2) fades in as a full-slide panel over the ALMA-IMF 3 mm step and fades out at the next click (step 12, below).  The old steps 11-12 (URL /10, /11: zoom out, pan to IRS2) became steps 12-13, and are now steps 13-14 (URL /12, /13).  The panel is a copy of slide 17's markup: edit both together.
+    (2026-12-03) Step 11 (URL /10), Adam (2026-12-03): "after 8-w51e-zoom/9, and before 8-w51e-zoom/10, I want to interject 17-w51-core-fragmentation/2."  Deck slide 18 (17 until 2026-12-03) with all its builds shown (Yoo+ 2025: 2000 au ALMA-IMF cores vs 200 au long-baseline images; 1-to-1, 1-to-0, 1-to-many; YSO multiplicity fractions W51-E vs IRS2) fades in as a full-slide panel over the ALMA-IMF 3 mm step and fades out at the next click (step 12, below).  The old steps 11-12 (URL /10, /11: zoom out, pan to IRS2) became steps 12-13, and are now steps 13-14 (URL /12, /13).  The panel is a copy of slide 18's markup: edit both together.
     (2026-12-03, later) Step 12 (URL /11), Adam (2026-12-03): "add one more static view of 8-w51e-zoom/9 after the current 8-w51e-zoom/10 (i.e., before triggering the zoom-out animation, I want a static view again)": the panel fades out to step 10's ALMA-IMF 3 mm view, nothing else changes; the zoom out and the pan to IRS2 are steps 13-14 (URL /12, /13).</aside>
 </section>
 
@@ -2729,7 +2760,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 
 <!-- TODO (2026-11-30, Adam): "add to the to-do list a set of slides going deep on irs2e.  include the alma zooms identifying it with ca2, constraints on the sed from all wavelengths (including jwst), and the spectra from barbossa, and chandra xray notes including the k-alpha detection.  we may need to do some additional measurements to support this"
      Placement [Adam]: here (after slide 9, W51-IRS2 end state), or as backup.  Top-level slides; renumber or temporary x.N ids.
-     DONE (2026-11-30): slides 13-16 (12-15 until 2026-12-02) below 'not vetted' (Adam: "integrate them into the main deck as bonus slides after 'not vetted'").
+     DONE (2026-11-30): slides 14-17 (13-16 until 2026-12-03, 12-15 until 2026-12-02) below 'not vetted' (Adam: "integrate them into the main deck as bonus slides after 'not vetted'").
        IRS2E = CA1 (Adam: "CA2 may have been a slip"); Fe line 6.47 keV; numbers and caveats in those slides' notes.
      First look (2026-11-30), what exists and what needs measuring:
      (a) ALMA zooms + identification.  [check] Yoo+ 2026 (AJ 171, 208, Sec. W51-IRS2E) give IRS2E's ALMA counterpart as W51-IRS2 #19 of
@@ -2797,9 +2828,9 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     </div>
     <div class=txt>
     <ul>
-      <li>W51-IRS2: gas-rich, yet most of the inner &lt;0.05&nbsp;pc is already stars (Ginsburg+ 2016)</li>
-      <li>Sgr&nbsp;B2&nbsp;M: 27 fragments and many HII regions (S&aacute;nchez-Monge+ 2017); central &lt;0.1&nbsp;pc is largely cleared</li>
-      <li>Large-scale gas is being blown away </li>
+      <li class=smaller>W51-IRS2: gas-rich, yet most of the inner &lt;0.05&nbsp;pc is already stars (Ginsburg+ 2016)</li>
+      <li class=smaller>Sgr&nbsp;B2&nbsp;M: 27 fragments and many HII regions (S&aacute;nchez-Monge+ 2017); central &lt;0.1&nbsp;pc is largely cleared</li>
+      <li style='font-size:150%;'>Large-scale gas is being blown away.<br> Dense filament is safely star-forming. </li>
     </ul>
     </div>
   </div>
@@ -2926,8 +2957,8 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 
 <!-- (2026-12-03) Adam (2026-12-03): "add cfa_2026_bonus.html#/101-tress-colliding-flows/2 as the penultimate slide after 11-sgrb2-sf-history/3".
      That slide's state at /2 (its last: all four panels and all four lines), static; its builds (white covers over panels b-d, lines b-d) are dropped.
-     Same figure and words; layout rescaled from the 1024-px CfA deck.  Provisional id (ids after an insert: ask Adam about renumbering). -->
-<section id=11b-tress-colliding-flows class="disc trs" data-background-color="#000">
+     Same figure and words; layout rescaled from the 1024-px CfA deck.  Was 11b-tress-colliding-flows until Adam (2026-12-03): "renumber tress"; slides 12-19 became 13-20. -->
+<section id=12-tress-colliding-flows class="disc trs" data-background-color="#000">
   <style>
     .trs .trs-card { position:absolute; left:36px; top:78px; width:648px; height:648px; background:#fff; border-radius:8px; }
     .reveal .trs .trs-card img { position:absolute; left:16px; top:16px; width:616px; height:616px; margin:0; border:0; box-shadow:none; max-width:none; max-height:none; background:none; }
@@ -2987,7 +3018,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
 </section>
 
 
-<section id=12-below-not-vetted>
+<section id=13-below-not-vetted>
     There's nothing past this point
 </section>
 
@@ -2997,7 +3028,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
      moxc_w51_irs2e_events.png (rendered from the arXiv sources), irs2e_chandra_fek_{light,dark}.png (hfs_2026_scripts/irs2e_chandra_spectrum.py). -->
 
  <section>
-<section id=13-irs2e-which-source class=disc data-background-color="#000">
+<section id=14-irs2e-which-source class=disc data-background-color="#000">
     <h4>W51 IRS2E = ALMA CA1 is an accreting O-star ($L\sim10^5 \mathrm{~L}_\odot$)</h4>
   <div class=w2>
     <div class=figcol>
@@ -3028,7 +3059,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   </aside>
 </section>
 
-<section id=14-irs2e-sed class=disc>
+<section id=15-irs2e-sed class=disc>
   <h4>IRS2E: invisible below 1.4&nbsp;<span style="font-variant:normal">&micro;m</span>; only 1&ndash;2&times;10<sup>4</sup> of its &#8819;10<sup>5</sup>&nbsp;L<sub>&#9737;</sub> escapes</h4>
   <div class=w2>
     <div class=figcol>
@@ -3065,7 +3096,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Luminosity (2026-12-01; Adam: "10^4 lsun seems really low given how dominant this source is in the 4 micron range"; hfs_2026_scripts/irs2e/irs2e_luminosity.py; 5.4 kpc, isotropic, power laws between the points):
       Observed 1.4-24.6 um: 1.1e4 (NIRCam, then T-ReCS / Kraemer) to 1.8e4 Lsun (NIRCam + the MIRI PSF-wing fits).  3.4-8 um carries ~60% of it; nu L_nu at 4.1 um alone is 9.5e3 Lsun.  This is a lower limit: no extinction correction, no far-IR.
       Corrected for a foreground screen below 8 um (above 8 um left as observed: that is cooler dust further out, behind less of the column): A_V 60 / 70 / 80 gives 1.0-1.2e5 / 2.0-2.2e5 / 4.6-4.9e5 Lsun with the diffuse-ISM law (Gordon+ 2021) and 1.5-1.9e5 / 2.7-3.4e5 / 5.7-6.6e5 with Chiar &amp; Tielens 2006 (flat 3-8 um extinction, as in dense clouds).  The 3.4-8 um band alone gives 0.6-3.7e5.  Above A_V ~ 70 the corrected 1.4-2.1 um points dominate (A at 1.4 um ~ 17-19 mag), so the top of the range is the least secure.
-      [check] A screen is the simplest geometry.  If we see the hot dust down an outflow cavity, the isotropic L is too high.  If the X-ray column (N_H ~ 3e23, A_V ~ 150; slide 16) applies to the star, the correction is larger.
+      [check] A screen is the simplest geometry.  If we see the hot dust down an outflow cavity, the isotropic L is too high.  If the X-ray column (N_H ~ 3e23, A_V ~ 150; slide 17) applies to the star, the correction is larger.
       Upper bound: Lim+ 2019 (Table 5) fit one protostar model (Zhang &amp; Tan) to the SOFIA 806 / 4220 Jy at 20 / 37 um in 3.84 / 4.61" apertures, with the IRAC points as lower limits and PACS 70 / 160 um as upper limits: L_obs 6.0e5, L_tot 8.4e5 Lsun (A_V 75.5).  W51 North is inside that aperture, so this bounds IRS2E + W51 North, and it depends on the model.
       Why it dominates at 4 um with this L: nu L_nu(4 um) ~ 1e4 Lsun is a few % of the corrected L.  At A_V ~ 70, A(4 um) is only ~3-4 mag, so the hot dust gets out; sources behind larger columns (W51 North, e2) stay dark at 4 um however luminous they are [check].
     The F335M dip (2 Jy, below F360M) may be 3 um ice absorption [check].
@@ -3075,7 +3106,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
     Barbosa+ 2008: "not associated with any UCHII region"; the mm index suggests a hypercompact one or an ionized wind [check].</aside>
 </section>
 
-<section id=15-irs2e-spectrum class=disc>
+<section id=16-irs2e-spectrum class=disc>
   <h4>IRS2E's K-band spectrum: a hot inner disk</h4>
   <div class=w2>
     <div class=figcol>
@@ -3094,10 +3125,10 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   <div class=refs><a href="https://ui.adsabs.harvard.edu/abs/2008ApJ...678L..55B/abstract">Barbosa+ 2008</a></div>
   <aside class=notes>Barbosa+ 2008 (ApJ 678, L55): Gemini NIFS with LGS AO, May 2007.  Steep continuum (A_V ~ 63 from their mid-IR data); He I 2.0587 um and unresolved Br gamma "may arise from the circumstellar gas heated by hot stars"; CO 2-0, 3-1, 4-2, 5-3 bandheads in emission at 2.2935-2.3838 um.  Earlier wide-slit spectra missed the CO because of nebular emission.  They interpret IRS2E as a very young, massive YSO "transitioning to an UCHII region", with accretion preventing the HII region from forming.  Their contrast: IRS2W "has cleared its surrounding material enough to probe its photosphere", IRS2E is "deeply embedded in its dust cocoon and still surrounded by a disk" (no photospheric lines are listed for IRS2E).
     Their footnote: NACO images show that the J-band source of earlier papers "is just a bright knot of gas" (consistent with J &gt; 21 and the faint F140M point here).
-    They cite "the absence of radio emission" as evidence that IRS2E is a YSO; the ALMA spectral index &lt; 2 (slide 14) hints at some free-free emission, below the VLA limits [check].</aside>
+    They cite "the absence of radio emission" as evidence that IRS2E is a YSO; the ALMA spectral index &lt; 2 (slide 15) hints at some free-free emission, below the VLA limits [check].</aside>
 </section>
 
-<section id=16-irs2e-xray class=disc data-background-color="#000">
+<section id=17-irs2e-xray class=disc data-background-color="#000">
   <h4>IRS2E in X-rays: iron fluorescence from cold, dense gas</h4>
   <div class=w2>
     <div class=figcol>
@@ -3133,7 +3164,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
      17 = Vienna 54 with all three builds (#/54/0/2 is its last build), 18 = Vienna 58, 19 = Vienna 59 (the first slide of its stack; the "Fragmentation summary" below it is not copied).
      Re-laid out for 1536 x 768; same images, text and notes.  Dropped: Vienna's Offner+ 2014 roadmap thumbnails.  Added: .refs lines (17 had none).  Temporary ids 15.1-15.3; 17-19 since the 2026-12-02 renumbering (Adam: "yes, renumber").
      The library already holds the bare figures of 18 / 19 (140-frag-flux-20250808, 141-nfragvsmaxflux-temperature3). -->
-<section id=17-w51-core-fragmentation class=disc>
+<section id=18-w51-core-fragmentation class=disc>
   <h4>W51 cores: 2000&nbsp;au &rarr; 200&nbsp;au resolution</h4>
   <div class=w2 style="gap:22px;">
     <div class=figcol>
@@ -3170,7 +3201,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   </aside>
 </section>
 
-<section id=18-massive-cores-fragment-more class=disc>
+<section id=19-massive-cores-fragment-more class=disc>
   <h4>Trend: more massive cores fragment more</h4>
   <div class=w2>
     <div class=figcol><img src="assets/Taehwa/frag_flux_20250808.png" style="width:1150px; height:541.8px; max-width:none; max-height:none; margin:0; border:0; box-shadow:none;"></div>
@@ -3190,7 +3221,7 @@ we don't know what assembles these most massive filaments, but it doesn't look l
   </aside>
 </section>
 
-<section id=19-massive-cores-massive-fragments class=disc>
+<section id=20-massive-cores-massive-fragments class=disc>
   <h4>Suggestive trend: more massive cores make more massive single stars</h4>
   <div class=w2>
     <div class=figcol><img src="assets/Taehwa/NfragVsMaxFlux_temperature3.png" style="height:660px; width:715.5px; max-width:none; max-height:none; margin:0; border:0; box-shadow:none;"></div>

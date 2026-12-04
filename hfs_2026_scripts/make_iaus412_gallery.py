@@ -48,6 +48,13 @@ centroid of the brightest 10% of 250 um emission within 6' (SPIRE HiPS), so the 
 and the one at 06h45m14.7s +00d25m17s are both in the field.  SIMBAD: Sh 2-284 06h45m28s +00d17.8m, its exciting cluster
 Dolidze 25 06h45m06s +00d18.0m (both south of the field centre).
 
+(2026-12-03) G328.307+0.423 (Maity, T10) was centred on the wrong ATOMS clump: 15h55m48.84s -52d43m06.2s at 2.65 kpc is
+IRAS 15520-5234 = G328.81+0.63 (v_lsr -41.3 km/s), the next row of the ATOMS table (Liu+ 2020, 2020MNRAS.496.2790L).
+G328.307+0.423 is IRAS 15502-5302 (Garay+ 2010), v_lsr -91.4 km/s (ATOMS) / -93.6 (HyGAL), matching the abstract's systemic
+-93.53 km/s, at 5.8 kpc (Urquhart+ 2018, near kinematic distance; HyGAL, Jacob+ 2022: 5.8 kpc).  Now centred on the ATOMS
+pointing 15h54m06.43s -53d11m38.4s (the Hi-GAL 250 um peak is 2" away) at 5.8 kpc.  Adam: "do the smaller fix": it keeps its
+slot in TALKS (the wide layout follows the list order, not the distance), so it is now out of distance order in the middle row.
+
 Regions (2026-11-27), from the IAUS 412 "Talk Abstracts Booklet" and "Posters Booklet"
 (https://aries.res.in/iaus412-hfs2026/programme.html).  Distances: from the abstract when it gives one,
 otherwise the paper the abstract builds on (last column of TALKS).
@@ -83,7 +90,7 @@ TALKS = [
     ('Rosette', '06h34m37.7s +04d12m44s', 1.6, 'Kauffmann', 'T32', 'Schneider+ 2012 (HOBYS) [check: Gaia ~1.4]'),
     ('W33', '18h14m15s -17d54m00s', 2.4, 'Böhm; Dewangan; Chenatil', 'T25, T35, T36', 'Immer+ 2013'),
     ('S309 / Bochum 6', '07h31m52s -19d26m00s', 2.5, 'Aardra S', 'T46', 'Yadav & Sagar 2003 [check]'),
-    ('G328.307+0.423', '15h55m48.84s -52d43m06.2s', 2.65, 'Maity', 'T10', 'ATOMS, Liu+ 2020 (I15520-5234)'),
+    ('G328.307+0.423', '15h54m06.43s -53d11m38.4s', 5.8, 'Maity', 'T10', 'ATOMS, Liu+ 2020 (I15502-5302); Urquhart+ 2018'),   # (2026-12-03) was I15520-5234, see the docstring
     ('G318.049+0.086', '14h53m42.81s -59d08m56.5s', 3.16, 'Gupta', 'T3', 'ATOMS, Liu+ 2020 (I14498-5856)'),
     ('G148.24+0.41', '03h56m15.7s +53d52m11s', 3.4, 'Rawat', 'T37', 'Rawat+ 2024'),
     ('Sh 2-284', '06h45m16s +00d23m50s', 3.8, 'Kaur', 'T34', 'Kaur abstract (3.8 kpc)'),   # (2026-12-01) recentred, see the docstring

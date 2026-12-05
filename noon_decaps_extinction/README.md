@@ -166,3 +166,24 @@ None of these is a real distance measurement.
 **Bottom line:** neither WISE nor SPHEREx detects the clouds.
 - **SPHEREx decrement:** an independent ≲ 0.3× Galactic (2σ) dust/gas limit for C1's molecular gas, agreeing with DECaPS.
 - **WISE/SPHEREx emission:** non-detections that limit (radiation field × dust or PAH abundance) to ≲ 0.3–1.4× local-diffuse values.
+
+## Part 5: figures for "is there any dimming?"
+
+- `decaps_dimming.png` (`fig_decaps_dimming.py`): DECaPS2 stars split by inferred distance.
+  - Column 1: only d ≥ 8 kpc stars, each a dot coloured by its g/r/i fluxes. Foreground stars are removed.
+  - Column 2: 4.5–7.5 kpc stars, for comparison.
+  - Column 3: raw ⟨g−i⟩(far) − ⟨g−i⟩(near), with no model fit.
+  - Column 4: A_V(far) − A_V(near).
+  - Column 5: far-side red-clump colour excess.
+- `spherex_dimming_maps.png` (`spherex_maps.py`, `fig_spherex_maps.py`): SPHEREx ΔI/I coadds in four bands. Stars are masked and structure larger than 6′ is removed.
+- `dimming_profiles.png` and `.json` (`fig_profiles.py`): on−off profiles in bins of N(H₂) and N(HI). The grey bands are 200 shifted-map nulls.
+- Bright Gaia stars are masked (G<7: 2.5′; G<9: 1.5′; G<11: 1′) and circled in the maps (`gaia_C*.csv`).
+  - A G=6.4 foreground star (ϖ=0.70 mas) sits on C1's northern CO clump. Before masking, its halo made SPHEREx look *brighter* on the CO.
+
+Results after masking:
+- **DECaPS, C1 CO:** background stars show ΔA_V ≈ +0.15 mag at N_H ≈ 8–14×10²⁰. That is z≈3 against the shifted-map nulls, but only ≈0.3–0.5× the Galactic expectation.
+  - The red clump gives +0.05 and +0.12 (z≈1.2, 2.5).
+  - This is consistent with Parts 1–2 (≈0.15× Galactic). It is a hint, not a robust detection.
+- **DECaPS, C2:** nothing.
+- **SPHEREx:** nothing in either cloud or any band. C1 CO gives −0.4 ≤ z ≤ +0.3, where Galactic dust would give a 2–5% decrement.
+- **By eye:** the d ≥ 8 kpc star image shows no colour change that follows the contours. Colour varies more with the intrinsic stellar population and the foreground screen than with the clouds.

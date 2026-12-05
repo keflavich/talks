@@ -119,3 +119,50 @@ None of these is a real distance measurement.
 - Extinction does not measure the distances to these clouds: there is no significant CO-correlated jump.
 - It does rule out the CO clumps being ordinary-dust clouds anywhere from about 1.5 to 11 kpc. A Galactic-dust step is excluded at >5σ for C1 at 2–10 kpc and at >4σ for C2 at 2–9 kpc. Below about 1.2 kpc there are too few foreground stars to test.
 - Either the dust is depleted (the conclusion of Parts 1–2), or the clumps lie beyond about 11 kpc, which no wind model allows. The +165 and +264 km/s velocities already exclude local gas.
+
+---
+
+# Part 4: WISE and SPHEREx toward the clouds
+
+## WISE (AllWISE Atlas W1/W3/W4 from IRSA; `wise.py`, `wise_corr.py`, `wise_clouds_masked.png`)
+- **Processing:** resample the tiles onto a 6″ Galactic grid. Remove point sources with a 54″ median filter and remove structure larger than about 6′. Mask residual bright sources, flagged by >2.5 MAD in W1, W3 or W4 (17–21% of pixels). Smooth both the image and the gas maps to about 56″, then regress I = a + b_HI N_HI + b_H2·2N_H2. Errors come from about 300 shifted-map nulls.
+
+| | W3 (12 μm), per 2N_H2 | W4 (22 μm), per 2N_H2 | W3, per N_HI | W4, per N_HI |
+|---|---|---|---|---|
+| C1 | +0.016 ± 0.011 | +0.021 ± 0.014 | +0.03 ± 0.06 | +0.01 ± 0.06 |
+| C2 | +0.004 ± 0.007 | +0.006 ± 0.008 | −0.02 ± 0.03 | −0.02 ± 0.04 |
+
+(Units: MJy/sr per 1e20 H.)
+
+- **No detection.** Diffuse local ISM emits about 0.03 (W3) and 0.035 (W4) MJy/sr per 1e20 H at χ=1. That comes from I_100/N_H ≈ 0.6 MJy/sr per 1e20 with IRAS 12/100 ≈ 0.05 and 25/100 ≈ 0.06; the values are uncertain by about 50%.
+- **Limits on the CO gas (2σ):** χ × (dust/gas) ≲ 1.3–1.4 for C1 and ≲ 0.6 for C2, in local-diffuse units. With dust/gas ≈ 0.15 from extinction, this allows a radiation field χ ≲ 4 (C2) to ≲ 9 (C1).
+- **C2 visual:** the masked C2 maps show darker pixels along the CO ridge, but this is not significant against the nulls.
+
+## SPHEREx (DR1 + QR3 level-2 images from IRSA; 337 and 335 exposures covering C1 and C2; `spherex.py`, `spherex_stack.py`, `spherex_clouds.png`)
+- **Per exposure** (0.55° cutout):
+  - subtract the pipeline zodiacal-light model;
+  - mask flagged pixels (all bits except 21, which is set everywhere) and stars (>5 MAD residuals);
+  - median-filter (55″), remove >6′ structure, and smooth to 58″;
+  - regress on N_HI and 2N_H2, recording the wavelength at the cloud from the WCS-WAVE table.
+- **Stacking:** exposures are stacked in 24 log-spaced wavelength bins from 0.75 to 5 μm. **The nulls apply the same 60 map shifts to every exposure.** All exposures see the same sky, so confusion noise is common to them. Per-exposure nulls underestimate the error by 5–10× and gave spurious "detections".
+- **Two readouts:**
+  1. surface brightness (emission or scattering, including the 3.3 μm PAH feature);
+  2. fractional decrement −ΔI/I, an effective optical depth for absorption of the diffuse bulge light behind the cloud. It is compared with f_behind × τ_Galactic(λ).
+
+**Results**
+- **3.3 μm PAH (feature bins minus 2.75–3.15 and 3.45–3.9 μm continuum):**
+  - C1 CO: 0.0000 ± 0.0012; C2 CO: +0.0001 ± 0.0008 MJy/sr per 1e20.
+  - Local diffuse ISM at χ=1 predicts about 0.006 in these 8%-wide bins (0.022 at a single SPHEREx channel peak). So χ_UV × (PAH/gas) ≲ 0.3–0.4 (2σ).
+  - The bulge light is old and UV-poor, so a low PAH excitation is expected even before any PAH deficit.
+- **Decrement of diffuse light by the CO gas (fit to the Galactic extinction curve):**
+  - C1: −0.01 ± 0.14 × Galactic over 0.75–5 μm (f_behind=0.5). It is driven by 0.75–2.6 μm: −0.01 ± 0.16 and +0.02 ± 0.13.
+  - C2: −0.24 ± 0.64 × Galactic (f_behind=0.24).
+  - These are consistent with the DECaPS2 result (0.14 ± 0.10). The 2σ limit for C1 is ≲ 0.3×. This is a fully independent measurement: it uses integrated light, including unresolved stars, rather than individual stars.
+- **HI:**
+  - C1 HI shows a 2.8σ *brightening*, which is not a decrement: about +0.03–0.1 MJy/sr per 1e20 at all wavelengths, roughly constant as a fraction of the background from 1.5 to 5 μm.
+  - This does not have the λ-dependence of dust scattering or extinction. It coincides with lower foreground reddening at the HI cloud: the near-side red clump gives ΔA_V,fg = −0.20 ± 0.18 per 1e20 N_HI, and the star density is higher there. Interpretation: a chance alignment of the HI cloud with a foreground extinction "hole" or a star-density fluctuation, not emission from the cloud.
+  - C2 HI: nothing.
+
+**Bottom line:** neither WISE nor SPHEREx detects the clouds.
+- **SPHEREx decrement:** an independent ≲ 0.3× Galactic (2σ) dust/gas limit for C1's molecular gas, agreeing with DECaPS.
+- **WISE/SPHEREx emission:** non-detections that limit (radiation field × dust or PAH abundance) to ≲ 0.3–1.4× local-diffuse values.

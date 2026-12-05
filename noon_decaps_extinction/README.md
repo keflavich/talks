@@ -42,3 +42,44 @@ What the numbers mean:
 `fetch.sh` (Data Lab query), `extract_maps.py`, `analyze.py`/`step.py`/`regress.py`/`inject.py` (analysis), `figs.py` → `noon_decaps_extinction.png`.
 
 Figure panels: (left) ΔA_V of probable background stars, with HI (orange) and H2 (blue) contours; (middle) on − off ΔA_V against stellar distance, with curves for Galactic and 0.2× Galactic dust; (right) ΔA_V against N_H·P(behind).
+
+---
+
+# Part 2: full DECaPS2 object catalogue (red clump, turnoff, upper RGB)
+
+Part 1 used only the per-star fit table (`stellar_inference`), which needs a Gaia match and stops at r ≈ 21. Part 2 uses the full `decaps_dr2.object` catalogue instead: 1.8 M (C1) and 1.1 M (C2) objects with r<23 and z<22.5 in 0.64°×0.64° boxes (`fetch_obj.sh`). Cuts are fracflux>0.6 and S/N>10 in r and z, which leaves about 0.47 M stars per field.
+
+## Method
+- **Wesenheit magnitude** W = z − 1.27 (r−z), with R = A_z/E(r−z) from Schlafly & Finkbeiner 2011 (R_V=3.1). W does not change with extinction, so r−z measures reddening and W measures luminosity or distance.
+- **Populations** (`rc.py`), chosen from the off-cloud CMD in W against r−z:
+  - red clump (RC): W ≈ 14.25 (C1) and 14.28 (C2), σ_W ≈ 0.27–0.32; about 40% RGB contamination at the peak;
+  - bulge turnoff and subgiants (TO): W 16.6–19.5, r−z>0.85;
+  - upper RGB.
+  Each star's colour residual δc is measured from the off-cloud colour ridge at its W.
+- **Distances:** RC distances come from W, with an 8% scatter. The RC peak is placed where the line of sight crosses the bar (27°, R0 = 8.2 kpc): 8.72 kpc for C1 and 8.89 kpc for C2. TO and upper-RGB stars get the bulge fraction behind the cloud, taken from the deconvolved RC W distribution.
+- **Foreground:** the median δc of the 20 nearest near-side RC stars (W < peak − 0.1, about 0.8′ for C1 and 1.1′ for C2). These stars are excluded from the fit.
+- **Fit:** δc − foreground = a_pop + k·N_H·P(behind), with one intercept per population and a single 4σ clip.
+- **Errors:** 50 fits with the gas map shifted 8–18′, using only off-cloud stars. The mean of these null fits is subtracted.
+- **Injection tests:** C1 recovers 1.0→0.96–1.02 and 0.3→0.23–0.24 for the RC fit. C2 recovers only about 75% (1.0→0.71–0.79, 0.3→0.24), because its near-side reference stars partly sit behind the cloud. C2 values below are corrected by 1/0.75.
+
+## Results: A_V/N_H in units of the Galactic value (`rc_results.json`, `rc_extinction.png`)
+
+| cloud, assumed distance | gas | red clump only | RC + TO + upper RGB |
+|---|---|---|---|
+| C1, 8.7 kpc (wind model ≈ RC peak) | N_HI+2N_H2 | **0.15 ± 0.10** | 0.19 ± 0.18 |
+| C1, 8.2 kpc | N_HI+2N_H2 | 0.15 ± 0.07 | 0.12 ± 0.16 |
+| C1, 9.7 kpc | N_HI+2N_H2 | 0.23 ± 0.14 | 0.46 ± 0.44 |
+| C2, 9.7 kpc (wind model) | N_HI+2N_H2 | **0.01 ± 0.33** | 0.25 ± 0.42 |
+| C2, 8.9 kpc (RC peak) | N_HI+2N_H2 | 0.15 ± 0.20 | 0.14 ± 0.39 |
+| C1, 8.7 kpc | N_HI only | 0.7 ± 0.9 | −0.2 ± 2.4 |
+| C2, 8.9 kpc | N_HI only | 0.1 ± 1.1 | 0.0 ± 1.4 |
+
+- **Combined at the wind-model distances (RC):** A_V/N_H = 0.14 ± 0.10 × Galactic, giving a 2σ upper limit of about 0.33×. This agrees with Part 1 (0.16 ± 0.14). The two methods share the bright RC giants, so they are not fully independent.
+- **Insensitive to cloud distance:** for C1 the RC value stays between 0.12 and 0.27 over assumed distances of 7.5–11 kpc. The 2σ limit is ≲ 0.45× for D ≤ 9.3 kpc and ≲ 0.6× for any D. So the dust deficit does not depend on where the cloud sits in the bulge.
+- **Distance profile:** in the middle panels of the figure, RC stars behind the C1 CO clumps (N_H > 5e20) show at most about 0.1–0.17 mag of extra A_V in every distance bin. A Galactic dust-to-gas ratio predicts 0.25–0.55 mag.
+- **HI-only gas is still unconstrained** (±1× Galactic), as expected for N_HI ≲ 2e20.
+- **Data depth is not the main limitation.** Adding about 0.3 M fainter turnoff stars hardly improves the error, because the foreground-reddening noise from the sparse near-side RC reference dominates, together with the small number of stars behind the 1–2′ CO clumps (about 30 RC per distance bin). Deeper data (LSST) would help mainly by providing denser foreground references.
+
+## Further caveats
+- The extinction law is assumed to be R_V=3.1, both for W and for converting E(r−z) to A_V. A different law in the wind-cloud dust would change W slightly and scale A_V/E(r−z).
+- The bar geometry sets the RC zero-point, which matters for C2. The C2 field (b = +5.5°) may be broadened by the X-shaped bulge.

@@ -83,3 +83,39 @@ Part 1 used only the per-star fit table (`stellar_inference`), which needs a Gai
 ## Further caveats
 - The extinction law is assumed to be R_V=3.1, both for W and for converting E(r−z) to A_V. A different law in the wind-cloud dust would change W slightly and scale A_V/E(r−z).
 - The bar geometry sets the RC zero-point, which matters for C2. The C2 field (b = +5.5°) may be broadened by the X-shaped bulge.
+
+---
+
+# Part 3: can the extinction locate the clouds? (`dist_profile.py`, `dist_limits.py`, `dist_profile.png`)
+
+**Method**
+- **Foreground removal:** each star's reddening has the median of its 40 nearest same-sample stars at *all* distances subtracted. This cancels the foreground without assuming where the cloud is.
+- **Distance profile:** in bins of stellar distance, fit the slope of this residual against the CO column, 2N_H2 (and separately against N_HI). Errors come from 100 shifted-map nulls.
+- **Step fit:** a cloud at distance D should produce a step in this profile, smoothed by the distance errors.
+- **Samples:** red clump (8% distances, ≥7 kpc only) and per-star fits (20% distances, 1–12 kpc).
+
+**Profile:** no bin shows a significant CO-correlated jump. The largest positive values are:
+- C1 red clump: +0.11 ± 0.05 mag per 1e21 cm⁻² at 8.4 kpc and +0.08 ± 0.05 at 9.8 kpc;
+- C1 per-star fits: +0.04–0.05 ± 0.03 at 8.6–9.3 kpc.
+These are all about 2σ, against 0.53 for a Galactic dust-to-gas ratio. C2 shows nothing; its per-star sample sits about 2σ negative in every bin, which is a residual systematic.
+
+**Best-fit step distance:**
+- C1: 8.1 kpc from the red clump (1σ 5–10 kpc) and 7.7 kpc from the per-star fits (1σ 5–12 kpc).
+- C2: 8.4 kpc from the red clump (1σ 7.6–9.1, 2σ unbounded).
+None of these is a real distance measurement.
+
+**Limits on a CO-correlated step at distance D** (red clump, ≥7 kpc; per-star fits, <7 kpc):
+
+| D (kpc) | 2 | 3 | 5 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|
+| C1 per-star fits | 0.26±0.13 | 0.12±0.08 | 0.07±0.06 | 0.09±0.06 | 0.11±0.07 | 0.14±0.09 | 0.19±0.13 | 0.27±0.20 |
+| C1 red clump | | | | 0.30±0.37 | 0.17±0.16 | 0.14±0.13 | 0.09±0.15 | 0.02±0.21 |
+| C2 per-star fits | −0.15±0.17 | −0.19±0.11 | −0.17±0.08 | −0.16±0.09 | −0.17±0.11 | −0.20±0.15 | −0.28±0.23 | −0.45±0.39 |
+| C2 red clump | | | | 0.68±0.49 | 0.42±0.22 | 0.35±0.20 | 0.27±0.23 | 0.24±0.37 |
+
+(Units: × Galactic A_V/N_H.)
+
+**Interpretation**
+- Extinction does not measure the distances to these clouds: there is no significant CO-correlated jump.
+- It does rule out the CO clumps being ordinary-dust clouds anywhere from about 1.5 to 11 kpc. A Galactic-dust step is excluded at >5σ for C1 at 2–10 kpc and at >4σ for C2 at 2–9 kpc. Below about 1.2 kpc there are too few foreground stars to test.
+- Either the dust is depleted (the conclusion of Parts 1–2), or the clumps lie beyond about 11 kpc, which no wind model allows. The +165 and +264 km/s velocities already exclude local gas.

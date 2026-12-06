@@ -187,3 +187,43 @@ Results after masking:
 - **DECaPS, C2:** nothing.
 - **SPHEREx:** nothing in either cloud or any band. C1 CO gives −0.4 ≤ z ≤ +0.3, where Galactic dust would give a 2–5% decrement.
 - **By eye:** the d ≥ 8 kpc star image shows no colour change that follows the contours. Colour varies more with the intrinsic stellar population and the foreground screen than with the clouds.
+
+---
+
+# Part 6: free follow-ups (existing data)
+
+## Injection comparison (`fig_injection.py`, `injection_C1.png`, `injection_C2.png`)
+- **Layout:** the real maps (left) next to the same data with dust injected at 0.3× and 1× Galactic A_V/N_H.
+  - The DECaPS injection is applied at catalogue level, only to stars drawn behind the cloud.
+  - The SPHEREx injection is applied at map level, with the bulge fraction behind the cloud.
+- **DECaPS:** at 1×, the red-clump map shows the southern CO clump clearly. The per-star map shows it more weakly, because the 70″ smoothing dilutes ~1′ clumps. The observed maps resemble the 0–0.3× panels.
+- **SPHEREx:** even 1× is only marginally distinguishable from the noise blobs. The brightest CO clump is lost under the mask of the G=6.4 star. SPHEREx alone does not constrain these clouds strongly once that star is masked.
+
+## Far-IR dust emission
+- **AKARI FIS (1′):** unusable. A survey scan gap runs through both clouds; C2 lies entirely inside it (`akari_scan_gap.png`).
+- **IRIS (4.3′; `iris_corr.py`):**
+  - C1 CO coefficient at 100 μm = 3.0 ± 0.9× the emissivity of the field's foreground dust. At 60 μm it is 2.6 ± 1.4×, and the 60/100 colour matches the field dust.
+  - C2: −0.6 ± 2.7×.
+- **The C1 excess is foreground cirrus, not the cloud** (`fg_cirrus_test.py`, `fg_step.py`):
+  - Regress raw DECaPS A_V (no foreground removal) on the 4.3′-smoothed CO template, slice by slice in star distance.
+  - Stars at 0.5–2 kpc show the same CO-correlated reddening (≈3× Galactic) as stars behind C1.
+  - The behind-minus-front step is +0.5 ± 0.7× at 4.3′ and **+0.03 ± 0.21× at 70″**.
+  - So a disk cirrus patch within ~2 kpc happens to line up with C1. That explains the IRIS signal and part of the raw DECaPS reddening; the per-star foreground subtraction removes it.
+
+## Gaia DR4 (released 2026-12-02; `gaia_dr4.py`, `gtap.sh`, `gcone.sh`)
+- **Sources:** 294k (C1) and 118k (C2) sources with G<20.3 within ±0.21°.
+  - XP astrophysical parameters: 157k (C1) and 76k (C2).
+  - RVS radial velocities: 7.4k (C1) and 5.2k (C2).
+- **Bar rotation is detected.** In red-clump giants, μ_l becomes more negative by 0.73 (C1) and 0.52 (C2) mas/yr per magnitude fainter. Far-side stars move differently from near-side stars.
+- **The proper-motion split is too weak to be useful.** The fraction of red-clump stars fainter than the cloud distance modulus is 0.56 vs 0.41 (C1) and 0.39 vs 0.30 (C2). XP reddening, far-PM minus near-PM giants, on−off CO: +0.04 ± 0.08 (C1) and +0.05 ± 0.08 (C2) mag. Galactic dust would give only about 0.1 mag at this contrast, so this is not constraining.
+- **Spectra on the CO** (`gaia_dr4_rvs_on_CO_C*.csv`):
+  - C1 has 57 RVS stars on the CO, 35 of them bulge-like giants not in the foreground (18 with far-side PM; 7 within 1.5′ of a G<9 star).
+  - C2 has 72 RVS stars on the CO, 54 of them bulge-like giants (21 with far-side PM).
+  - These stars have G = 13–17 and RVs from −250 to +240 km/s. They are natural follow-up targets.
+  - Their median RVS S/N is only ≈3.7, so even a stack of the DR4 RVS spectra could not detect DIB 8621 at the cloud velocity at ≲1× Galactic.
+  - The DR4 spectrum downloads (ESA data-server, AIP mirror) were unreachable on 2026-12-06.
+- DR4 publishes DIB 862 nm only as stacked voxels (HEALPix level 6, ~1°), far coarser than the clouds. There are no per-star DIBs.
+
+## Near-IR
+- C1 lies in VVV. CDS/VizieR, which hosts VIRAC2, was down on 2026-12-06.
+- C2 at b=+5.6° lies outside VVV but inside VHS DR5 (Data Lab), so J/Ks photometry exists there.
